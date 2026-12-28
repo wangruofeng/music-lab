@@ -1,0 +1,14 @@
+{
+  "name": "music-lab",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "start": "vite --host 127.0.0.1 --port 5186",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}

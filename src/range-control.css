@@ -1,0 +1,100 @@
+:root {
+  --range-fill: #626262;
+  --range-rail: #e8e8e8;
+  --range-track-size: 4px;
+  --range-thumb-size: 12px;
+}
+
+@media (forced-colors: active) {
+  :root {
+    --range-fill: Highlight;
+    --range-rail: GrayText;
+  }
+}
+
+/* Overlay inputs let users scrub a waveform or a rating directly. */
+@media (forced-colors: none) {
+  input[type="range"]:not([data-range-overlay], [data-slot="slider"] input) {
+    appearance: none;
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-tap-highlight-color: transparent;
+    overflow: hidden;
+    cursor: pointer;
+    accent-color: var(--range-fill);
+
+    &::-webkit-slider-runnable-track {
+      appearance: none;
+      height: var(--range-track-size);
+      border-radius: 999px;
+      box-shadow: none;
+      background: linear-gradient(var(--range-direction, to right),
+        var(--range-fill) var(--range-position, 0%), var(--range-rail) var(--range-position, 0%));
+    }
+    &:dir(rtl) {
+      --range-direction: to left;
+    }
+
+    &::-webkit-slider-thumb {
+      --track-inset: calc((var(--range-thumb-size) - var(--range-track-size)) / 2);
+      appearance: none;
+      width: var(--range-thumb-size);
+      height: var(--range-thumb-size);
+      margin-top: calc(-1 * var(--track-inset));
+      border: 0;
+      border-radius: 50%;
+      background: var(--range-fill);
+      box-shadow: none;
+    }
+
+    &::-moz-range-track,
+    &::-moz-range-progress {
+      height: var(--range-track-size);
+      border-radius: 999px;
+      background: var(--range-rail);
+    }
+
+    &::-moz-range-progress,
+    &::-moz-range-thumb {
+      background: var(--range-fill);
+    }
+
+    &::-moz-range-thumb {
+      width: var(--range-thumb-size);
+      height: var(--range-thumb-size);
+      border: 0;
+      border-radius: 50%;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: .5;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--range-fill);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.timeline-track > input[type="range"] {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+}
+
+.playback-timeline {
+  display: flex;
+  flex: 1 1 9rem;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.playback-timeline > input[type="range"] { flex: 1; min-width: 0; margin: 0; }
+.playback-timeline > output { white-space: nowrap; font-variant-numeric: tabular-nums; }

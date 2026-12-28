@@ -1,0 +1,422 @@
+[
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Steinway_Vienna_002.JPG",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0",
+      "Gryffindor"
+    ],
+    "sound": [
+      "https://theremin.music.uiowa.edu/mis.html",
+      "Lawrence Fritts · University of Iowa MIS",
+      "自由使用"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Piano_droit_Weinbach_(2).jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Anfrx"
+    ],
+    "sound": [
+      "https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html#UprightKW",
+      "FreePats · Upright Piano KW",
+      "CC0"
+    ],
+    "label": "Kawai 立式钢琴 · 单音"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Fender_Rhodes_Suitcase_88_electric_piano,_angled_view,_CMHF.jpg",
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0",
+      "Roger Mommaerts"
+    ],
+    "sound": [
+      "https://freesound.org/people/tim.kahn/sounds/65720/",
+      "tim.kahn · Freesound",
+      "CC BY 4.0"
+    ],
+    "label": "Rhodes Mark II · C3"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Neunkirchen_am_Brand_Kirche_Orgel-20210411-RM-155230.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Ermell"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Keys/Organ/Loud/Rode_Man3Open_13.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:A_converter_free-bass_piano-accordion_and_a_Russian_bayan.jpg",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0",
+      "Necz0r"
+    ],
+    "sound": [
+      "https://github.com/freepats/button-accordion-HN/blob/d70d16456fd99305d1c24c612b205ab38846eb0f/Button%20Accordion%20HN%20A4.flac",
+      "FreePats",
+      "CC0"
+    ],
+    "label": "纽扣手风琴 · 单音"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Violin_front.jpg",
+      "CC BY-SA 3.0",
+      "http://creativecommons.org/licenses/by-sa/3.0/",
+      "A. Kniesel"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_A3_f.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Viola_1884_John_C._Harris_DP-19235-001.jpg",
+      "CC0",
+      "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "作者不详"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Viola%20Section/susvib/ViolaEns_susvib_C4_v2_1.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "声部合奏采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Cello_bygget_af_Johann_Hinrich_Schnabel_(1744-1799).jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Nationalmuseet"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Cello%20Section/susvib/susvib_C3_v1_1.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "声部合奏采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:AGK_bass1_full.jpg",
+      "CC BY-SA 3.0",
+      "http://creativecommons.org/licenses/by-sa/3.0/",
+      "User:AndrewKepert"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_A1_v1_rr1.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Martin_HD28.jpg",
+      "CC BY-SA 2.5",
+      "https://creativecommons.org/licenses/by-sa/2.5",
+      "User:Maxo"
+    ],
+    "sound": [
+      "https://github.com/freepats/spanish-classical-guitar/blob/6f4eb1b092acc88f5448cea1a0001bd07b971af8/samples/C4.flac",
+      "FreePats",
+      "CC0"
+    ],
+    "label": "古典吉他 · 尼龙弦"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:1958_Fender_Stratocaster.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "User:Lightburst"
+    ],
+    "sound": [
+      "https://github.com/freepats/electric-guitar-FSBS-clean/blob/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/samples/bridge/D5_s6_02.flac",
+      "FreePats",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Fender_us_precision_bass.jpg",
+      "CC0",
+      "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "Cormac Parle"
+    ],
+    "sound": [
+      "https://github.com/freepats/electric-bass-YR/blob/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/pick/A%23.flac",
+      "FreePats",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Mahalo_Soprano_Ukulele.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Melissa Ursula Dawn Goldsmith"
+    ],
+    "sound": [
+      "https://freepats.zenvoid.org/GuitarFamily/ukulele.html",
+      "FreePats · Ukulele",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Salvi_harp_Diana.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "N.S.M. s.p.a."
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Strings/Harp/KSHarp_A4_mf.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Fl%C3%BBte_traversi%C3%A8re.png",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Tubamirum"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Woodwinds/Flute/susNV/LDFlute_susNV_C5_v2_1.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Piccolo.jpg",
+      "Public domain",
+      "",
+      "User:Caesura"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Woodwinds/Piccolo/Sus/piccolo_C5_sustain1.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Leitner%2BKraus_410_320.png",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Leitner & Kraus GmbH, Neustadt/Aisch, Editor/Bearbeiter User:Gisbert K"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Woodwinds/Clarinet/susLong/DCClar_susLong_D3_v2_rr1_sum.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Oboe_Patricola_Artista_PT1.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Fratelli Patricola, Editor/Bearbeiter User:Gisbert K"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Woodwinds/Oboe/Sus/Oboe_Sus_D4_v1_Main.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Eight_saxophone_sizes_smaller.png",
+      "CC BY 4.0",
+      "https://creativecommons.org/licenses/by/4.0",
+      "Jonathanischoice"
+    ],
+    "sound": [
+      "https://theremin.music.uiowa.edu/mis.html",
+      "Lawrence Fritts · University of Iowa MIS",
+      "自由使用"
+    ],
+    "label": "中音萨克斯 · 单音"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Yamaha_Trumpet_YTR-8335LA_crop.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Yamaha Corporation"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A2_v1_rr1.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Yamaha_Tenor_trombone_YSL-891Z_(re-crop).jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Yamaha Corporation"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Brass/Tenor%20Trombone/sus/tenortbn_sus_C3_v2_1.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:B-Waldhorn_Vorderansicht_Filtered.jpg",
+      "CC BY-SA 3.0",
+      "http://creativecommons.org/licenses/by-sa/3.0/",
+      "Berndt Meyer"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Brass/F%20Horn/sus/MOHorn_sus_C3_v2_1.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Yamaha_Bass_tuba_YFB-822.tif",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Yamaha Corporation"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Brass/Tuba/sus/Tuba3_sus_D2_v2_rr1_Mid.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Curly_maple_snare_drum_with_legacy_%22S%22_style_lugs.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Unnecessary user"
+    ],
+    "sound": [
+      "https://freepats.zenvoid.org/Percussion/acoustic-drum-kit.html",
+      "Lars Muldjord · FreePats MuldjordKit",
+      "CC BY 4.0"
+    ],
+    "label": "单次敲击采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Valga,_Estonia_-_Kickdrum..._on_a_final_lap._(53126486454).jpg",
+      "Public domain",
+      "",
+      "Lauri"
+    ],
+    "sound": [
+      "https://freepats.zenvoid.org/Percussion/acoustic-drum-kit.html",
+      "Lars Muldjord · FreePats MuldjordKit",
+      "CC BY 4.0"
+    ],
+    "label": "单次敲击采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Hihat123.jpg",
+      "Public domain",
+      "",
+      "Dooba at Danish Wikipedia"
+    ],
+    "sound": [
+      "https://freepats.zenvoid.org/Percussion/acoustic-drum-kit.html",
+      "Lars Muldjord · FreePats MuldjordKit",
+      "CC BY 4.0"
+    ],
+    "label": "闭合踩镲 · 单次敲击"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:An_image_of_a_xylophone.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Daara Original"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Xylo/Xylo_Medium_C4_ff_01_far.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单次敲击采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Triangle_001.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "作者不详"
+    ],
+    "sound": [
+      "https://theremin.music.uiowa.edu/mis.html",
+      "Lawrence Fritts · University of Iowa MIS",
+      "自由使用"
+    ],
+    "label": "单次敲击采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Minimoog_model_D_(early_1970s),_MIM_PHX.jpg",
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0",
+      "Andrew Russeth from New York, New York"
+    ],
+    "sound": [
+      "https://freesound.org/people/modularsamples/sounds/278040/",
+      "modularsamples · Freesound",
+      "CC0"
+    ],
+    "label": "Moog Minitaur · 锯齿波"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:TR-808_-_MIM,_Phoenix_(2019-08-30_14.59.26_by_Bryan_Pocius)_(cropped).jpg",
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0",
+      "Bryan Pocius from New York, USA"
+    ],
+    "sound": [
+      "https://freesound.org/people/iamdead324/sounds/326741/",
+      "iamdead324 · Freesound",
+      "CC0"
+    ],
+    "label": "TR-808 底鼓 · 已加工"
+  }
+]
