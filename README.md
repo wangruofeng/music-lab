@@ -84,6 +84,9 @@
 - 本地作品分析给出波形、电平、频段能量和估算拍速，可以写时间点笔记，也可以按声音特征查找 3 段相近的站内示例。结果只适合听感对照，拍速可能出现一倍或半倍误差。
 - 提示词在本机按选项生成，可以带入场景、曲风组合、选中的制作词组和分析结果中的参考配器。手改文本自动保存在本机。无需账号、模型密钥或远程推理服务。
 
+## 自动部署
+
+Cloudflare Workers Builds 已连接 GitHub 仓库 `wangruofeng/music-lab`。推送到 `main` 后，Cloudflare 在仓库根目录运行 `npm run build`，再通过 `npx wrangler deploy` 发布到[正式站](https://music-lab.wangruofeng007.com/)。其他分支使用预览构建。
 ## 本地运行
 
 使用 Node.js 20.19+（20.x）或 22.12 及以上版本，在项目根目录运行以下命令。
