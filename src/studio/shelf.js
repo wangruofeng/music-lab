@@ -1,3 +1,4 @@
+import { groupPath } from "../routes.js";
 import { byId, items, groups, inGroup } from "../data.js";
 import { read, write, saveFile, icon, link } from "./ui.js";
 import { genres } from "../genres.js";
@@ -154,7 +155,7 @@ export const sections = [
   ["练习与工具", [6, 12, 13, 15]],
 ];
 export function directory() {
-  return `<div class="directory">${sections.map(([name, numbers]) => `<div><h3>${name}</h3>${numbers.map((n) => `<a href="#g${n}">${groups[n]} <small>${inGroup(n).length}</small></a>`).join("")}</div>`).join("")}</div>`;
+  return `<div class="directory">${sections.map(([name, numbers]) => `<div><h3>${name}</h3>${numbers.map((n) => `<a href="${groupPath(n)}">${groups[n]} <small>${inGroup(n).length}</small></a>`).join("")}</div>`).join("")}</div>`;
 }
 let libraryTab;
 export function library(s, cards) {

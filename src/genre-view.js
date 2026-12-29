@@ -1,3 +1,4 @@
+import { navigate, pathFor } from "./routes.js";
 import { genres } from "./genres";
 import { items } from "./data";
 import { stop } from "./lab";
@@ -89,7 +90,7 @@ let resumeGenre;
 export function genreDetail(item) {
   const d = genres[item.i],
     base = "/genres/" + item.i;
-  const link = (x) => `<a href="#${x.id}">${x.name}</a>`;
+  const link = (x) => `<a href="${pathFor(x.id)}">${x.name}</a>`;
   const byId = (id) => link(items.find((x) => x.id === id));
   const instruments = d.instruments
     .split(" ")
@@ -146,6 +147,6 @@ export function genreDetail(item) {
   return (step) => {
     const next = tracks[(index + step + tracks.length) % tracks.length];
     if (!audio.paused) resumeGenre = { id: next.id, loop: audio.loop };
-    location.hash = next.id;
+    navigate(next.id);
   };
 }

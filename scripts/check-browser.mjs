@@ -1,3 +1,4 @@
+import { idForPath, pathFor } from "../src/routes.js";
 // 本地构建回归测试。独立浏览器上下文，模拟音频输入，不读取真实麦克风或个人浏览器资料。
 import { chromium, webkit } from "playwright";
 import { preview } from "vite";
@@ -125,27 +126,33 @@ async function shot(name) {
 async function size(width) {
   await p.setViewportSize({ width, height: 860 });
 }
-async function go(hash) {
-  await p.evaluate((h) => {
-    location.hash = h;
-  }, hash);
-  if (byId.has(hash))
+async function go(routeId) {
+  const path = pathFor(routeId);
+  await p.evaluate((path) => {
+    const link = document.createElement("a");
+    link.href = path;
+    document.body.append(link);
+    link.click();
+    link.remove();
+  }, path);
+  assert.equal(new URL(p.url()).pathname, path);
+  if (byId.has(routeId))
     await p
       .waitForFunction(
         (title) => document.querySelector("section h1")?.textContent === title,
-        byId.get(hash).name,
+        byId.get(routeId).name,
       )
       .catch(async (e) => {
-        console.error(hash, await p.title(), p.url(), failures.slice(-3));
+        console.error(routeId, await p.title(), p.url(), failures.slice(-3));
         throw e;
       });
-  else if (/^g\d+$/.test(hash))
+  else if (/^g\d+$/.test(routeId))
     await p.waitForFunction(
       (title) =>
         document.querySelector("article h1")?.textContent.startsWith(title),
-      groups[Number(hash.slice(1))],
+      groups[Number(routeId.slice(1))],
     );
-  else if (hash === "library") await p.waitForSelector("#shelf");
+  else if (routeId === "library") await p.waitForSelector("#shelf");
   else await p.waitForSelector(".hero");
   await p.waitForFunction(() => !document.querySelector('[aria-busy="true"]'));
 }
@@ -238,13 +245,13 @@ async function verify(label) {
     if (new Set(ids).size !== ids.length) messages.push("重复 id");
     return {
       messages,
-      links: [...document.querySelectorAll('article a[href^="#"]')].map((a) =>
-        a.hash.slice(1),
-      ),
+      links: [...document.querySelectorAll("a[href]")]
+        .filter((a) => a.origin === location.origin && !a.target && !a.download)
+        .map((a) => a.getAttribute("href")),
     };
   });
   for (const link of errors.links)
-    if (link && !byId.has(link) && !/^g\d+$/.test(link) && link !== "library")
+    if (idForPath(link) === undefined)
       errors.messages.push("无效站内链接 " + link);
   for (const error of errors.messages) {
     if (!seen.has(error)) {
@@ -265,9 +272,9 @@ async function playNative(selector) {
 }
 async function sweep() {
   await size(320);
-  for (const hash of ["", ...groups.map((_, i) => "g" + i), "library"]) {
-    await go(hash);
-    await verify(hash);
+  for (const routeId of ["", ...groups.map((_, i) => "g" + i), "library"]) {
+    await go(routeId);
+    await verify(routeId);
   }
   const widths = argv.includes("--all-widths")
     ? [320, 390, 768, 1280]
@@ -284,9 +291,8 @@ async function sweep() {
         [2, 5].includes(x.g)
       )
         continue;
-      // WebKit 会限流同一文档上的密集 hash 跳转。每个栏目用一个新文档开始巡检。
-      if (engine === webkit && x.i === 0)
-        await p.goto(url + "?width=" + width + "&group=" + x.g);
+      // 每次跳转会写入两次历史。分批巡检，避免触发浏览器的频率限制。
+      if (x.i % 40 === 0) await p.goto(new URL(pathFor(x.id), url).href);
       if (x.i === 0) console.log(width, x.id);
       await go(x.id);
       if (width === 320 && x.g === 2) {
@@ -347,14 +353,14 @@ async function checkTouch() {
     failures.push("触摸 " + screen.url() + " " + e.message),
   );
   const tap = (key) => screen.locator('[data-id="' + key + '"]').tap();
-  const open = async (hash, selector) => {
-    await screen.goto(url + "#" + hash);
+  const open = async (routeId, selector) => {
+    await screen.goto(new URL(pathFor(routeId), url).href);
     await screen.waitForSelector(selector);
     assert.ok(
       await screen.evaluate(
         () => innerWidth === 390 && document.body.scrollWidth <= 391,
       ),
-      hash + " 触屏宽度错误",
+      routeId + " 触屏宽度错误",
     );
   };
   try {
@@ -366,7 +372,7 @@ async function checkTouch() {
     await query.fill("钢琴");
     await screen.tap('[data-scope="工具"]');
     assert.ok(
-      await screen.locator('#searchResults a[href="#6-0"]').isVisible(),
+      await screen.locator('#searchResults a[href="/tools/virtual-piano"]').isVisible(),
     );
     await screen.tap("#clearSearch");
     assert.equal(await query.inputValue(), "");
@@ -406,8 +412,8 @@ async function checkTouch() {
     await tap("zoomIn");
     await tap("home");
     await screen.tap("#browse");
-    await screen.tap('#directory a[href="#g11"]');
-    await screen.waitForSelector('[href="#11-1"]');
+    await screen.tap('#directory a[href="/studio"]');
+    await screen.waitForSelector('[href="/studio/sequencer"]');
     await open("15-3", "[data-id=sample]");
     await tap("sample");
     await screen.waitForSelector(".matchesList");
@@ -446,6 +452,26 @@ try {
   console.log("浏览器已启动", engine.name());
   await p.goto(url);
   await p.waitForSelector(".hero");
+  await check("旧书签、语义路径、刷新和历史导航", async () => {
+    await p.goto(url + "?from=bookmark#7-1");
+    await p.waitForSelector('[data-id="genre0"]');
+    const compare = new URL("/genre-lab/compare?from=bookmark", url).href;
+    assert.equal(p.url(), compare);
+    await p.reload();
+    await p.waitForSelector('[data-id="genre0"]');
+    await p.click('footer a[rel="next"]');
+    assert.equal(new URL(p.url()).pathname, "/genre-lab/breakdown");
+    await p.goBack();
+    await p.waitForSelector('[data-id="genre0"]');
+    assert.equal(p.url(), compare);
+    await p.goForward();
+    await p.waitForSelector('section h1');
+    assert.equal(await p.textContent("section h1"), byId.get("7-2").name);
+    await p.goto(new URL("/genres/cool-jazz/", url).href);
+    await p.waitForSelector(".record");
+    assert.equal(new URL(p.url()).pathname, "/genres/cool-jazz");
+    await p.goto(url);
+  });
   if (!argv.includes("--fast")) await sweep();
   await size(1280);
   await p.goto(url + "?actions");
@@ -489,7 +515,7 @@ try {
     assert.ok(top > 0);
     await search.press("Enter");
     await p.waitForSelector(".record");
-    assert.equal(new URL(p.url()).hash, last);
+    assert.equal(new URL(p.url()).pathname, last);
     await p.goBack();
     await search.waitFor();
     assert.equal(await search.inputValue(), "钢琴");
@@ -522,7 +548,7 @@ try {
       el.value = "钢琴";
       el.dispatchEvent(new CompositionEvent("compositionend"));
     });
-    assert.ok(await p.locator('#searchResults a[href="#6-0"]').count());
+    assert.ok(await p.locator('#searchResults a[href="/tools/virtual-piano"]').count());
     await p.mouse.click(40, 90);
     await p.waitForSelector("#siteSearch", { state: "hidden" });
   });
@@ -534,14 +560,14 @@ try {
     await p.keyboard.press("Escape");
     await p.click("#openSearch");
     await p.locator("header input[type=search]").fill("钢琴");
-    await p.locator('#searchResults a[href="#6-0"]').click();
+    await p.locator('#searchResults a[href="/tools/virtual-piano"]').click();
     await p.click("#keep");
     await p.click("#done");
     await p.reload();
     await p.waitForSelector("#done");
     assert.equal(await p.locator("#keep").getAttribute("aria-pressed"), "true");
     await go("library");
-    await p.waitForSelector('#shelf a[href="#6-0"]');
+    await p.waitForSelector('#shelf a[href="/tools/virtual-piano"]');
     await p.click(".storageTools summary");
     const exported = JSON.parse(await download("export", "{"));
     exported.saved.push("8-1", "8-1", "invalid");
@@ -550,7 +576,7 @@ try {
       mimeType: "application/json",
       buffer: Buffer.from(JSON.stringify(exported)),
     });
-    await p.waitForSelector('#shelf a[href="#8-1"]');
+    await p.waitForSelector('#shelf a[href="/melody-and-harmony/chords"]');
     assert.equal(await p.locator("#shelf .cards a").count(), 2);
   });
   await check("卡片速听、筛选、音量与退出清理", async () => {
@@ -564,9 +590,9 @@ try {
     await select("family", "弓弦");
     assert.equal(await p.locator(".collection a").count(), 5);
     assert.equal(await p.evaluate(() => window.testAudio.player.paused), true);
-    await p.click('.collection [href="#2-7"]');
+    await p.click('.collection [href="/instruments/cello"]');
     await go("2-7");
-    await p.click('.more a[href="#6-6"]');
+    await p.click('.more a[href="/tools/compare-instruments"]');
     await go("6-6");
     assert.equal(await p.locator("#ins0").inputValue(), "7");
     await sound(() => click("tune0"));
@@ -599,14 +625,14 @@ try {
     await p.keyboard.press("Escape");
     assert.equal(await p.evaluate(() => window.testAudio.player.paused), true);
     await go("5-4");
-    await p.click('.more a[href="#7-1"]');
+    await p.click('.more a[href="/genre-lab/compare"]');
     await go("7-1");
     assert.equal(await id("genre0").inputValue(), "4");
     await go("g2");
-    await p.locator('.collection [href="#2-68"]').scrollIntoViewIfNeeded();
+    await p.locator('.collection [href="/instruments/erhu"]').scrollIntoViewIfNeeded();
     const top = await p.evaluate(() => scrollY);
     assert.ok(top > 800);
-    await p.click('.collection [href="#2-68"]');
+    await p.click('.collection [href="/instruments/erhu"]');
     await p.waitForSelector(".photo");
     await p.goBack();
     await p.waitForSelector(".collection");
@@ -776,7 +802,7 @@ try {
     await p.keyboard.press("ArrowRight");
     await p.waitForFunction(
       () =>
-        location.hash === "#5-0" &&
+        location.pathname === "/genres/pop" &&
         !document.querySelector(".record audio").paused,
     );
     await p.click("#play");
@@ -949,8 +975,8 @@ try {
     await click("up");
     await sound(() => click("listen"));
     assert.equal(await id("listen").getAttribute("aria-pressed"), "true");
-    for (const hash of ["3-18", "8-1", "8-2"]) {
-      await go(hash);
+    for (const routeId of ["3-18", "8-1", "8-2"]) {
+      await go(routeId);
       await select("root", 11);
       await sound(() => click("spread"));
     }
@@ -1185,14 +1211,14 @@ try {
   await checkTouch();
   if (out) {
     await size(390);
-    for (const [hash, key] of [
+    for (const [routeId, key] of [
       ["", "home"],
       ["7-0", "arrange"],
       ["11-1", "editor"],
       ["13-1", "course"],
       ["15-0", "prompt"],
     ]) {
-      await go(hash);
+      await go(routeId);
       await shot(key + "-mobile");
     }
   }

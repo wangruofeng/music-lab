@@ -1,3 +1,4 @@
+import { pathFor } from "../../routes.js";
 import { inGroup } from "../../data.js";
 import { instrumentGroups, familyOf, compass } from "../instruments.js";
 import { pitch } from "../music.js";
@@ -214,7 +215,7 @@ function ranges(s) {
     s.el("low").disabled = lo > hi;
     s.$(".scaleList").innerHTML = candidates
       .filter((x) => !s.val("family") || familyOf(x.i) === s.val("family"))
-      .map((x) => `<a href="#${x.id}">${bar(x.i)}</a>`)
+      .map((x) => `<a href="${pathFor(x.id)}">${bar(x.i)}</a>`)
       .join("");
   }
   s.all("select").forEach((b) => s.on(b, "change", render));

@@ -1,3 +1,4 @@
+import { pathFor } from "./routes.js";
 import { art, colors } from "./art.js";
 import { byId, groups } from "./data.js";
 import { done, recent } from "./studio/shelf.js";
@@ -20,7 +21,7 @@ function result({ item, detail }, words) {
   const preview = g === 2 || g === 5;
   const sub = detail === groups[g] ? en : detail || en;
   return `<div class="searchRow">
-    <a href="#${id}">
+    <a href="${pathFor(id)}">
       <span class="searchArt" style="--bg:${colors[(i + g) % colors.length]}">${art(item)}</span>
       <span class="searchText">
         <strong>${highlight(name, words)}${done.has(id) ? icon("check") + '<span class="sr">已学完</span>' : ""}</strong>
@@ -179,7 +180,7 @@ export function siteSearch({ pause, stopCard, closeMenu }) {
     dialog.showModal();
     search(previous?.scope);
     if (previous) {
-      select(links.findIndex((link) => link.hash === previous.hash));
+      select(links.findIndex((link) => link.pathname === previous.path));
       body.scrollTop = previous.top;
       filters
         .querySelector('[aria-pressed="true"]')
@@ -278,9 +279,9 @@ export function siteSearch({ pause, stopCard, closeMenu }) {
   return {
     open,
     close,
-    snapshot: (hash) =>
+    snapshot: (path) =>
       dialog.open
-        ? { query: input.value, scope, top: body.scrollTop, hash }
+        ? { query: input.value, scope, top: body.scrollTop, path }
         : null,
   };
 }

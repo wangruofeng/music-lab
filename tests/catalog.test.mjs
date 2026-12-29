@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
+import { idForPath, pathFor } from "../src/routes.js";
 import { inGroup, items, groups, byId } from "../src/data.js";
 import {
   chronology,
@@ -37,28 +38,19 @@ test("README 栏目名、数量和文档链接跟随目录", () => {
   for (const [, path] of readme.matchAll(/\]\(\.\/([^)]+)\)/g))
     assert.ok(existsSync(path), path);
   const checklist = read("docs/验收.md");
-  const links = [...checklist.matchAll(/5186\/#([a-z0-9-]+)/g)].map(
-    (m) => m[1],
-  );
-  assert.ok(
-    links.includes("11-1") &&
-      links.includes("7-0") &&
-      links.includes("library"),
-  );
-  for (const ref of links) {
-    assert.ok(
-      byId.has(ref) ||
-        ref === "library" ||
-        (/^g\d+$/.test(ref) && groups[+ref.slice(1)]),
-      ref,
-    );
-  }
+  const links = [...checklist.matchAll(/5186(\/[^)\s]*)\)/g)].map((m) => m[1]);
+  assert.ok(links.includes("/studio/sequencer"));
+  assert.ok(links.includes("/genre-lab/arrangements"));
+  assert.ok(links.includes("/library"));
+  for (const [, path] of readme.matchAll(/music-lab\.wangruofeng007\.com(\/[^"]*)"/g))
+    links.push(path);
+  for (const path of links) assert.notEqual(idForPath(path), undefined, path);
   const ledger = read("docs/素材与谱例.md");
   assert.ok(ledger.includes(`${Object.keys(compass).length} 件具有参考音域`));
   for (const [i, row] of classical.entries()) {
     const line = ledger
       .split("\n")
-      .find((str) => str.includes("`#14-" + i + "`"));
+      .find((str) => str.includes("`" + pathFor("14-" + i) + "`"));
     assert.ok(line?.includes(works[i][0]), "缺少作品 " + works[i][0]);
     assert.ok(row[1].match(/\b1[789]\d{2}\b/), "应标明早期版本");
   }

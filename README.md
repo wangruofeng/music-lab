@@ -12,21 +12,21 @@
 <table>
 <tr>
   <td width="50%" align="center" valign="top">
-    <a href="https://music-lab.wangruofeng007.com/#7-0"><img src="./docs/images/7-00.png" alt="一段旋律，十种曲风界面" width="100%"></a><br>
+    <a href="https://music-lab.wangruofeng007.com/genre-lab/arrangements"><img src="./docs/images/7-00.png" alt="一段旋律，十种曲风界面" width="100%"></a><br>
     <strong>一段旋律，十种曲风</strong><br>让旋律保持不变，单独比较节奏和配器。
   </td>
   <td width="50%" align="center" valign="top">
-    <a href="https://music-lab.wangruofeng007.com/#11-1"><img src="./docs/images/11-1.png" alt="旋律与鼓点工作台界面" width="100%"></a><br>
+    <a href="https://music-lab.wangruofeng007.com/studio/sequencer"><img src="./docs/images/11-1.png" alt="旋律与鼓点工作台界面" width="100%"></a><br>
     <strong>旋律与鼓点工作台</strong><br>点亮格子写下四小节，循环试听，导出 MIDI 或 WAV。
   </td>
 </tr>
 <tr>
   <td width="50%" align="center" valign="top">
-    <a href="https://music-lab.wangruofeng007.com/#g2"><img src="./docs/images/g2.png" alt="乐器图鉴界面" width="100%"></a><br>
+    <a href="https://music-lab.wangruofeng007.com/instruments"><img src="./docs/images/g2.png" alt="乐器图鉴界面" width="100%"></a><br>
     <strong>乐器图鉴</strong><br>听 80 种乐器的真实采样，比较它们的音色。
   </td>
   <td width="50%" align="center" valign="top">
-    <a href="https://music-lab.wangruofeng007.com/#g5"><img src="./docs/images/g5.png" alt="曲风百科界面" width="100%"></a><br>
+    <a href="https://music-lab.wangruofeng007.com/genres"><img src="./docs/images/g5.png" alt="曲风百科界面" width="100%"></a><br>
     <strong>曲风百科</strong><br>试听 80 种曲风，用左右方向键切换详情。
   </td>
 </tr>
@@ -107,7 +107,7 @@ npm run build
 npm run test:browser -- --all-widths
 ```
 
-- `npm test` 使用 Node.js 内置测试运行器，覆盖栏目、课程引用、图鉴素材、乐理、声部编排、工程、文件格式与信号分析。
+- `npm test` 使用 Node.js 内置测试运行器，覆盖栏目、页面路径、旧书签、课程引用、图鉴素材、乐理、声部编排、工程、文件格式与信号分析。
 - `npm run check:assets` 需要 FFmpeg 和 ffprobe。检查乐器与曲风素材的编码、尺寸、时长、解码、重复文件和元数据引用。
 - `npm run build` 生成 `dist/`，静态资源配置见 [wrangler.jsonc](./wrangler.jsonc)。
 - 浏览器测试使用本机构建，自动启动独立的本地预览，默认使用已安装的 Chrome。可通过 `MUSIC_BROWSER` 指定浏览器可执行文件。首次使用 WebKit 时运行 `npx playwright install webkit`，之后用 `npm run test:browser -- --webkit` 测试。`--fast` 跳过逐页巡检。测试用合成信号模拟麦克风，不读取硬件。更多细节见 [验收清单](./docs/验收.md)。
@@ -128,9 +128,15 @@ npm run test:browser -- --all-widths
 | [src/studio/classics.js](./src/studio/classics.js)、[src/studio/guide.js](./src/studio/guide.js)                                                                                                 | 公版谱例、导听、课程和词典               |
 | [scripts/](./scripts/)、[tests/](./tests/)                                                                                                                                                       | 素材检查、浏览器巡检和单元测试           |
 
+### 页面路径
+
+首页使用 `/`，「我的学习」使用 `/library`。栏目和条目采用小写英文路径，单词用短横线分隔。例如曲风实验室是 `/genre-lab`，曲风对比器是 `/genre-lab/compare`，虚拟钢琴是 `/tools/virtual-piano`。打开旧版数字书签时，地址栏会自动换成对应的新路径。
+
+开发和预览由 Vite 处理深层路径。Cloudflare Workers 的静态资源配置已启用单页应用回退。使用其他托管服务时，保留静态资源请求，将页面导航回退到 `/index.html`，确保直接打开和刷新都能加载页面。
+
 ### 维护内容
 
-栏目和条目使用从零开始的永久位置编号。`#g6` 是工具箱，`#6-0` 是虚拟钢琴。新增内容在对应列表末尾追加，保留旧编号，避免已有链接和学习进度指向别处。
+栏目和条目仍用从零开始的固定编号关联素材、学习进度和旧书签。新增内容时，在数据列表和 [src/routes.js](./src/routes.js) 的对应栏目末尾同步追加条目与路径名。修改展示名称时保留已有路径。站内链接使用 `groupPath(g)` 和 `pathFor(id)` 生成。
 
 - 新增互动实验时，在 `src/studio/catalog.js` 追加定义，在 `src/studio/views/` 导出对应的 `views` 映射，同时补齐卡片插图、相关链接和测试。
 - 乐器的说明、家族与音域位于 [src/studio/instruments.js](./src/studio/instruments.js)。图片、音源和署名按 [素材说明](./docs/素材与谱例.md) 维护。变调试听前需核对采样的实际基音。

@@ -1,3 +1,4 @@
+import { groupPath, pathFor } from "../../routes.js";
 import { byId, groups, items, inGroup } from "../../data.js";
 import { highlight, keywords, searchIndex } from "../../search.js";
 import { bindDictionary } from "../../search-view.js";
@@ -45,7 +46,7 @@ function route(s) {
     .split(" ")
     .map(
       (id) =>
-        `<a href="#${id}"><span>${byId.get(id).name}</span><small>${trackStatus(id)}</small></a>`,
+        `<a href="${pathFor(id)}"><span>${byId.get(id).name}</span><small>${trackStatus(id)}</small></a>`,
     )
     .join("")}</div>`;
     s.el("prev").disabled = current === 0;
@@ -165,7 +166,7 @@ function knowledge(s) {
         btn("last", "上个节点"),
       ) +
       `<div class="mindMap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${points.map((p) => `<path d="M50 50L${p.x} ${p.y}" stroke="#a5bcb2" stroke-width=".4" fill="none"/>`).join("")}</svg>
-   <a class="hub" href="#${current.id}">${current.name}</a>
+   <a class="hub" href="${pathFor(current.id)}">${current.name}</a>
    ${points.map(({ id, x, y }) => `<button data-hop="${id}" style="left:${x}%;top:${y}%">${byId.get(id).name}</button>`).join("")}
    </div><p><strong>${current.name} · ${trackStatus(current.id)}</strong>　${current.tip}</p>
    ${toolbar(link(current.id, "打开条目"), ...ids.slice(8).map((id) => btn("to-" + id, byId.get(id).name)))}` +
@@ -197,7 +198,7 @@ function knowledge(s) {
       matches
         .map(
           (x) =>
-            `<a href="#${x.id}"><span>${x.name}</span><small>${groups[x.g]}</small></a>`,
+            `<a href="${pathFor(x.id)}"><span>${x.name}</span><small>${groups[x.g]}</small></a>`,
         )
         .join("") || note("当前条件下没有条目。");
   }
@@ -210,7 +211,7 @@ function knowledge(s) {
       view.innerHTML = sections
         .map(
           ([name, ids]) =>
-            `<h3>${name}</h3><div class="lessons">${ids.map((n) => `<a href="#g${n}"><span>${groups[n]}</span><small>${inGroup(n).filter((x) => done.has(x.id)).length} / ${inGroup(n).length}</small></a>`).join("")}</div>`,
+            `<h3>${name}</h3><div class="lessons">${ids.map((n) => `<a href="${groupPath(n)}"><span>${groups[n]}</span><small>${inGroup(n).filter((x) => done.has(x.id)).length} / ${inGroup(n).length}</small></a>`).join("")}</div>`,
         )
         .join("");
       return;

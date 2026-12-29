@@ -1,3 +1,4 @@
+import { pathFor } from "../routes.js";
 // 标准控件与页面生命周期。用户文本只通过 textContent、value 或 esc 插入。
 export const seq = (n, fn = (i) => i) =>
   Array.from({ length: n }, (_, i) => fn(i));
@@ -69,7 +70,7 @@ export const toolbar = (...content) =>
   `<div class="tools">${content.join("")}</div>`;
 export const note = (text) => `<p class="explain">${text}</p>`;
 export const link = (id, label) =>
-  `<a class="studyLink" href="#${id}">${esc(label)}</a>`;
+  `<a class="studyLink" href="${pathFor(id)}">${esc(label)}</a>`;
 export const panel = (title, content) =>
   `<div class="pane"><h3>${title}</h3>${content}</div>`;
 export const controls = (...html) =>

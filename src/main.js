@@ -1,3 +1,4 @@
+import { canonicalURL, groupPath, idForPath, pathFor } from "./routes.js";
 import { instrumentList, instrumentMeta } from "./studio/views/orchestra";
 import { genreList, genreDetail } from "./genre-view";
 import "./range-control.css";
@@ -61,7 +62,7 @@ function update() {
 function cards(list) {
   return `<div class="cards">${list
     .map((x) => {
-      const card = `<a href="#${x.id}" style="--bg:${x.g === 2 ? "#fafafa" : colors[(x.i + x.g) % 6]}"><div>${art(x)}</div><strong>${x.name} ${done.has(x.id) ? icon("check") + '<span class="sr">已学完</span>' : ""}</strong><small>${x.en}</small></a>`;
+      const card = `<a href="${pathFor(x.id)}" style="--bg:${x.g === 2 ? "#fafafa" : colors[(x.i + x.g) % 6]}"><div>${art(x)}</div><strong>${x.name} ${done.has(x.id) ? icon("check") + '<span class="sr">已学完</span>' : ""}</strong><small>${x.en}</small></a>`;
       return x.g === 2 || x.g === 5
         ? `<div class="auditionCard">${card}${previewButton(x)}</div>`
         : card;
@@ -85,7 +86,7 @@ function dispose() {
 function navigation(g) {
   const order = [-1, 0, 2, 3, 5, 7, 11, 12, 6, 13];
   if (!order.includes(g) && g >= 0) order.splice(2, 0, g);
-  return `<div class="navBar"><nav aria-label="栏目">${order.map((n) => `<a ${g === n ? 'class="active" aria-current="page"' : ""} href="#${n < 0 ? "" : "g" + n}">${groups[n] || "探索"}</a>`).join("")}</nav>
+  return `<div class="navBar"><nav aria-label="栏目">${order.map((n) => `<a ${g === n ? 'class="active" aria-current="page"' : ""} href="${groupPath(n)}">${groups[n] || "探索"}</a>`).join("")}</nav>
  <button id="browse" aria-expanded="false" aria-controls="directory">${icon("grid")}目录</button></div>
  <div hidden id="directory">${directory()}</div><article></article>`;
 }
@@ -135,11 +136,9 @@ function pageKeys(page, switchGenre) {
 function render() {
   dispose();
   update();
-  const hash = location.hash.slice(1),
-    item = byId.get(hash);
-  const g =
-    item?.g ??
-    (hash === "library" ? -2 : groups.findIndex((_, i) => hash === "g" + i));
+  const id = idForPath(location.pathname);
+  const item = byId.get(id);
+  const g = item?.g ?? (id === "library" ? -2 : groups.findIndex((_, i) => id === "g" + i));
   document.title =
     (item?.name ||
       groups[g] ||
@@ -153,39 +152,44 @@ function render() {
   document.querySelector("#browse").onclick = (e) =>
     menu(e.currentTarget.getAttribute("aria-expanded") !== "true");
   const page = main.querySelector("article");
+  if (id === undefined) {
+    document.title = "找不到页面 · Music Lab";
+    page.innerHTML = '<h1 class="listTitle">找不到页面</h1><a class="link" href="/">返回首页</a>';
+    return;
+  }
   if (g === -2) {
     session = studioSession(page);
     library(session, cards);
     return;
   }
   if (item) {
-    visit(hash);
+    visit(id);
     const pos = items.indexOf(item);
     const draw = () => {
       const button = document.querySelector("#done");
-      button.setAttribute("aria-pressed", done.has(hash));
-      button.innerHTML = done.has(hash) ? icon("check") + "已学完" : "标记学完";
+      button.setAttribute("aria-pressed", done.has(id));
+      button.innerHTML = done.has(id) ? icon("check") + "已学完" : "标记学完";
       const keep = document.querySelector("#keep");
-      keep.setAttribute("aria-pressed", saved.has(hash));
-      keep.innerHTML = icon("bookmark") + (saved.has(hash) ? "已收藏" : "收藏");
+      keep.setAttribute("aria-pressed", saved.has(id));
+      keep.innerHTML = icon("bookmark") + (saved.has(id) ? "已收藏" : "收藏");
       update();
     };
     const recommendations =
       g === 5 ? ["7-1", "7-3", "7-4"] : related(item).slice(0, 5);
     page.innerHTML = `<section class="${item.studio ? "workshop" : ""}">
-   <div class="sectionHeading"><a href="#g${g}">${groups[g]}</a><button id="keep"></button></div>
+   <div class="sectionHeading"><a href="${groupPath(g)}">${groups[g]}</a><button id="keep"></button></div>
    <h1>${item.name}</h1><small>${item.en}</small><p>${item.tip}</p>
    <h2 class="sr">互动内容</h2><div id="lab"></div>
    ${recommendations.length ? `<aside class="more"><strong>相关学习</strong>${recommendations.map(studyLink).join("")}</aside>` : ""}
-   <footer>${pos ? `<a rel="prev" aria-keyshortcuts="ArrowLeft" href="#${items[pos - 1].id}" title="${items[pos - 1].name}">上一项</a>` : "<span></span>"}<button id="done"></button>${pos + 1 < items.length ? `<a rel="next" aria-keyshortcuts="ArrowRight" href="#${items[pos + 1].id}" title="${items[pos + 1].name}">下一项</a>` : "<span></span>"}</footer>
+   <footer>${pos ? `<a rel="prev" aria-keyshortcuts="ArrowLeft" href="${pathFor(items[pos - 1].id)}" title="${items[pos - 1].name}">上一项</a>` : "<span></span>"}<button id="done"></button>${pos + 1 < items.length ? `<a rel="next" aria-keyshortcuts="ArrowRight" href="${pathFor(items[pos + 1].id)}" title="${items[pos + 1].name}">下一项</a>` : "<span></span>"}</footer>
   </section>`;
     draw();
     document.querySelector("#done").onclick = () => {
-      mark(hash);
+      mark(id);
       draw();
     };
     document.querySelector("#keep").onclick = () => {
-      mark(hash, saved);
+      mark(id, saved);
       draw();
     };
     if (g !== 5) document.onkeydown = pageKeys(page);
@@ -221,8 +225,8 @@ function render() {
   }
   const resume = recent.find((id) => !done.has(id));
   page.innerHTML =
-    `<div class="hero"><div><small>音乐入门 · 第一课</small><h1>一首音乐，有几层？</h1><p>先听完整的四个声部，再关掉鼓组或低音。<br>你还能跟着音乐打拍子吗？</p><a class="link" href="#0-0">从第一课开始</a></div><div id="lab"></div></div>
- <div class="shortcuts">${resume ? `<a href="#${resume}">继续学习 · ${byId.get(resume).name}</a>` : ""}${["0-10", "13-1", "13-0", "13-2", "15-0"].map(studyLink).join("")}</div>` +
+    `<div class="hero"><div><small>音乐入门 · 第一课</small><h1>一首音乐，有几层？</h1><p>先听完整的四个声部，再关掉鼓组或低音。<br>你还能跟着音乐打拍子吗？</p><a class="link" href="${pathFor("0-0")}">从第一课开始</a></div><div id="lab"></div></div>
+ <div class="shortcuts">${resume ? `<a href="${pathFor(resume)}">继续学习 · ${byId.get(resume).name}</a>` : ""}${["0-10", "13-1", "13-0", "13-2", "15-0"].map(studyLink).join("")}</div>` +
     [
       [7],
       [2, [0, 5, 9, 18, 23]],
@@ -235,7 +239,7 @@ function render() {
     ]
       .map(
         ([n, ids]) =>
-          `<h2>${groups[n]}<a href="#g${n}">查看全部</a></h2>` +
+          `<h2>${groups[n]}<a href="${groupPath(n)}">查看全部</a></h2>` +
           cards(ids ? ids.map((i) => byId.get(n + "-" + i)) : inGroup(n)),
       )
       .join("") +
@@ -245,30 +249,52 @@ function render() {
 }
 // 返回长列表时回到刚才的卡片。只记录当前历史项，直接打开链接仍从页首开始。
 history.scrollRestoration = "manual";
-window.onhashchange = () => {
-  const previous = history.state?.musicBrowse;
+function normalizeURL() {
+  const url = canonicalURL(location);
+  if (url) history.replaceState(history.state, "", url);
+}
+function showPage(previous) {
   search.close();
   render();
   scrollTo(0, previous?.top ?? 0);
   if (previous?.search) search.open(previous.search);
-};
+}
+function openPage(path) {
+  if (path === location.pathname) {
+    search.close();
+    return;
+  }
+  const musicBrowse = { top: scrollY, search: search.snapshot(path) };
+  history.replaceState({ ...history.state, musicBrowse }, "");
+  history.pushState(null, "", path);
+  showPage();
+}
+window.addEventListener("popstate", () => {
+  normalizeURL();
+  showPage(history.state?.musicBrowse);
+});
+document.addEventListener("music-navigate", (e) => openPage(e.detail));
 document.addEventListener("click", (e) => {
-  const a = e.target.closest("a");
+  const a = e.target.closest("a[href]");
+  if (!e.target.closest("#browse,#directory") || a) menu(false);
   if (
-    a?.getAttribute("href")?.startsWith("#") &&
+    a &&
+    !a.target &&
+    !a.hasAttribute("download") &&
+    a.origin === location.origin &&
+    !a.hash &&
+    !a.search &&
+    idForPath(a.pathname) !== undefined &&
+    e.button === 0 &&
     !e.defaultPrevented &&
     !e.metaKey &&
     !e.ctrlKey &&
     !e.shiftKey &&
     !e.altKey
   ) {
-    if (a.hash !== location.hash) {
-      const musicBrowse = { top: scrollY, search: search.snapshot(a.hash) };
-      history.replaceState({ ...history.state, musicBrowse }, "");
-    }
-    search.close();
+    e.preventDefault();
+    openPage(a.pathname);
   }
-  if (!e.target.closest("#browse,#directory") || a) menu(false);
 });
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || e.isComposing || e.defaultPrevented) return;
@@ -300,4 +326,5 @@ window.onpagehide = pause;
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) pause();
 });
+normalizeURL();
 render();
