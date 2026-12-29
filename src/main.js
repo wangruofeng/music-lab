@@ -3,6 +3,7 @@ import { instrumentList, instrumentMeta } from "./studio/views/orchestra";
 import { genreList, genreDetail } from "./genre-view";
 import "./range-control.css";
 import "./style.css";
+import "./select-control.css";
 import "./studio/studio.css";
 import { groups, items, byId, inGroup } from "./data";
 import { art, colors } from "./art";

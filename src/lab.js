@@ -1,3 +1,4 @@
+import { selectControl } from "./select-control.js";
 import { keyboard, light } from "./studio/keys";
 import { diagram } from "./theory.js";
 import { context, master, registerMedia } from "./studio/audio";
@@ -49,7 +50,7 @@ const play =
 const range = (id, label, min, max, v) =>
   `<label>${label}<input id="${id}" type="range" min="${min}" max="${max}" value="${v}"><output></output></label>`;
 const select = (id, name, arr, index = 0) =>
-  `<span class="select-control"><select id="${id}" aria-label="${name}">${arr.map((a, k) => '<option value="' + k + '" ' + (k === index ? "selected" : "") + ">" + a + "</option>").join("")}</select></span>`;
+  selectControl(arr, { id, label: name, value: index });
 const val = (id) => +$("#" + id).value;
 function bindRanges(change = () => {}) {
   all("#lab input[type=range]").forEach((e) => {

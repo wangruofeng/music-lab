@@ -1,16 +1,10 @@
 import { pathFor } from "../routes.js";
+import { escapeHtml as esc, selectControl, selectOptions as options } from "../select-control.js";
 // 标准控件与页面生命周期。用户文本只通过 textContent、value 或 esc 插入。
 export const seq = (n, fn = (i) => i) =>
   Array.from({ length: n }, (_, i) => fn(i));
 export const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-export const esc = (value) =>
-  String(value).replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
-  );
+export { esc, options };
 export const time = (seconds) =>
   Math.floor(seconds / 60) +
   ":" +
@@ -50,16 +44,8 @@ export const btn = (id, text, style = "") =>
   `<button type="button" data-id="${id}" class="${style}">${text}</button>`;
 export const player = (text = "播放") =>
   btn("listen", icon("play") + text, "primary");
-export function options(list, val = 0) {
-  return list
-    .map((v, i) => {
-      const [key, text] = Array.isArray(v) ? v : [i, v];
-      return `<option value="${esc(key)}"${String(key) === String(val) ? " selected" : ""}>${esc(text)}</option>`;
-    })
-    .join("");
-}
 export function select(key, label, list, val = 0) {
-  return `<label class="field">${label}<span class="select-control"><select data-id="${key}" aria-label="${label}">${options(list, val)}</select></span></label>`;
+  return `<label class="field">${label}${selectControl(list, { dataId: key, label, value: val })}</label>`;
 }
 export function range(key, label, min, max, val, step = 1, suffix = "") {
   return `<label class="knob"><span>${label}</span><input data-id="${key}" type="range" aria-label="${label}" min="${min}" max="${max}" step="${step}" value="${val}" data-unit="${suffix}"><output>${val}${suffix}</output></label>`;

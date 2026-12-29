@@ -1,4 +1,5 @@
 import { navigate, pathFor } from "./routes.js";
+import { selectControl } from "./select-control.js";
 import { genres } from "./genres";
 import { items } from "./data";
 import { stop } from "./lab";
@@ -34,7 +35,8 @@ export function genreList(page, list, cards) {
           key === "speed"
             ? ["慢速", "中速", "快速", "自由速度"]
             : [...new Set(list.map((item) => value(item, key)))].sort();
-        return `<label>${label}<span class="select-control"><select name="${key}"><option value="">全部</option>${values.map((v) => `<option ${selected[key] === v ? "selected" : ""}>${v}</option>`).join("")}</select></span></label>`;
+        const choices = [["", "全部"], ...values.map((v) => [v, v])];
+        return `<label>${label}${selectControl(choices, { name: key, value: selected[key] ?? "" })}</label>`;
       })
       .join("")}<button type="reset">重置</button></form>
     </div><div id="results"></div>`;

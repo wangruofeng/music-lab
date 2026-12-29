@@ -292,25 +292,6 @@ output {
   text-align: center;
   margin-bottom: 0;
 }
-.select-control {
-  position: relative;
-}
-.select-control:after {
-  position: absolute;
-  content: "";
-  pointer-events: none;
-  width: 6px;
-  height: 6px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg);
-  right: 13px;
-  top: 13px;
-}
-select {
-  appearance: none;
-  padding-right: 34px;
-}
 .pair {
   text-align: center;
   gap: 36px;
@@ -482,15 +463,6 @@ nav a.active {
 nav a:not(.active):hover {
   background: #f1f2f4;
   color: #242424;
-}
-.select-control:after {
-  top: 50%;
-  right: 11px;
-  transform: translateY(-70%) rotate(45deg);
-}
-.select-control {
-  display: inline-flex;
-  align-items: center;
 }
 button,
 nav a,

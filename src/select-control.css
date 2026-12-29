@@ -1,0 +1,39 @@
+.select-control {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.select-control::after {
+  position: absolute;
+  inset-inline-end: 14px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  box-sizing: border-box;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  content: "";
+  pointer-events: none;
+  transform: translateY(-70%) rotate(45deg);
+}
+
+.select-control > select {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  padding-inline-end: 34px;
+  text-overflow: ellipsis;
+}
+
+@media (forced-colors: active) {
+  .select-control::after {
+    display: none;
+  }
+
+  .select-control > select {
+    appearance: auto;
+    padding-inline-end: 8px;
+  }
+}
