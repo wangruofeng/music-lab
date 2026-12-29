@@ -25,6 +25,25 @@ import { mount } from "./studio/index";
 import { siteSearch } from "./search-view.js";
 
 const main = document.querySelector("main");
+// load 不冒泡。渲染前在捕获阶段监听，覆盖懒加载、缓存命中和原位换图。
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const imageSources = new WeakMap();
+document.addEventListener(
+  "load",
+  ({ target }) => {
+    if (!(target instanceof HTMLImageElement) || target.closest(".logo")) return;
+    const src = target.currentSrc;
+    if (!src || imageSources.get(target) === src) return;
+    imageSources.set(target, src);
+    if (!reducedMotion.matches)
+      target.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 280,
+        easing: "ease-out",
+      });
+  },
+  true,
+);
+
 let session, detachPlayer;
 volumeControls();
 const stopCard = cardAudio(document.body, pause);
