@@ -106,6 +106,8 @@ npm start
 
 打开 <http://127.0.0.1:5186/>。端口占用时以终端打印的地址为准。使用 Vite 提供站点，静态资源路径相对于站点根目录。
 
+需要录制功能演示或制作宣传片时，参阅[项目 Skills 清单与换机指引](./AGENTS.md)。
+
 ```bash
 npm test
 npm run check:assets
