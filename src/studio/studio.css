@@ -95,15 +95,13 @@ button:disabled {
 }
 .githubLink {
   flex: none;
-  font-size: 14px;
-  font-weight: 600;
+  width: 36px;
+  padding: 0;
+  justify-content: center;
 }
 .githubLink:focus-visible {
   outline: 2px solid var(--leaf);
   outline-offset: 2px;
-}
-@media (max-width: 840px) {
-  .githubLink span { display: none; }
 }
 .libraryLink,
 .githubLink {
