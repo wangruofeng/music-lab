@@ -12,21 +12,21 @@
 <table>
 <tr>
   <td width="50%" align="center" valign="top">
-    <a href="https://music-lab.wangruofeng007.com/genre-lab/arrangements"><img src="./docs/images/7-00.png" alt="一段旋律，十种曲风界面" width="100%"></a><br>
+    <a href="https://music-lab.wangruofeng007.com/genre-lab/arrangements"><img src="./docs/images/7-00.webp" alt="一段旋律，十种曲风界面" width="100%"></a><br>
     <strong>一段旋律，十种曲风</strong><br>让旋律保持不变，单独比较节奏和配器。
   </td>
   <td width="50%" align="center" valign="top">
-    <a href="https://music-lab.wangruofeng007.com/studio/sequencer"><img src="./docs/images/11-1.png" alt="旋律与鼓点工作台界面" width="100%"></a><br>
+    <a href="https://music-lab.wangruofeng007.com/studio/sequencer"><img src="./docs/images/11-1.webp" alt="旋律与鼓点工作台界面" width="100%"></a><br>
     <strong>旋律与鼓点工作台</strong><br>点亮格子写下四小节，循环试听，导出 MIDI 或 WAV。
   </td>
 </tr>
 <tr>
   <td width="50%" align="center" valign="top">
-    <a href="https://music-lab.wangruofeng007.com/instruments"><img src="./docs/images/g2.png" alt="乐器图鉴界面" width="100%"></a><br>
+    <a href="https://music-lab.wangruofeng007.com/instruments"><img src="./docs/images/g2.webp" alt="乐器图鉴界面" width="100%"></a><br>
     <strong>乐器图鉴</strong><br>听 80 种乐器的真实采样，比较它们的音色。
   </td>
   <td width="50%" align="center" valign="top">
-    <a href="https://music-lab.wangruofeng007.com/genres"><img src="./docs/images/g5.png" alt="曲风百科界面" width="100%"></a><br>
+    <a href="https://music-lab.wangruofeng007.com/genres"><img src="./docs/images/g5.webp" alt="曲风百科界面" width="100%"></a><br>
     <strong>曲风百科</strong><br>试听 80 种曲风，用左右方向键切换详情。
   </td>
 </tr>
