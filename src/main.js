@@ -1,125 +1,294 @@
-import { diagram } from "./theory";
+import { instrumentList, instrumentMeta } from "./studio/views/orchestra";
+import { genres } from "./genres";
+import { genreList, genreDetail } from "./genre-view";
 import "./range-control.css";
 import "./style.css";
-import { groups, items } from "./data";
+import "./studio/studio.css";
+import { groups, items, byId, inGroup } from "./data";
 import { art, colors } from "./art";
-import { lab, stop } from "./lab";
+import { lab, stop, disposeLab } from "./lab";
+import { studioSession, icon } from "./studio/ui";
+import { toolLinks } from "./studio/catalog";
+import { registerMedia, volumeControls } from "./studio/audio";
+import { cardAudio, previewButton } from "./studio/card-audio.js";
+import {
+  done,
+  saved,
+  recent,
+  mark,
+  visit,
+  related,
+  studyLink,
+  library,
+  directory,
+} from "./studio/shelf";
+import { mount } from "./studio/index";
+
 const main = document.querySelector("main"),
-  search = document.querySelector("input[type=search]");
-const done = new Set(JSON.parse(localStorage.musicProgress || "[]"));
+  search = document.querySelector("header [type=search]");
+const compact = matchMedia("(max-width:660px)");
+const fullHint = search.placeholder;
+function updateHint() {
+  search.placeholder = compact.matches ? "搜索" : fullHint;
+}
+compact.addEventListener("change", updateHint);
+updateHint();
+let session, detachPlayer;
+volumeControls();
+const stopCard = cardAudio(main, pause);
+document
+  .querySelector(".libraryLink")
+  .insertAdjacentHTML("afterbegin", icon("bookmark"));
 function update() {
-  document.querySelector("#progress").textContent =
-    "已学 " + done.size + " / " + items.length;
+  const text = "已学 " + done.size + " / " + items.length;
+  document.querySelector("#progress").textContent = text;
+  const libraryLink = document.querySelector(".libraryLink");
+  libraryLink.title = "我的学习 · " + text;
+  libraryLink.setAttribute("aria-label", "我的学习和收藏，" + text);
 }
 function cards(list) {
-  return (
-    '<div class="cards">' +
-    list
-      .map(
-        (x) =>
-          `<a href="#${x.id}" style="--bg:${x.g === 2 ? "#fafafa" : colors[x.i % 6]}"><div>${art(x)}</div><strong>${x.name} ${done.has(x.id) ? "✓" : ""}</strong><small>${x.en}</small></a>`,
-      )
-      .join("") +
-    "</div>"
-  );
+  return `<div class="cards">${list
+    .map((x) => {
+      const card = `<a href="#${x.id}" style="--bg:${x.g === 2 ? "#fafafa" : colors[(x.i + x.g) % 6]}"><div>${art(x)}</div><strong>${x.name} ${done.has(x.id) ? icon("check") + '<span class="sr">已学完</span>' : ""}</strong><small>${x.en}</small></a>`;
+      return x.g === 2 || x.g === 5
+        ? `<div class="auditionCard">${card}${previewButton(x)}</div>`
+        : card;
+    })
+    .join("")}</div>`;
+}
+function pause() {
+  stopCard();
+  session?.interrupt();
+  stop();
+}
+function dispose() {
+  stopCard();
+  session?.close();
+  session = null;
+  disposeLab();
+  detachPlayer?.();
+  detachPlayer = null;
+  document.onkeydown = null;
+}
+function navigation(g) {
+  const order = [-1, 0, 2, 3, 5, 7, 11, 12, 6, 13];
+  if (!order.includes(g) && g >= 0) order.splice(2, 0, g);
+  return `<div class="navBar"><nav aria-label="栏目">${order.map((n) => `<a ${g === n ? 'class="active" aria-current="page"' : ""} href="#${n < 0 ? "" : "g" + n}">${groups[n] || "探索"}</a>`).join("")}</nav>
+ <button id="browse" aria-expanded="false" aria-controls="directory">${icon("grid")}目录</button></div>
+ <div hidden id="directory">${directory()}</div><div id="searchResults" hidden></div><article></article>`;
+}
+function menu(open, focus = false) {
+  const b = document.querySelector("#browse");
+  b.setAttribute("aria-expanded", open);
+  document.querySelector("#directory").hidden = !open;
+  if (focus) b.focus();
 }
 function render() {
-  stop();
-  document.onkeydown = null;
+  dispose();
   update();
   const hash = location.hash.slice(1),
-    q = search.value.trim().toLowerCase();
-  const item = items.find((x) => x.id === hash),
-    g = item?.g ?? groups.findIndex((_, i) => hash === "g" + i);
+    item = byId.get(hash);
+  const g =
+    item?.g ??
+    (hash === "library" ? -2 : groups.findIndex((_, i) => hash === "g" + i));
   document.title =
-    (item?.name || groups[g] || "看见音乐，听懂音乐") + " · Music Lab";
-  main.innerHTML =
-    "<nav>" +
-    ["探索", ...groups]
-      .map(
-        (name, k) =>
-          `<a class="${!q && g === k - 1 ? "active" : ""}" href="#${k ? "g" + (k - 1) : ""}">${name}</a>`,
-      )
-      .join("") +
-    "</nav><article></article>";
-  document
-    .querySelector(".active")
-    ?.scrollIntoView({ inline: "center", block: "nearest" });
-  const page = document.querySelector("article");
-  if (q) {
-    const list = items.filter((x) =>
-      (x.name + x.en + x.tip + groups[x.g]).toLowerCase().includes(q),
-    );
-    page.innerHTML =
-      "<h2>搜索结果 · " +
-      list.length +
-      "</h2>" +
-      (list.length ? cards(list) : "换个词试试，例如「钢琴」或「节拍」。");
+    (item?.name ||
+      groups[g] ||
+      (g === -2 ? "我的学习" : "看见音乐，听懂音乐")) + " · Music Lab";
+  main.innerHTML = navigation(g);
+  const active = main.querySelector(".active");
+  if (active)
+    active.parentElement.scrollLeft =
+      active.offsetLeft -
+      (active.parentElement.clientWidth - active.offsetWidth) / 2;
+  document.querySelector("#browse").onclick = (e) =>
+    menu(e.currentTarget.getAttribute("aria-expanded") !== "true");
+  const page = main.querySelector("article");
+  if (g === -2) {
+    session = studioSession(page);
+    library(session, cards);
     return;
   }
   if (item) {
+    visit(hash);
     const pos = items.indexOf(item);
     const draw = () => {
-      document.querySelector("#done").textContent = done.has(hash)
-        ? "✓ 已学完"
-        : "标记学完";
+      const button = document.querySelector("#done");
+      button.setAttribute("aria-pressed", done.has(hash));
+      button.innerHTML = done.has(hash) ? icon("check") + "已学完" : "标记学完";
+      const keep = document.querySelector("#keep");
+      keep.setAttribute("aria-pressed", saved.has(hash));
+      keep.innerHTML = icon("bookmark") + (saved.has(hash) ? "已收藏" : "收藏");
       update();
     };
-    page.innerHTML = `<section><a href="#g${g}">← ${groups[g]}</a><h1>${item.name}</h1><small>${item.en}</small><p>${item.tip}</p><div id="lab"></div><footer>${pos ? '<a href="#' + items[pos - 1].id + '">← 上一项</a>' : ""}<button id="done"></button>${pos + 1 < items.length ? '<a href="#' + items[pos + 1].id + '">下一项 →</a>' : ""}</footer></section>`;
+    const recommendations =
+      g === 5 ? ["7-1", "7-3", "7-4"] : related(item).slice(0, 5);
+    page.innerHTML = `<section class="${item.studio ? "workshop" : ""}">
+   <div class="sectionHeading"><a href="#g${g}">${groups[g]}</a><button id="keep"></button></div>
+   <h1>${item.name}</h1><small>${item.en}</small><p>${item.tip}</p>
+   <h2 class="sr">互动内容</h2><div id="lab"></div>
+   ${recommendations.length ? `<aside class="more"><strong>相关学习</strong>${recommendations.map(studyLink).join("")}</aside>` : ""}
+   <footer>${pos ? `<a href="#${items[pos - 1].id}" title="${items[pos - 1].name}">← 上一项</a>` : "<span></span>"}<button id="done"></button>${pos + 1 < items.length ? `<a href="#${items[pos + 1].id}" title="${items[pos + 1].name}">下一项 →</a>` : "<span></span>"}</footer>
+  </section>`;
     draw();
     document.querySelector("#done").onclick = () => {
-      if (done.has(hash)) done.delete(hash);
-      else done.add(hash);
-      localStorage.musicProgress = JSON.stringify([...done]);
+      mark(hash);
       draw();
     };
+    document.querySelector("#keep").onclick = () => {
+      mark(hash, saved);
+      draw();
+    };
+    if (item.studio) {
+      session = studioSession(document.querySelector("#lab"));
+      try {
+        mount(session, item);
+      } catch (error) {
+        console.error(error);
+        session.handle(error);
+      }
+      return;
+    }
     lab(item);
-    if (g === 3)
-      document
-        .querySelector("#lab")
-        .insertAdjacentHTML("afterend", diagram(item.i));
+    if (g === 2) instrumentMeta(page, item);
+    if (g === 5) {
+      genreDetail(item);
+      detachPlayer = registerMedia(page.querySelector("audio"));
+    }
     return;
   }
   if (g >= 0) {
-    const list = items.filter((x) => x.g === g);
+    const list = inGroup(g);
+    if (g === 2) return instrumentList(page, list, cards);
+    if (g === 5) return genreList(page, list, cards);
     page.innerHTML =
-      "<h2>" + groups[g] + " · " + list.length + "</h2>" + cards(list);
+      `<h1 class="listTitle">${groups[g]} · ${list.length}</h1>` +
+      cards(list) +
+      (g === 6
+        ? "<h2>更多实验工具</h2>" + cards(toolLinks.map((id) => byId.get(id)))
+        : "");
     return;
   }
+  const resume = recent.find((id) => !done.has(id));
   page.innerHTML =
-    `<div class="hero"><div><small>MUSIC LAB　 /　 01</small><h1>一首音乐，有几层？</h1><p>先听完整的四个声部，再关掉鼓组或低音。<br>你还能跟着音乐打拍子吗？</p><a class="link" href="#0-0">从第一课开始　→</a></div><div id="lab"></div></div>` +
+    `<div class="hero"><div><small>音乐入门 · 第一课</small><h1>一首音乐，有几层？</h1><p>先听完整的四个声部，再关掉鼓组或低音。<br>你还能跟着音乐打拍子吗？</p><a class="link" href="#0-0">从第一课开始</a></div><div id="lab"></div></div>
+ <div class="shortcuts">${resume ? `<a href="#${resume}">继续学习 · ${byId.get(resume).name}</a>` : ""}${["0-10", "13-1", "13-0", "13-2", "15-0"].map(studyLink).join("")}</div>` +
     [
+      [7],
       [2, [0, 5, 9, 18, 23]],
-      [6, [0, 2, 3, 4, 5]],
+      [5, [20, 61, 12, 47, 16]],
+      [11],
+      [8],
+      [6, [0, 2, 7, 8, 11]],
+      [12, [0, 1, 2, 3, 4]],
       [0, [1, 2, 3, 4, 5]],
-      [5, [0, 1, 3, 5, 9]],
     ]
       .map(
         ([n, ids]) =>
-          "<h2>" +
-          groups[n] +
-          '<a href="#g' +
-          n +
-          '">查看全部　→</a></h2>' +
-          cards(ids.map((i) => items.find((x) => x.g === n && x.i === i))),
+          `<h2>${groups[n]}<a href="#g${n}">查看全部</a></h2>` +
+          cards(ids ? ids.map((i) => byId.get(n + "-" + i)) : inGroup(n)),
       )
-      .join("");
+      .join("") +
+    "<h2>全部栏目</h2>" +
+    directory();
   lab(items[0]);
 }
+function showSearch() {
+  stopCard();
+  const q = search.value.trim().toLowerCase();
+  const results = document.querySelector("#searchResults");
+  menu(false);
+  if (q && results.hidden) pause();
+  results.hidden = !q;
+  main.querySelector("article").hidden = !!q;
+  if (!q) {
+    results.replaceChildren();
+    return;
+  }
+  const list = items.filter((x) =>
+    [
+      x.name,
+      x.en,
+      x.tip,
+      groups[x.g],
+      ...(x.g === 5 ? Object.values(genres[x.i]) : []),
+    ]
+      .join(" ")
+      .toLowerCase()
+      .includes(q),
+  );
+  results.innerHTML =
+    '<h1 class="listTitle">搜索结果 · ' +
+    list.length +
+    "</h1>" +
+    (list.length
+      ? cards(list)
+      : "<p>没有找到相关条目。试试「钢琴」「爵士」或「混音」。</p>");
+}
+// 返回长列表时回到刚才的卡片。只记录当前历史项，直接打开链接仍从页首开始。
+history.scrollRestoration = "manual";
 window.onhashchange = () => {
+  const previous = history.state?.musicBrowse;
   search.value = "";
   render();
-  scrollTo(0, 0);
-};
-document.onclick = (e) => {
-  if (e.target.closest("a")?.hash === location.hash && search.value) {
-    search.value = "";
-    render();
+  if (previous?.query) {
+    search.value = previous.query;
+    showSearch();
   }
+  scrollTo(0, previous?.top ?? 0);
 };
-search.oninput = render;
-window.onpagehide = stop;
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a");
+  if (
+    a?.getAttribute("href")?.startsWith("#") &&
+    a.hash !== location.hash &&
+    !e.defaultPrevented &&
+    !e.metaKey &&
+    !e.ctrlKey &&
+    !e.shiftKey &&
+    !e.altKey
+  ) {
+    history.replaceState(
+      { ...history.state, musicBrowse: { top: scrollY, query: search.value } },
+      "",
+    );
+  }
+  if (
+    a?.getAttribute("href") === "#" + location.hash.slice(1) &&
+    search.value
+  ) {
+    search.value = "";
+    showSearch();
+  }
+  if (!e.target.closest("#browse,#directory") || a) menu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (!document.querySelector("#directory").hidden) {
+    menu(false, true);
+    return;
+  }
+  if (search.value) {
+    search.value = "";
+    showSearch();
+    search.focus();
+    return;
+  }
+  pause();
+});
+document.addEventListener("progress-merged", render);
+document.addEventListener("storage-unavailable", () => {
+  if (document.querySelector("#memoryHint")) return;
+  document
+    .querySelector("header")
+    .insertAdjacentHTML(
+      "afterend",
+      '<p id="memoryHint" role="status">本地存储不可用，本次更改仅保留到页面关闭。</p>',
+    );
+});
+search.oninput = showSearch;
+window.onpagehide = pause;
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) stop();
+  if (document.hidden) pause();
 });
 render();

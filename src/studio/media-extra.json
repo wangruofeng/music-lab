@@ -1,0 +1,727 @@
+[
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:EdmundWayneBassoon.JPG",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0",
+      "Kencf0618"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Woodwinds/Bassoon/sus/PSBassoon_C2_v2_1.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Yamaha_Flute_YFL-A421S.png",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Yamaha Corporation"
+    ],
+    "sound": [
+      "https://theremin.music.uiowa.edu/MISaltoflute.html",
+      "Lawrence Fritts · University of Iowa MIS",
+      "自由使用"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Paas_floote.jpg",
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0",
+      "celesteh"
+    ],
+    "sound": [
+      "https://theremin.music.uiowa.edu/MISbassflute.html",
+      "Lawrence Fritts · University of Iowa MIS",
+      "自由使用"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:BC1550_Tosca_Mib.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Fotograf=Denis Gliksman, Nutzungsberechtigte=Buffet Crampon"
+    ],
+    "sound": [
+      "https://theremin.music.uiowa.edu/MISEbclarinet.html",
+      "Lawrence Fritts · University of Iowa MIS",
+      "自由使用"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:BC_basscl_Prestige_1193_%2B_Yamaha_VCL_622.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Edition and collage Gisbert König"
+    ],
+    "sound": [
+      "https://theremin.music.uiowa.edu/MISbassclarinet.html",
+      "Lawrence Fritts · University of Iowa MIS",
+      "自由使用"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Yamaha_Saxophone_YSS-875_EX.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Yamaha Corporation"
+    ],
+    "sound": [
+      "https://theremin.music.uiowa.edu/MISsopranosaxophone.html",
+      "Lawrence Fritts · University of Iowa MIS",
+      "自由使用"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:WANZ_Instrument_2024-09_IMG_7780_edit3.jpg",
+      "CC BY 4.0",
+      "https://creativecommons.org/licenses/by/4.0",
+      "Jonathanischoice"
+    ],
+    "sound": [
+      "https://theremin.music.uiowa.edu/MISbasstrombone.html",
+      "Lawrence Fritts · University of Iowa MIS",
+      "自由使用"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Vibraphone_overhead_with_mallets.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Why? I Ask"
+    ],
+    "sound": [
+      "https://theremin.music.uiowa.edu/MIS-Pitches-2012/MISVibraphone2012.html",
+      "Lawrence Fritts · University of Iowa MIS",
+      "自由使用"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Crotales_-_Paiste_brand.jpg",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0",
+      "Xylosmygame at English Wikipedia"
+    ],
+    "sound": [
+      "https://theremin.music.uiowa.edu/MIScrotales.html",
+      "Lawrence Fritts · University of Iowa MIS",
+      "自由使用"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Scotland_Independence_March,_28_March_2026_(32).jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Lucas Kendall"
+    ],
+    "sound": [
+      "https://github.com/freepats/bagpipe/blob/496f2f6e82f226d650e270c0f0ad5febbebec249/samples/C5_31.flac",
+      "FreePats · bagpipe",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Handpans_2020_by_Glenn_Francis.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Toglenn"
+    ],
+    "sound": [
+      "https://github.com/freepats/hang-D-minor/blob/fdeca2ec981ab374607f250bccb1452b531ac13a/samples/D4_01.flac",
+      "FreePats · hang-D-minor",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:2016-01_Ocarina_front.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "0x010C"
+    ],
+    "sound": [
+      "https://github.com/freepats/ocarina1/blob/241bdfde388624d9ea598ac183c3e50071c89924/samples/D5_01.flac",
+      "FreePats · ocarina1",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Marimba_One_4000_Series.jpg",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0",
+      "Marimbaone"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Marimba/Marimba_hit_Outrigger_C4_loud_01.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Deagan_Roundtop_Glockenspiel_(5050123684).jpg",
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0",
+      "vxla from Chicago, US"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Glock/glock_medium_C5.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Claves_hg.jpg",
+      "CC BY 3.0",
+      "https://creativecommons.org/licenses/by/3.0",
+      "Hannes Grobe (talk)"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Claves1_Hit_v2_rr1_Sum.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "打击乐采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Bongos,_Kubanische_Bauart.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Rodriguez4444"
+    ],
+    "sound": [
+      "https://github.com/freepats/world-percussion/blob/e54eb2912a0d6d4444ab205d52f778e27da0fc96/samples/Bongos/2_04.flac",
+      "FreePats · world-percussion",
+      "CC0"
+    ],
+    "label": "打击乐采样 · 同一采样重复两次"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Homemade_caj%C3%B3n.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Luislema"
+    ],
+    "sound": [
+      "https://github.com/freepats/world-percussion/blob/e54eb2912a0d6d4444ab205d52f778e27da0fc96/samples/CajonFlamenco/205.flac",
+      "FreePats · world-percussion",
+      "CC0"
+    ],
+    "label": "打击乐采样 · 同一采样重复两次"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Castagnetten,_BK-NM-11430-78.jpg",
+      "CC0",
+      "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "Rijksmuseum"
+    ],
+    "sound": [
+      "https://github.com/freepats/world-percussion/blob/e54eb2912a0d6d4444ab205d52f778e27da0fc96/samples/Castanets/09.flac",
+      "FreePats · world-percussion",
+      "CC0"
+    ],
+    "label": "打击乐采样 · 同一采样重复两次"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Goblet_drum_-_MIM_PHX_(2022-04-06_02.21.31_by_Terry_Ballard).jpg",
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0",
+      "Terry Ballard from Merrick, New York, USA"
+    ],
+    "sound": [
+      "https://github.com/freepats/world-percussion/blob/e54eb2912a0d6d4444ab205d52f778e27da0fc96/samples/Darbuka/doom_01_06.flac",
+      "FreePats · world-percussion",
+      "CC0"
+    ],
+    "label": "打击乐采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Two_egg_shakers_and_a_chicken_egg_01.jpg",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0",
+      "Paju~commonswiki"
+    ],
+    "sound": [
+      "https://github.com/freepats/world-percussion/blob/e54eb2912a0d6d4444ab205d52f778e27da0fc96/samples/EggShaker/slow_09.wav",
+      "FreePats · world-percussion",
+      "CC0"
+    ],
+    "label": "打击乐采样 · 同一采样重复两次"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:VeelkleurigesambaballenvoorhetKleurenboek.jpg",
+      "Public domain",
+      "",
+      "Ischa1"
+    ],
+    "sound": [
+      "https://github.com/freepats/world-percussion/blob/e54eb2912a0d6d4444ab205d52f778e27da0fc96/samples/Maracas/02_03.wav",
+      "FreePats · world-percussion",
+      "CC0"
+    ],
+    "label": "打击乐采样 · 同一采样重复两次"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Pandeireta_Galega.JPG",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0",
+      "Andiemusik1986"
+    ],
+    "sound": [
+      "https://github.com/freepats/world-percussion/blob/e54eb2912a0d6d4444ab205d52f778e27da0fc96/samples/Tambourine/05.flac",
+      "FreePats · world-percussion",
+      "CC0"
+    ],
+    "label": "打击乐采样 · 同一采样重复两次"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Collectie_Nationaal_Museum_van_Wereldculturen_TM-6335-1a_Enkelvellige_tonvormige_buistrom,_onderdeel_van_een_set_Cuba.jpg",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0",
+      "Nationaal Museum van Wereldculturen"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Conga-HitN_v2_rr2_Sum.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "打击乐采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Tuned_Chromatic_Cowbells_(from_Emil_Richards_Collection).jpg",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0",
+      "Xylosmygame at English Wikipedia"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Cowbell1_Hit_v2_rr1_Sum.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "打击乐采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Phoenix-Musical_Instrument_Museum-Puerto_Rican_G%C3%BCiro.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Marine 69-71"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Guiro-M_v1_Sum.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "打击乐采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:TamTam.jpg",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/",
+      "Tatoute"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/LogDrumHi_MedM_v2_rr1_Sum.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "打击乐采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Rehtacka.jpg",
+      "CC BY-SA 2.5",
+      "https://creativecommons.org/licenses/by-sa/2.5",
+      "Matěj Baťha"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Ratchet1-Fast_v1_rr1_Sum.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "打击乐采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Brass_Sleigh_Bells_on_Wood_Rod.jpg",
+      "Public domain",
+      "",
+      "Hugo A. Krallman 制作"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Sleighbells_Hit_v1_rr1_Mid.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "打击乐采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Clash_cymbals.jpg",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0",
+      "Andrewa"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/VSCO%201%20Percussion/varMetal/Cymbals/clash/crash_hit_mp_loose.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "打击乐采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Timpani,_Yamaha_pedal_timpani.jpg",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0",
+      "Skoch3"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Timpani/Timpani2_Hit_v4_rr2_Sum.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Gong_1_III_2025.jpg",
+      "CC0",
+      "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "Mojmir Churavy"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/gongHit_mf.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "打击乐采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Yamaha_Deagan_chimes_(from_LA_Percussion_Rentals).jpg",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0",
+      "Xylosmygame at English Wikipedia"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/TB_hit_C5_v4_rr1.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Modern-Agogo.jpg",
+      "Public domain",
+      "",
+      "Freddythehat at English Wikipedia"
+    ],
+    "sound": [
+      "https://commons.wikimedia.org/wiki/File:Agogo.ogg",
+      "Freddythehat · Wikimedia Commons",
+      "公有领域"
+    ],
+    "label": "高低双铃 · 两次单独敲击"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:2011-09-17._%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B9_%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D1%8C_%D0%B2_%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5_286.jpg",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0",
+      "Andrew Butko"
+    ],
+    "sound": [
+      "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Percussion/Anvil_Hit1_v2_Sum.wav",
+      "Versilian Studios · VSCO 2 CE",
+      "CC0"
+    ],
+    "label": "打击乐采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:K_Constantinople_Big_Band_Ride_21.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Subdivision by zero"
+    ],
+    "sound": [
+      "https://github.com/freepats/muldjordkit/blob/719fe72bc6693b94f1229674e202881145ab44ed/samples/RideL/6-RideL.flac",
+      "Lars Muldjord · MuldjordKit / FreePats",
+      "CC BY 4.0"
+    ],
+    "label": "打击乐采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Crash_41808_18%22_B8_firmy_Sabian.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "https://muzyczny.pl"
+    ],
+    "sound": [
+      "https://github.com/freepats/muldjordkit/blob/719fe72bc6693b94f1229674e202881145ab44ed/samples/CrashL/5-CrashL.flac",
+      "Lars Muldjord · MuldjordKit / FreePats",
+      "CC BY 4.0"
+    ],
+    "label": "打击乐采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Aachinatypes.jpg",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/",
+      "Original uploader was Andrewa at en.wikipedia"
+    ],
+    "sound": [
+      "https://github.com/freepats/muldjordkit/blob/719fe72bc6693b94f1229674e202881145ab44ed/samples/China/4-China.flac",
+      "Lars Muldjord · MuldjordKit / FreePats",
+      "CC BY 4.0"
+    ],
+    "label": "打击乐采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:TomTom.JPG",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0",
+      "ZooFari at English Wikipedia"
+    ],
+    "sound": [
+      "https://github.com/freepats/muldjordkit/blob/719fe72bc6693b94f1229674e202881145ab44ed/samples/Tom3/14-Tom3.flac",
+      "Lars Muldjord · MuldjordKit / FreePats",
+      "CC BY 4.0"
+    ],
+    "label": "打击乐采样",
+    "alternate": {
+      "labels": [
+        "侧面",
+        "俯视"
+      ],
+      "photo": [
+        "https://commons.wikimedia.org/wiki/File:Yamaha_Club_Custom_Toms_(Swirl_Black).jpg",
+        "CC BY 2.0",
+        "https://creativecommons.org/licenses/by/2.0",
+        "Dave Kobrehel from CH"
+      ]
+    }
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Erhu_in_the_Mets.jpg",
+      "CC0",
+      "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "The Metropolitan Museum of Art · 佚名"
+    ],
+    "sound": [
+      "https://github.com/sfzinstruments/aliexpress-erhu/blob/6615047b2fd06126877483e97b8bb4af9d00b080/Samples/st/erhu_d5_st_rr2.wav",
+      "SFZ Instruments · aliexpress-erhu",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Playing_Gayageum_(6013979757).jpg",
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0",
+      "Tonio Vega from Paris (France), France"
+    ],
+    "sound": [
+      "https://freesound.org/people/spt3125/sounds/24558/",
+      "spt3125 · Freesound",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Baritone_Saxophone_Amati.png",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Amati Kraslice"
+    ],
+    "sound": [
+      "https://github.com/sfzinstruments/karoryfer.bear-sax/blob/7abb3c652525a15dfac80e1b5dfbba9964ee568f/Samples/c2_looped_f.wav",
+      "SFZ Instruments · karoryfer.bear-sax",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:RendonInstruments.JPG",
+      "CC BY 3.0",
+      "https://creativecommons.org/licenses/by/3.0",
+      "Infrogmation of New Orleans"
+    ],
+    "sound": [
+      "https://github.com/sfzinstruments/ganjo/blob/ccff5cd5cd3b513873a48994c07724d9d3c39e1c/Common/Banjo_Common%20-%20C5.wav",
+      "SFZ Instruments · ganjo",
+      "CC0"
+    ],
+    "label": "单音采样 · 同一采样重复两次",
+    "alternate": {
+      "labels": [
+        "实拍场景",
+        "乐器特写"
+      ],
+      "photo": [
+        "https://commons.wikimedia.org/wiki/File:Guitar_banjo.png",
+        "CC BY-SA 3.0",
+        "https://creativecommons.org/licenses/by-sa/3.0",
+        "User:Infrogmation"
+      ],
+      "initial": 1
+    }
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Dos_bloques.JPG",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0",
+      "Ferbr1"
+    ],
+    "sound": [
+      "https://theremin.music.uiowa.edu/MIShandpercussion.html",
+      "Lawrence Fritts · University of Iowa MIS",
+      "自由使用"
+    ],
+    "label": "打击乐采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Kalimba,_wood.jpg",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0",
+      "Gizlog"
+    ],
+    "sound": [
+      "https://freesound.org/people/hollandm/sounds/691783/",
+      "hollandm · Freesound",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Yamaha_Recorder_YRN-814.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Yamaha Corporation"
+    ],
+    "sound": [
+      "https://freesound.org/people/gvalentini/sounds/399367/",
+      "gvalentini · Freesound",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:16-hole_chrom_10-hole_diatonic.jpg",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/",
+      "George Leung"
+    ],
+    "sound": [
+      "https://freesound.org/people/Soparnik/sounds/763242/",
+      "Soparnik · Freesound",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Decorated_djembe.JPG",
+      "CC0",
+      "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "Michi Henning"
+    ],
+    "sound": [
+      "https://freesound.org/people/Infinita08/sounds/460949/",
+      "Infinita08 · Freesound",
+      "CC0"
+    ],
+    "label": "打击乐采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Gulyas_Ferenc_csikofejes_tenorcitera.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Vesztoi kult"
+    ],
+    "sound": [
+      "https://github.com/sfzinstruments/hungarian_zither/blob/973d9445ba890661a4f4cd8e417d36134fb5f337/Samples/down/prime_zither_a4_down_rr1.flac",
+      "SFZ Instruments · hungarian_zither",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:Flute_de_pan_MHNT_ETH_AC_NH_31_Sav%C3%A8s.jpg",
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0",
+      "Didier Descouens"
+    ],
+    "sound": [
+      "https://freesound.org/people/PanPiper5/sounds/427080/",
+      "PanPiper5 · Freesound",
+      "CC0"
+    ],
+    "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://commons.wikimedia.org/wiki/File:ClavecinRuckers%26Taskin.JPG",
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0",
+      "Gérard Janot"
+    ],
+    "sound": [
+      "https://freesound.org/people/pjcohen/sounds/381488/",
+      "pjcohen · Freesound",
+      "CC0"
+    ],
+    "label": "单音采样"
+  }
+]

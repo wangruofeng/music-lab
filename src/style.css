@@ -290,38 +290,9 @@ output {
   line-height: 50px;
   text-align: center;
 }
-#dots .now,
-.keyboard .now {
+#dots .now {
   background: #385f53;
   color: white;
-}
-.keyboard {
-  position: relative;
-  display: flex;
-  margin: 10px auto 26px;
-}
-.keyboard button {
-  flex: 1;
-  padding: 0;
-  height: 180px;
-  border-radius: 0 0 6px 6px;
-  display: flex;
-  align-items: end;
-  justify-content: center;
-  padding-bottom: 8px;
-}
-.keyboard .black {
-  position: absolute;
-  width: var(--w);
-  height: 60%;
-  background: #333;
-  border: 0;
-}
-.keyboard .lit {
-  background: #a9d8c3;
-}
-.keyboard button.now {
-  background: #385f53;
 }
 #read {
   text-align: center;
@@ -429,10 +400,6 @@ footer {
     min-width: 78px;
     padding: 0 8px;
   }
-  .keyboard button {
-    height: 130px;
-    font-size: 11px;
-  }
   .params input {
     width: 90px;
   }
@@ -504,4 +471,139 @@ figcaption {
 .credit {
   margin-top: 8px;
   line-height: 1.9;
+}
+
+:focus-visible {
+  outline: 2px solid #395f93;
+  outline-offset: 3px;
+}
+nav {
+  gap: 8px;
+  padding-inline: 5px;
+  margin-inline: -5px;
+}
+nav a {
+  padding: 7px 13px;
+  flex: none;
+}
+nav a.active {
+  background: #303030;
+  color: white;
+}
+nav a:not(.active):hover {
+  background: #f1f2f4;
+  color: #242424;
+}
+input[type="search"] {
+  border-radius: 10px;
+  padding-left: 36px;
+  background: #fafafa
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23686868' stroke-width='1.6'%3E%3Ccircle cx='7.5' cy='7.5' r='5.4'/%3E%3Cpath d='m12 12 4 4'/%3E%3C/svg%3E")
+    no-repeat 11px center;
+}
+input[type="search"]:focus {
+  background-color: white;
+}
+.select-control:after {
+  top: 50%;
+  right: 11px;
+  transform: translateY(-70%) rotate(45deg);
+}
+.select-control {
+  display: inline-flex;
+  align-items: center;
+}
+button,
+nav a,
+.track,
+.select-control,
+.record label {
+  user-select: none;
+}
+.cards a {
+  min-width: 0;
+  transition: border-color 0.16s;
+}
+.cards strong,
+.cards small {
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.cards small {
+  margin-top: 3px;
+}
+.cards a > div:has(.genreCover) {
+  background: #f1f1ef;
+  overflow: hidden;
+  aspect-ratio: 3/2;
+  height: auto;
+}
+.cards a:has(.genreCover) {
+  border-color: transparent;
+  border-radius: 0;
+  overflow: visible;
+}
+.cards a:has(.genreCover) > div {
+  border-radius: 11px;
+}
+.cards a:has(.genreCover) :is(strong, small) {
+  margin-inline: 2px;
+}
+.cards a:has(.genreCover) strong {
+  margin-top: 10px;
+}
+.cards a:has(.genreCover) small {
+  margin-bottom: 6px;
+}
+.cards a:has(.genreCover):hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cards .check,
+#done .check {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  vertical-align: -3px;
+  color: inherit;
+}
+#done[aria-pressed="true"] {
+  background: #e5f2e9;
+  color: #21563b;
+  border-color: #cce2d4;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .genreCover {
+    transition: transform 0.25s;
+  }
+  .cards a:hover .genreCover {
+    transform: scale(1.035);
+  }
+}
+@media (max-width: 660px) {
+  nav {
+    gap: 6px;
+  }
+  nav a {
+    padding: 7px 11px;
+  }
+  input[type="search"] {
+    font-size: 16px;
+    padding-left: 32px;
+    background-position: 8px center;
+  }
+  input[type="search"]::placeholder {
+    font-size: 13px;
+  }
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
+  }
 }

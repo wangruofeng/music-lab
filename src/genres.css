@@ -1,0 +1,191 @@
+.genreCover,
+.record img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.genreFilters {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.genreFilters label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  color: #666;
+  flex: 1;
+  min-width: 130px;
+}
+.genreFilters select {
+  width: 100%;
+  min-width: 0;
+  padding: 0 30px 0 10px;
+}
+.matches {
+  display: block;
+  margin: 15px 0;
+  color: #666;
+}
+.record {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 24px;
+}
+.record img {
+  aspect-ratio: 3/2;
+  border-radius: 14px;
+}
+.record > div {
+  min-width: 0;
+}
+.record audio {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+}
+.record label {
+  font-size: 14px;
+  cursor: pointer;
+}
+.record small {
+  margin-left: 10px;
+}
+.record p {
+  margin-bottom: 0;
+}
+.facts {
+  display: grid;
+  grid-template-columns: 6em 1fr;
+  gap: 14px 12px;
+  margin: 26px 0;
+}
+.facts dt {
+  color: #686868;
+}
+.facts dd {
+  margin: 0;
+}
+.facts dd:has(a) {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.facts a {
+  background: #f4f4f4;
+  border-radius: 7px;
+  padding: 4px 10px;
+}
+.facts a:hover,
+.facts a:focus-visible {
+  background: #e6e6e6;
+}
+@media (max-width: 720px) {
+  .record {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .genreFilters label {
+    flex-basis: 40%;
+  }
+  .facts {
+    grid-template-columns: 5em 1fr;
+  }
+}
+
+.genreHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 6px 0 20px;
+}
+.genreHeading .listTitle,
+.genreHeading .matches {
+  margin: 0;
+}
+.genreHeading .listTitle {
+  gap: 12px;
+  font-size: 25px;
+  letter-spacing: -0.5px;
+}
+.genreHeading .matches {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.filterToggle {
+  display: none;
+}
+.genreFilters {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) auto;
+  margin-bottom: 26px;
+}
+.genreFilters label,
+.genreFilters .select-control {
+  min-width: 0;
+}
+.genreFilters select:has(option:checked:not([value=""])) {
+  border-color: #898989;
+  color: #222;
+}
+.genreFilters button:disabled {
+  color: #777;
+  background: #f7f7f7;
+  cursor: default;
+}
+.record > a {
+  display: block;
+  aspect-ratio: 3/2;
+  border-radius: 14px;
+  background: #f4f4f4;
+  cursor: zoom-in;
+}
+.record label {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 36px;
+}
+.record input {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: #333;
+}
+.record .keyboardHint {
+  font-size: 13px;
+}
+.record p {
+  margin-top: 8px;
+}
+.facts {
+  align-items: baseline;
+}
+@media (max-width: 1050px) {
+  .genreFilters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .genreFilters button {
+    justify-self: start;
+  }
+}
+@media (max-width: 720px) {
+  .filterToggle {
+    display: block;
+  }
+  #filters:not(.open),
+  .record .keyboardHint {
+    display: none;
+  }
+  .genreFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .genreHeading .listTitle {
+    font-size: 22px;
+  }
+}

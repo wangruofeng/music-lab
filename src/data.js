@@ -1,3 +1,6 @@
+import { newInstruments } from "./studio/instruments.js";
+import { additions, chapters } from "./studio/catalog.js";
+import { expansion } from "./genre-expansion.js";
 export const groups = [
   "音乐入门",
   "声音的秘密",
@@ -6,6 +9,7 @@ export const groups = [
   "节奏实验室",
   "曲风百科",
   "音乐工具箱",
+  ...chapters,
 ];
 const raw = [
   `音乐的层次|Layers|分别开关鼓、低音、和弦与高音。先找到规律的脉搏，再听哪一层最容易跟着哼。|mix
@@ -111,9 +115,24 @@ const raw = [
 波形发生器|Oscillator|切换波形，调整频率，观察滤波前的波形。|wave
 乐器对比器|Compare|交替试听两种乐器的采样。音高和奏法可能不同，注意起音和余音。|compare`,
 ];
-export const items = raw.flatMap((s, g) =>
-  s.split("\n").map((line, i) => {
-    const [name, en, tip, type] = line.split("|");
-    return { name, en, tip, type, g, i, id: g + "-" + i };
-  }),
-);
+raw[2] += "\n" + newInstruments.map((row) => row.join("|")).join("\n");
+raw[5] +=
+  "\n" +
+  expansion
+    .map(({ name, en, tip, type }) => [name, en, tip, type].join("|"))
+    .join("\n");
+export const items = groups.flatMap((_, g) => {
+  const old = raw[g]?.split("\n").map((line) => line.split("|")) ?? [];
+  return [...old, ...(additions[g] || [])].map(([name, en, tip, type], i) => ({
+    name,
+    en,
+    tip,
+    type,
+    g,
+    i,
+    id: g + "-" + i,
+    studio: i >= old.length,
+  }));
+});
+export const byId = new Map(items.map((item) => [item.id, item]));
+export const inGroup = (g) => items.filter((item) => item.g === g);

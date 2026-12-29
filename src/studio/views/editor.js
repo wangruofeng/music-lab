@@ -1,0 +1,658 @@
+import {
+  seq,
+  toolbar,
+  btn,
+  select,
+  range,
+  check,
+  toggle,
+  esc,
+  paintRange,
+  saveFile,
+  note,
+  write,
+  read,
+  player,
+  clamp,
+} from "../ui.js";
+import {
+  arrangement,
+  plain,
+  rich,
+  harmony,
+  makeMix,
+  styles,
+} from "../score.js";
+import { pitch } from "../music.js";
+import {
+  defaults,
+  voices,
+  rows,
+  projectScore,
+  checkProject,
+  applyIdea,
+} from "../project.js";
+import { carry, receive } from "../transfer.js";
+import { inGroup } from "../../data.js";
+import { transport, transportUI, exportUI, roomIR } from "../transport.js";
+import { phrase, sequence } from "../audio.js";
+
+import { cursor } from "./arrange.js";
+const voiceNames = voices.map((id) => [id, inGroup(2)[id].name]);
+const chordOptions = Object.keys(harmony).map((c) => [c, c]);
+const selectChords = (changes) =>
+  `<div class="chordLine">${changes.map((c, i) => select("chord" + i, "第 " + (i + 1) + " 小节", chordOptions, c)).join("")}</div>`;
+function editor(s) {
+  const defaultProject = defaults(),
+    persisted = read("studioDraft", defaultProject);
+  let project = checkProject(persisted) ? persisted : defaultProject;
+  let bar = 0,
+    lastColumn = -1,
+    notes = rows;
+  let stored = read("studioProjects", []).filter(
+    (p) => typeof p?.title === "string" && checkProject(p.data),
+  );
+  let undo = [],
+    redo = [],
+    snapshot = "";
+  const mix = makeMix(4);
+  const idea = receive("11-1");
+  const changes =
+    idea?.type === "chords"
+      ? "用新和弦替换四小节的和声与贝斯"
+      : idea?.type === "melody"
+        ? "用两遍八拍旋律替换旋律轨及其音色"
+        : "把这一小节鼓点铺到四个小节";
+  s.html(`${
+    idea
+      ? `<div data-id="incoming" class="pane">
+ <strong>来自${esc(idea.name)}</strong><p>${changes}，速度改为 ${idea.bpm} BPM。其他轨道会保留，可以撤销。</p>
+ ${toolbar(btn("apply", "应用到当前工程", "primary"), btn("cancel", "暂不应用"))}</div>`
+      : ""
+  }
+ <div class="pane editor">
+ ${transportUI(project.bpm)}
+ ${toolbar(
+   select("voice", "旋律音色", voiceNames, project.voice),
+   select(
+     "style",
+     "伴奏",
+     styles.map((st) => st.name),
+     project.style,
+   ),
+   range("gate", "音长", 20, 110, project.gate, 1, "%"),
+ )}
+ ${selectChords(project.chords)}
+ ${toolbar(...seq(4, (i) => toggle("bar" + i, "第 " + (i + 1) + " 小节", i === 0)), check("follow", "跟随播放", false), check("allNotes", "显示半音", false))}
+ <div class="scrollBox rollBox" tabindex="0" aria-label="可横向滚动的乐谱网格"><div class="roll"></div></div>
+ ${toolbar(...["旋律", "和声", "贝斯", "节奏"].map((v, i) => toggle("enabled" + i, v, true)))}
+ ${toolbar(btn("copyBar", "复制到下一小节"), btn("clearBar", "清空本小节"), btn("undo", "撤销"), btn("redo", "重做"))}
+ ${note("每四格为一拍。每列可写一个旋律音，重复点击删除。音符持续到下一音，最长六格。可用方向键移动，空格切换。底部三行可同时敲击。")}
+ </div>
+ <h3>作品草稿</h3>
+ <div class="tools"><input type="text" maxlength="48" aria-label="作品名称" data-id="title" placeholder="给作品起个名字">${btn("save", "保存副本", "primary")}${btn("empty", "新建空白")}${btn("demo", "载入示例")}</div>
+ <div data-id="projects"></div>
+ ${toolbar(btn("project", "导出工程 JSON"), '<label class="fileButton">导入工程<input type="file" data-id="import" accept=".json,application/json"></label>', btn("wav", "导出 WAV"), btn("midi", "导出 MIDI"), btn("attribution", "采样署名 TXT"))}
+ ${note("当前工程在本机自动保存。工程文件包含四小节音符、鼓点、配器、速度和轨道开关。")}`);
+  function restoreChannels() {
+    project.enabled ??= [true, true, true, true];
+    mix.forEach((t, i) => {
+      t.mute = !project.enabled[i];
+      s.el("enabled" + i).setAttribute("aria-pressed", !t.mute);
+    });
+  }
+  restoreChannels();
+  function persist() {
+    const data = JSON.stringify(project);
+    if (data !== snapshot) {
+      if (snapshot) {
+        undo.push(snapshot);
+        if (undo.length > 100) undo.shift();
+        redo = [];
+      }
+      snapshot = data;
+      write("studioDraft", project);
+    }
+    s.el("undo").disabled = !undo.length;
+    s.el("redo").disabled = !redo.length;
+  }
+  function paint(at, channels, playing) {
+    const pos = playing ? Math.floor(at * 4) : -1;
+    if (pos === lastColumn) return;
+    lastColumn = pos;
+    if (playing && s.el("follow").checked && bar !== Math.floor(pos / 16))
+      showBar(Math.floor(pos / 16));
+    s.all("[data-col]").forEach((c) =>
+      c.classList.toggle(
+        "stepNow",
+        playing && bar * 16 + +c.dataset.col === pos,
+      ),
+    );
+    for (let i = 0; i < 4; i++)
+      s.el("chord" + i)
+        .closest("label")
+        .classList.toggle("chordNow", playing && i === Math.floor(at / 4));
+  }
+  const control = transport(s, {
+    getScore: () => projectScore(project),
+    getMix: () => mix,
+    paint,
+    name: "music-lab-sketch",
+  });
+  function grid() {
+    notes = s.el("allNotes").checked
+      ? seq(32, (i) => 79 - i)
+      : [
+          ...new Set([...rows, ...project.notes[bar].filter((n) => n != null)]),
+        ].sort((a, b) => b - a);
+    const labels = [...notes.map((n) => pitch(n)), "底鼓", "军鼓", "踩镲"];
+    const cell = (r, k) =>
+      `<button class="step" data-r="${r}" data-col="${k}" tabindex="${r === 0 && k === 0 ? 0 : -1}" aria-label="${labels[r]} 第 ${k + 1} 格"></button>`;
+    s.$(".roll").innerHTML =
+      "<span></span>" +
+      seq(
+        16,
+        (k) => `<span data-col="${k}">${k % 4 === 0 ? k / 4 + 1 : "·"}</span>`,
+      ).join("") +
+      labels
+        .map(
+          (name, r) => `<b>${name}</b>${seq(16, (k) => cell(r, k)).join("")}`,
+        )
+        .join("");
+    paintCells();
+  }
+  function paintCells() {
+    s.all(".step").forEach((b) => {
+      const row = +b.dataset.r,
+        col = +b.dataset.col;
+      const drum = row >= notes.length;
+      const selected = drum
+        ? project.drums[bar][row - notes.length][col]
+        : project.notes[bar][col] === notes[row];
+      b.classList.toggle("drum", drum);
+      b.setAttribute("aria-pressed", selected);
+    });
+  }
+  function showBar(i) {
+    bar = i;
+    lastColumn = -1;
+    seq(4).forEach((j) =>
+      s.el("bar" + j).setAttribute("aria-pressed", j === i),
+    );
+    grid();
+  }
+  function restore(p, history = false) {
+    control.halt();
+    project = p;
+    restoreChannels();
+    for (const [key, value] of Object.entries({
+      tempo: p.bpm,
+      gate: p.gate,
+      voice: p.voice,
+      style: p.style,
+    })) {
+      s.el(key).value = value;
+      if (s.el(key).type === "range") paintRange(s.el(key));
+    }
+    p.chords.forEach((c, i) => (s.el("chord" + i).value = c));
+    if (history) {
+      snapshot = JSON.stringify(p);
+      write("studioDraft", p);
+    }
+    showBar(bar);
+    persist();
+    control.seekTo(bar / 4);
+    control.rebuild();
+  }
+  s.on(s.$(".roll"), "keydown", (e) => {
+    const el = e.target.closest(".step");
+    if (!el) return;
+    let row = +el.dataset.r,
+      col = +el.dataset.col;
+    if (e.key === "ArrowLeft") col--;
+    else if (e.key === "ArrowRight") col++;
+    else if (e.key === "ArrowUp") row--;
+    else if (e.key === "ArrowDown") row++;
+    else return;
+    e.preventDefault();
+    const next = s.$(`[data-r="${row}"][data-col="${col}"]`);
+    if (next) {
+      el.tabIndex = -1;
+      next.tabIndex = 0;
+      next.focus();
+    }
+  });
+  s.on(s.$(".roll"), "click", (e) => {
+    const b = e.target.closest(".step");
+    if (!b) return;
+    const r = +b.dataset.r,
+      k = +b.dataset.col;
+    s.$('.step[tabindex="0"]').tabIndex = -1;
+    b.tabIndex = 0;
+    let event;
+    if (r < notes.length) {
+      const value = notes[r];
+      project.notes[bar][k] = project.notes[bar][k] === value ? null : value;
+      if (project.notes[bar][k] != null)
+        event = { n: value, id: project.voice };
+    } else {
+      const row = project.drums[bar][r - notes.length];
+      row[k] = !row[k];
+      if (row[k]) event = { n: null, id: [24, 23, 25][r - notes.length] };
+    }
+    paintCells();
+    persist();
+    control.rebuild(100);
+    if (event && s.el("listen").ariaPressed !== "true")
+      return phrase(s, [{ ...event, at: 0, len: 0.7 }]);
+  });
+  seq(4).forEach((i) => {
+    s.click("bar" + i, () => {
+      showBar(i);
+      control.seekTo(i / 4);
+    });
+    s.on("chord" + i, "change", () => {
+      project.chords[i] = s.val("chord" + i);
+      persist();
+      control.rebuild();
+    });
+    s.click("enabled" + i, () => {
+      project.enabled[i] = !project.enabled[i];
+      restoreChannels();
+      control.mix();
+      persist();
+    });
+  });
+  s.on("allNotes", "change", grid);
+  s.on("tempo", "input", () => {
+    project.bpm = s.num("tempo");
+  });
+  s.on("tempo", "change", persist);
+  for (const key of ["voice", "style", "gate"])
+    s.on(key, "change", () => {
+      project[key] = s.num(key);
+      persist();
+      control.rebuild();
+    });
+  s.click("copyBar", () => {
+    const next = (bar + 1) % 4;
+    project.notes[next] = [...project.notes[bar]];
+    project.drums[next] = project.drums[bar].map((r) => [...r]);
+    project.chords[next] = project.chords[bar];
+    s.el("chord" + next).value = project.chords[next];
+    persist();
+    showBar(next);
+    control.rebuild();
+  });
+  s.click("clearBar", () => {
+    project.notes[bar].fill(null);
+    project.drums[bar].forEach((row) => row.fill(false));
+    paintCells();
+    persist();
+    control.rebuild();
+  });
+  s.click("undo", () => {
+    if (undo.length) {
+      redo.push(snapshot);
+      restore(JSON.parse(undo.pop()), true);
+    }
+  });
+  s.click("redo", () => {
+    if (redo.length) {
+      undo.push(snapshot);
+      restore(JSON.parse(redo.pop()), true);
+    }
+  });
+  function shelf() {
+    s.el("projects").innerHTML = stored
+      .map(
+        (p, i) =>
+          `<div class="memo"><button data-load="${i}">打开</button><span>${esc(p.title)} · ${p.data.bpm} BPM</span><button data-delete="${i}">删除</button></div>`,
+      )
+      .join("");
+  }
+  s.on("projects", "click", (e) => {
+    const { load, delete: index } = e.target.dataset;
+    if (load != null) {
+      bar = 0;
+      restore(structuredClone(stored[load].data));
+      s.el("title").value = stored[load].title;
+    }
+    if (index != null) {
+      if (e.target.textContent === "确认删除") {
+        stored.splice(+index, 1);
+        write("studioProjects", stored);
+        shelf();
+      } else {
+        e.target.textContent = "确认删除";
+        setTimeout(() => {
+          e.target.textContent = "删除";
+        }, 3000);
+      }
+    }
+  });
+  s.click("save", () => {
+    stored.unshift({
+      title: s.val("title").trim() || "未命名作品 " + (stored.length + 1),
+      data: structuredClone(project),
+    });
+    write("studioProjects", stored);
+    shelf();
+  });
+  s.click("empty", () => {
+    const p = defaults();
+    p.notes.forEach((n) => n.fill(null));
+    p.drums.flat().forEach((n) => n.fill(false));
+    p.enabled = [true, false, false, true];
+    bar = 0;
+    restore(p);
+    s.el("title").value = "";
+  });
+  s.click("demo", () => {
+    bar = 0;
+    restore(defaults());
+    s.el("title").value = "";
+  });
+  s.click("project", () =>
+    saveFile(
+      "music-lab-sketch.json",
+      JSON.stringify(project, null, 2),
+      "application/json",
+    ),
+  );
+  s.on("import", "change", async (e, b) => {
+    const file = b.files[0];
+    if (!file) return;
+    b.value = "";
+    if (file.size > 100000)
+      throw new Error("请选择 Music Lab 导出的四小节工程。");
+    let data;
+    try {
+      data = JSON.parse(await file.text());
+    } catch {
+      throw new Error("无法读取这个工程文件。");
+    }
+    if (!checkProject(data))
+      throw new Error("工程数据不完整，当前草稿已保留。");
+    if (s.signal.aborted) return;
+    s.tell("");
+    bar = 0;
+    restore(data);
+  });
+  if (idea) {
+    s.click("apply", () => {
+      bar = 0;
+      restore(applyIdea(project, idea));
+      s.el("incoming").remove();
+      s.el("listen").focus();
+    });
+    s.click("cancel", () => {
+      s.el("incoming").remove();
+      s.el("listen").focus();
+    });
+  }
+  shelf();
+  persist();
+  showBar(0);
+}
+const patterns = [
+  ["上行与回落", [60, 62, 64, 65, 67, 69, 67, 64]],
+  ["级进", [60, 62, 64, 65, 67, 65, 64, 62]],
+  ["跳进", [60, 67, 64, 72, 69, 62, 67, 60]],
+  ["重复与变化", [60, 64, 67, 62, 60, 64, 69, 67]],
+  ["问答", [64, 67, 69, 71, 69, 67, 62, 60]],
+];
+function contour(s) {
+  let notes = [...patterns[0][1]],
+    chosen = 0;
+  s.html(`<div class="pane">
+ ${toolbar(
+   select(
+     "pattern",
+     "轮廓",
+     patterns.map((p) => p[0]),
+   ),
+   select("voice", "音色", voiceNames),
+   range("bpm", "BPM", 60, 180, 105),
+ )}
+ <div class="contour" data-id="line"></div><div data-id="steps" class="melodySteps"></div>
+ ${toolbar(btn("down", "降低半音"), btn("up", "升高半音"), player(), btn("reset", "恢复旋律"), btn("send", "带到工作台"))}
+ <p class="readout" data-id="read"></p>${note("每个点代表一拍。选中一个音改变高度，比较高潮出现的位置与句尾的方向。")}</div>`);
+  function draw() {
+    const x = (i) => 40 + i * 80,
+      y = (n) => 188 - (n - 48) * 5;
+    s.el("line").innerHTML =
+      `<svg viewBox="0 0 640 210" role="img" aria-label="旋律走向">${seq(5, (i) => `<path d="M0 ${i * 38 + 28}h640" stroke="#d3dcd7"/>`).join("")}<path d="${notes.map((n, i) => (i ? "L" : "M") + x(i) + " " + y(n)).join("")}" stroke="#659681" fill="none" stroke-width="3"/>${notes.map((n, i) => `<circle data-point="${i}" r="${i === chosen ? 11 : 7}" cx="${x(i)}" cy="${y(n)}" fill="${i === chosen ? "#183f35" : "#669d88"}"/>`).join("")}</svg>`;
+    s.el("steps").innerHTML = notes
+      .map(
+        (n, i) =>
+          `<button aria-pressed="${i === chosen}" data-note="${i}">${pitch(n)}</button>`,
+      )
+      .join("");
+    s.el("read").textContent =
+      "最高音 " +
+      pitch(Math.max(...notes)) +
+      " · 起止相差 " +
+      Math.abs(notes.at(-1) - notes[0]) +
+      " 个半音";
+    s.el("down").disabled = notes[chosen] === 48;
+    s.el("up").disabled = notes[chosen] === 79;
+  }
+  function adjust(n) {
+    notes[chosen] = clamp(notes[chosen] + n, 48, 79);
+    draw();
+    return phrase(s, sequence([notes[chosen]], 1, 1.4, s.num("voice")));
+  }
+  function init() {
+    s.pause();
+    notes = [...patterns[s.num("pattern")][1]];
+    chosen = 0;
+    draw();
+  }
+  s.on("steps", "click", (e) => {
+    if (e.target.dataset.note != null) {
+      chosen = +e.target.dataset.note;
+      const result = adjust(0);
+      s.$('[data-note="' + chosen + '"]').focus({ preventScroll: true });
+      return result;
+    }
+  });
+  s.on("line", "click", (e) => {
+    if (e.target.dataset.point != null) {
+      chosen = +e.target.dataset.point;
+      return adjust(0);
+    }
+  });
+  s.click("up", () => adjust(1));
+  s.click("down", () => adjust(-1));
+  s.click("reset", init);
+  s.click("send", () =>
+    carry("11-1", {
+      type: "melody",
+      notes,
+      bpm: s.num("bpm"),
+      voice: s.num("voice"),
+      name: "旋律的形状",
+    }),
+  );
+  s.on("pattern", "change", init);
+  s.click("listen", () =>
+    s.el("listen").ariaPressed === "true"
+      ? s.pause()
+      : phrase(s, sequence(notes, 1, 0.92, s.num("voice")), {
+          key: "listen",
+          bpm: s.num("bpm"),
+          onBeat: (t) => {
+            if (Math.floor(t) !== chosen) {
+              chosen = Math.floor(t);
+              draw();
+            }
+          },
+        }),
+  );
+  draw();
+}
+function progression(s) {
+  let changes = [...plain];
+  const mix = makeMix(3);
+  s.html(`<div class="pane">
+ ${toolbar(
+   ...[
+     ["流行", plain],
+     ["七和弦", rich],
+     ["下属到属", ["C", "F", "G7", "C"]],
+     ["小调终止", ["Am", "Dm", "E7", "Am"]],
+   ].map(([name], i) => btn("set" + i, name)),
+ )}
+ ${selectChords(changes)}
+ <div class="voicings"></div>
+ ${transportUI(100)}${toolbar(check("melody", "加入固定旋律", true), check("bass", "低音", true), btn("solo", "单独听和声"), btn("send", "带到工作台"))}
+ ${note("四个和弦各占一小节。换掉其中一个和弦，比较固定旋律中出现的张力与解决。")}</div>
+ ${exportUI()}`);
+  function draw() {
+    s.$(".voicings").innerHTML = changes
+      .map(
+        (ch, i) =>
+          `<button data-chord="${i}">${harmony[ch].map((n) => pitch(n, false)).join(" ")}</button>`,
+      )
+      .join("");
+  }
+  const control = transport(s, {
+    getScore: () => arrangement({ changes }).slice(0, 3),
+    getMix: () => mix,
+    paint: (at) => {
+      s.all(".voicings button").forEach((b, i) =>
+        b.classList.toggle("chordNow", i === Math.floor(at / 4)),
+      );
+    },
+    name: "progression",
+  });
+  [plain, rich, ["C", "F", "G7", "C"], ["Am", "Dm", "E7", "Am"]].forEach(
+    (value, i) =>
+      s.click("set" + i, () => {
+        changes = [...value];
+        changes.forEach((c, j) => (s.el("chord" + j).value = c));
+        draw();
+        control.rebuild();
+      }),
+  );
+  seq(4).forEach((i) =>
+    s.on("chord" + i, "change", () => {
+      changes[i] = s.val("chord" + i);
+      draw();
+      control.rebuild();
+    }),
+  );
+  s.on(s.$(".voicings"), "click", (e) => {
+    if (e.target.dataset.chord == null) return;
+    const ch = changes[+e.target.dataset.chord];
+    return phrase(
+      s,
+      sequence(harmony[ch], 0, 2.6).map((ev) => ({ ...ev, gain: 0.36 })),
+    );
+  });
+  s.on("melody", "change", () => {
+    mix[0].mute = !s.el("melody").checked;
+    control.mix();
+  });
+  s.on("bass", "change", () => {
+    mix[2].mute = !s.el("bass").checked;
+    control.mix();
+  });
+  s.click("send", () =>
+    carry("11-1", {
+      type: "chords",
+      chords: changes,
+      bpm: s.num("tempo"),
+      name: "和弦进行编辑器",
+    }),
+  );
+  s.click("solo", (e, b) => {
+    mix[1].solo = !mix[1].solo;
+    b.setAttribute("aria-pressed", mix[1].solo);
+    control.mix();
+  });
+  draw();
+}
+const variants = [
+  ["速度", "由 104 放慢到 72 BPM，比较乐句间的呼吸。"],
+  ["调式", "把第三、六、七级各降低一个半音，转为同主音自然小调。"],
+  ["配器", "用中提琴替代钢琴演奏主旋律，伴奏不变。"],
+  ["音区", "旋律整体升高八度，保留原有间隔。"],
+  ["断奏", "把主旋律每个音缩短，保留起音位置。"],
+  ["和声", "用七和弦替代原来的三和弦。"],
+  ["空间", "加入长混响，比较声音的远近感。"],
+  ["层次", "只留下主旋律，再把其余轨道加回来。"],
+];
+function feel(s) {
+  let variant = false;
+  const mix = makeMix();
+  s.html(`<div class="pane">${toolbar(
+    select(
+      "variable",
+      "改变条件",
+      variants.map(([title]) => title),
+    ),
+    toggle("a", "A · 原版", true),
+    toggle("b", "B · 变化"),
+  )}
+ <p data-id="idea"></p>
+ <div class="emotionRoll"></div>
+ ${transportUI(104)}
+ <label for="thought">写下听感</label><textarea data-id="thought" id="thought" placeholder="哪一版更适合夜景？令你作出判断的是哪一处声音？"></textarea>
+ ${note("每个条件单独保存一份本地笔记。")}</div>`);
+  s.el("tempo").closest("label").hidden = true;
+  const variable = () => (variant ? s.num("variable") : -1);
+  function getScore() {
+    const i = variable();
+    const parts = arrangement({
+      changes: i === 5 ? rich : plain,
+      minor: i === 1,
+      lead: i === 2 ? 6 : 0,
+      octave: i === 3 ? 1 : 0,
+      articulation: i === 4 ? 0.3 : 1,
+    });
+    s.$(".emotionRoll").innerHTML =
+      parts[0].events
+        .map(
+          (e) =>
+            `<i style="left:${(100 * e.at) / 16}%;bottom:${(e.n - 57) * 3}%;width:${(e.len / 16) * 100}%"></i>`,
+        )
+        .join("") + "<b></b>";
+    return parts;
+  }
+  function fx(ctx, bus) {
+    if (variable() !== 6) return bus;
+    const input = ctx.createGain(),
+      convolver = ctx.createConvolver(),
+      wet = ctx.createGain();
+    convolver.buffer = roomIR(ctx, 3.6);
+    wet.gain.value = 0.78;
+    input.connect(bus);
+    input.connect(convolver).connect(wet).connect(bus);
+    return input;
+  }
+  const key = () => "mood-note-" + s.num("variable");
+  const control = transport(s, {
+    getScore,
+    getMix: () => mix,
+    paint: (at) => cursor(s, at),
+    fx,
+  });
+  function choose(b) {
+    variant = b;
+    s.el("a").ariaPressed = String(!b);
+    s.el("b").ariaPressed = String(b);
+    mix[0].solo = variable() === 7;
+    s.el("tempo").value = variable() === 0 ? 72 : 104;
+    s.el("idea").textContent = variants[s.num("variable")][1];
+    s.el("thought").value = read(key(), "");
+    control.rebuild();
+  }
+  s.click("a", () => choose(false));
+  s.click("b", () => choose(true));
+  s.on("variable", "change", () => choose(false));
+  s.on("thought", "input", () => write(key(), s.val("thought")));
+  choose(false);
+}
+export const views = { sequencer: editor, progression, feel, contour };

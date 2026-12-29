@@ -239,17 +239,29 @@
   },
   {
     "photo": [
-      "https://commons.wikimedia.org/wiki/File:Oboe_Patricola_Artista_PT1.jpg",
-      "CC BY-SA 4.0",
-      "https://creativecommons.org/licenses/by-sa/4.0",
-      "Fratelli Patricola, Editor/Bearbeiter User:Gisbert K"
+      "https://commons.wikimedia.org/wiki/File:Oboe_MET_DP218074.jpg",
+      "CC0",
+      "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "The Metropolitan Museum of Art · Theodore Berteling 制作"
     ],
     "sound": [
       "https://github.com/sgossner/VSCO-2-CE/blob/52ceb8232052f43e60090dbdccc6eff7d0252ac2/Woodwinds/Oboe/Sus/Oboe_Sus_D4_v1_Main.wav",
       "Versilian Studios · VSCO 2 CE",
       "CC0"
     ],
-    "label": "单音采样"
+    "label": "单音采样",
+    "alternate": {
+      "labels": [
+        "馆藏实物",
+        "现代双簧管"
+      ],
+      "photo": [
+        "https://commons.wikimedia.org/wiki/File:Oboe_Patricola_Artista_PT1.jpg",
+        "CC BY-SA 4.0",
+        "https://creativecommons.org/licenses/by-sa/4.0",
+        "Fratelli Patricola, Editor/Bearbeiter User:Gisbert K"
+      ]
+    }
   },
   {
     "photo": [
