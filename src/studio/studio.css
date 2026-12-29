@@ -209,7 +209,6 @@ main {
 .fileButton:hover {
   background: #e6ede9;
 }
-#searchResults,
 #shelf {
   padding: 16px 0 60px;
 }
@@ -568,10 +567,6 @@ article > .tools button[aria-pressed="true"] {
   }
   header > div {
     gap: 6px;
-  }
-  header input[type="search"] {
-    max-width: 180px;
-    flex: 1;
   }
   .pane {
     padding: 16px;
@@ -2569,7 +2564,7 @@ article > .tools button[aria-pressed="true"] {
   color: white;
   border: 2px solid #fff;
 }
-.cards .cardListen[aria-pressed="true"]::after {
+.cardListen[aria-pressed="true"]::after {
   content: "";
   position: absolute;
   inset: -2px;

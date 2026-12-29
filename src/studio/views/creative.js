@@ -1,4 +1,6 @@
 import { inGroup } from "../../data.js";
+import { highlight, keywords, searchIndex } from "../../search.js";
+import { bindDictionary } from "../../search-view.js";
 import { genres } from "../../genres.js";
 import { promptTerms } from "../guide.js";
 import { scenes } from "./maps.js";
@@ -389,25 +391,24 @@ function describe(s) {
 }
 function vocabulary(s) {
   const words = new Set();
+  const find = searchIndex(promptTerms, (row) => row.slice(1, 4));
   s.html(`<div class="pane">
- ${toolbar(select("group", "类型", [["", "全部"], ...[...new Set(promptTerms.map((t) => t[0]))].map((g) => [g, g])], ""), '<input type="search" data-id="search" placeholder="例如空间、warm" aria-label="筛选提示词">')}
+ ${toolbar(select("group", "类型", [["", "全部"], ...[...new Set(promptTerms.map((t) => t[0]))].map((g) => [g, g])], ""), '<input type="search" data-id="search" placeholder="例如空间、warm" aria-label="筛选提示词">', '<span data-id="amount" role="status"></span>')}
  <textarea data-id="phrase" aria-label="选中词组" placeholder="点击下方词条，组合一段英文描述。"></textarea>
  ${toolbar(btn("copy", "复制词组"), btn("clear", "清空"), btn("send", "带入选中的词组"))}</div>
  <div class="dictionary" data-id="terms"></div>`);
   function refresh() {
-    const q = s.val("search").trim().toLowerCase(),
+    const q = keywords(s.val("search")),
       g = s.val("group");
-    s.el("terms").innerHTML =
-      promptTerms
-        .flatMap(([group, zh, en, tip, id], i) =>
-          !(!g || group === g) ||
-          ![zh, en, tip].join(" ").toLowerCase().includes(q)
-            ? []
-            : [
-                `<div><button data-word="${i}" aria-pressed="${words.has(i)}">${zh}</button><span><strong>${en}</strong><br>${tip}</span>${studyLink(id)}</div>`,
-              ],
-        )
-        .join("") || note("没有匹配项。");
+    const subset = find(q).filter(({ item }) => !g || item[0] === g);
+    count(subset.length);
+    s.el("terms").innerHTML = subset
+      .map(({ item }) => {
+        const [, zh, en, tip, id] = item;
+        const i = promptTerms.indexOf(item);
+        return `<div><button data-word="${i}" aria-pressed="${words.has(i)}"><span>${highlight(zh, q)}</span></button><span><strong>${highlight(en, q)}</strong><br>${highlight(tip, q)}</span>${studyLink(id)}</div>`;
+      })
+      .join("");
   }
   function update() {
     s.el("phrase").value = [...words].map((i) => promptTerms[i][2]).join(", ");
@@ -416,7 +417,7 @@ function vocabulary(s) {
   }
   s.click("send", () => carry("15-0", { kind: "terms", terms: [...words] }));
   s.on("terms", "click", (e) => {
-    const b = e.target.closest("button");
+    const b = e.target.closest("[data-word]");
     if (!b) return;
     const i = +b.dataset.word;
     if (words.has(i)) words.delete(i);
@@ -424,8 +425,7 @@ function vocabulary(s) {
     b.ariaPressed = String(words.has(i));
     update();
   });
-  s.on("search", "input", refresh);
-  s.on("group", "change", refresh);
+  const count = bindDictionary(s, "search", refresh);
   s.on("phrase", "input", () => (s.el("copy").disabled = !s.val("phrase")));
   s.click("copy", (e, b) => copy(s.val("phrase"), b));
   s.click("clear", () => {

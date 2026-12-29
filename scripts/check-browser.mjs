@@ -191,7 +191,7 @@ async function verify(label) {
       )
         messages.push("黑白琴键几何错误");
     }
-    for (const button of document.querySelectorAll(".cardListen")) {
+    for (const button of document.querySelectorAll(".cards .cardListen")) {
       if (!button.offsetWidth) continue;
       const image = button.parentElement
           .querySelector("img")
@@ -359,6 +359,22 @@ async function checkTouch() {
   };
   try {
     await open("g5", ".filterToggle");
+    await screen.tap("#openSearch");
+    await screen.tap('[data-query="爵士"]');
+    const query = screen.locator("#siteSearch input");
+    assert.equal(await query.inputValue(), "爵士");
+    await query.fill("钢琴");
+    await screen.tap('[data-scope="工具"]');
+    assert.ok(
+      await screen.locator('#searchResults a[href="#6-0"]').isVisible(),
+    );
+    await screen.tap("#clearSearch");
+    assert.equal(await query.inputValue(), "");
+    await screen.tap("#closeSearch");
+    await screen.waitForSelector("#siteSearch", { state: "hidden" });
+    await screen.keyboard.press("/");
+    await query.waitFor();
+    await screen.keyboard.press("Escape");
     await screen.tap(".filterToggle");
     await screen.selectOption('[name="family"]', { label: "电子" });
     assert.equal(await screen.locator("#results a").count(), 17);
@@ -433,12 +449,90 @@ try {
   if (!argv.includes("--fast")) await sweep();
   await size(1280);
   await p.goto(url + "?actions");
+  await check("全站搜索、试听、键盘选择和历史恢复", async () => {
+    const search = p.locator("#siteSearch input");
+    const results = p.locator("#searchResults a");
+    await p.keyboard.press("/");
+    await search.waitFor();
+    await search.press("ArrowDown");
+    assert.ok(
+      await results
+        .first()
+        .evaluate((a) => a.parentElement.classList.contains("isSelected")),
+    );
+    await search.fill("不存在的曲风");
+    await p.click('.searchEmpty [data-query="钢琴"]');
+    assert.ok(
+      (await results.allTextContents())
+        .slice(0, 5)
+        .some((x) => x.includes("虚拟钢琴")),
+    );
+    await search.fill("三角钢琴");
+    await search.press("Alt+Enter");
+    await p.waitForSelector(
+      '#siteSearch [data-preview="2-0"][aria-pressed=true]',
+    );
+    await search.press("Alt+Enter");
+    await p.waitForSelector(
+      '#siteSearch [data-preview="2-0"][aria-pressed=false]',
+    );
+    await search.fill("钢琴");
+    await p.click('#siteSearch [data-preview="2-0"]');
+    await p.waitForSelector(
+      '#siteSearch [data-preview="2-0"][aria-pressed=true]',
+    );
+    await p.click('[data-scope="曲风"]');
+    assert.ok(await p.evaluate(() => window.testAudio.player.paused));
+    await search.press("ArrowUp");
+    const last = await results.last().getAttribute("href");
+    const top = await p.locator(".searchBody").evaluate((el) => el.scrollTop);
+    assert.ok(top > 0);
+    await search.press("Enter");
+    await p.waitForSelector(".record");
+    assert.equal(new URL(p.url()).hash, last);
+    await p.goBack();
+    await search.waitFor();
+    assert.equal(await search.inputValue(), "钢琴");
+    assert.equal(
+      await p.getAttribute('[data-scope="曲风"]', "aria-pressed"),
+      "true",
+    );
+    assert.equal(
+      await p.locator(".searchBody").evaluate((el) => el.scrollTop),
+      top,
+    );
+    await search.press("Escape");
+    await p.waitForSelector("#siteSearch", { state: "hidden" });
+    await p.keyboard.press("Control+k");
+    await search.fill("爵士 钢琴");
+    const before = await results.count();
+    await search.evaluate((el) => {
+      el.value = "gang";
+      el.dispatchEvent(new InputEvent("input", { isComposing: true }));
+      el.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Enter",
+          bubbles: true,
+          isComposing: true,
+        }),
+      );
+    });
+    assert.equal(await results.count(), before);
+    await search.evaluate((el) => {
+      el.value = "钢琴";
+      el.dispatchEvent(new CompositionEvent("compositionend"));
+    });
+    assert.ok(await p.locator('#searchResults a[href="#6-0"]').count());
+    await p.mouse.click(40, 90);
+    await p.waitForSelector("#siteSearch", { state: "hidden" });
+  });
   await check("首页、目录、搜索与收藏", async () => {
     await go("");
     await shot("home");
     await p.click("#browse");
     assert.equal(await p.locator("#directory a").count(), groups.length);
     await p.keyboard.press("Escape");
+    await p.click("#openSearch");
     await p.locator("header input[type=search]").fill("钢琴");
     await p.locator('#searchResults a[href="#6-0"]').click();
     await p.click("#keep");
@@ -839,6 +933,7 @@ try {
     await p.waitForFunction(
       () => document.querySelector('[data-id="name"]')?.textContent === "A4",
     );
+    await p.click("#openSearch");
     await p.fill("header [type=search]", "鼓");
     assert.ok(await p.evaluate(() => window.testAudio.stops >= 2));
     await p.keyboard.press("Escape");
@@ -898,6 +993,7 @@ try {
     });
     await p.waitForSelector('[data-r="2"][data-col="1"][aria-pressed="true"]');
     assert.equal(await id("enabled1").getAttribute("aria-pressed"), "false");
+    await p.click("#openSearch");
     await p.fill("header input[type=search]", "钢琴");
     await p.keyboard.press("Escape");
     await id("import").setInputFiles({
@@ -1004,13 +1100,23 @@ try {
     await go("13-2");
     await id("query").fill("Adagio");
     assert.ok((await p.locator(".dictionary").textContent()).includes("慢板"));
+    await id("query").press("/");
+    assert.equal(await id("query").inputValue(), "Adagio/");
+    await id("query").press("Escape");
+    assert.equal(await id("query").inputValue(), "");
+    await id("query").fill("jazz 冷");
+    assert.ok((await p.locator(".dictionary mark").count()) >= 2);
     await go("15-0");
     await select("genre", 5);
     assert.ok((await id("en").inputValue()).includes("House"));
     await download("file");
     await go("15-4");
+    await id("search").fill("warm piano");
     await p.locator("[data-word]").first().click();
     assert.ok(await id("phrase").inputValue());
+    await id("search").fill("没有此词组");
+    await click("resetQuery");
+    assert.ok(await p.locator('[data-word][aria-pressed="true"]').count());
     await go("15-2");
     await id("description").fill("键盘的短句");
     await click("reveal");

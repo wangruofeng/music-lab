@@ -1,4 +1,6 @@
 import { byId, groups, items, inGroup } from "../../data.js";
+import { highlight, keywords, searchIndex } from "../../search.js";
+import { bindDictionary } from "../../search-view.js";
 import { terms, course, promptTerms } from "../guide.js";
 import { trackStatus, studyLink, related, done, sections } from "../shelf.js";
 import {
@@ -8,7 +10,6 @@ import {
   icon,
   link,
   select,
-  esc,
   seq,
   read,
   write,
@@ -23,7 +24,7 @@ function route(s) {
   );
   const pending = () => course.findIndex((day, n) => !completed.has(n));
   let current = Math.max(0, pending());
-  s.html(`<div class="pane"><div class="sectionHeading"><strong data-id="summary"></strong>${btn("today", "定位未完成")}</div>
+  s.html(`<div class="pane" data-pager><div class="sectionHeading"><strong data-id="summary"></strong>${btn("today", "定位未完成")}</div>
  <div class="calendar">${course.map(([name], i) => `<button data-day="${i}" title="${name}" aria-label="第 ${i + 1} 天 ${name}">${i + 1}</button>`).join("")}</div>
  <div class="dayCard" data-id="day"></div>
  ${toolbar(btn("prev", "前一天"), toggle("finish", "完成今天"), btn("next", "下一天"))}
@@ -90,6 +91,7 @@ function glossary(s) {
   const dictionary = [
     ...new Map(pool.reverse().map((row) => [row[0], row])).values(),
   ].sort((a, b) => a[0].localeCompare(b[0], "zh"));
+  const find = searchIndex(dictionary, (row) => row.slice(0, 3));
   let limit = 20;
   s.html(
     toolbar(
@@ -106,29 +108,22 @@ function glossary(s) {
       toolbar(btn("more", "再显示 20 个")),
   );
   function show() {
-    const q = s.val("query").trim().toLowerCase(),
+    const q = keywords(s.val("query")),
       g = s.val("group");
-    const subset = dictionary.filter(
-      (row) =>
-        (!g || byId.get(row[3])?.g === +g) &&
-        row.slice(0, 3).join(" ").toLowerCase().includes(q),
+    const subset = find(q).filter(
+      ({ item }) => !g || byId.get(item[3])?.g === +g,
     );
-    s.el("amount").textContent = subset.length + " 个词条";
-    s.$(".dictionary").innerHTML =
-      subset
-        .slice(0, limit)
-        .map(
-          ([zh, en, body, id]) =>
-            `<div><div><strong>${esc(zh)}</strong><br><small>${esc(en)}</small></div><div>${esc(body)}</div>${studyLink(id)}</div>`,
-        )
-        .join("") || note("没有匹配的词条，试试更短的关键词。");
+    count(subset.length);
     s.el("more").hidden = limit >= subset.length;
+    s.$(".dictionary").innerHTML = subset
+      .slice(0, limit)
+      .map(
+        ({ item: [zh, en, body, id] }) =>
+          `<div><div><strong>${highlight(zh, q)}</strong><br><small>${highlight(en, q)}</small></div><div>${highlight(body, q)}</div>${studyLink(id)}</div>`,
+      )
+      .join("");
   }
-  s.on("query", "input", () => {
-    limit = 20;
-    show();
-  });
-  s.on("group", "change", () => {
+  const count = bindDictionary(s, "query", () => {
     limit = 20;
     show();
   });

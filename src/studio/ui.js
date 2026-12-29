@@ -24,6 +24,8 @@ export function shuffle(values) {
   return list;
 }
 export const paths = {
+  search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6",
+  enter: "M20 5v10H4m5-5-5 5 5 5",
   play: "M7 4L20 12 7 20Z",
   stop: "M5 5H19V19H5Z",
   pause: "M6 5H9V19H6ZM15 5H18V19H15Z",
@@ -39,10 +41,10 @@ export const paths = {
   repeat:
     "M3 11V9Q3 5 7 5H20L17 2M21 13V15Q21 19 17 19H4L7 22M20 5L17 8M4 19L7 16",
   download: "M12 3V15M7 10L12 15L17 10M4 15V20H20V15",
-  reset: "M4 12A8 8 0 1 0 7 6M3 3V9H9",
+  reset: "M4.4 15.6a8.4 8.4 0 1 0 .45-8L3.5 9.5M3.5 4.4v4.1q0 1 1 1h4.1",
 };
 export const icon = (name) =>
-  `<svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="${["play", "pause", "stop"].includes(name) ? "currentColor" : "none"}"/></svg>`;
+  `<svg class="ui-icon" data-icon="${name}" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="${["play", "pause", "stop"].includes(name) ? "currentColor" : "none"}"/></svg>`;
 export const btn = (id, text, style = "") =>
   `<button type="button" data-id="${id}" class="${style}">${text}</button>`;
 export const player = (text = "播放") =>

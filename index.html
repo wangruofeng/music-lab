@@ -16,11 +16,12 @@
           <img src="/favicon.svg" width="28" height="28" alt="" />
           Music Lab
         </a>
-        <input
-          type="search"
-          placeholder="搜索知识、乐器、曲风"
-          aria-label="搜索"
-        />
+        <button type="button" id="openSearch" aria-label="搜索"
+          aria-haspopup="dialog" aria-controls="siteSearch"
+          aria-keyshortcuts="Meta+k Control+k /">
+          <span>搜索<span>乐器、曲风、工具</span></span>
+          <kbd></kbd>
+        </button>
         <div class="volume">
           <button id="mute" type="button" aria-label="全站静音"></button
           ><input
@@ -42,6 +43,31 @@
           </svg>
         </a>
       </div>
+      <dialog id="siteSearch" aria-label="全站搜索">
+        <div class="searchBar">
+          <div class="searchField">
+            <input type="search" aria-label="搜索" aria-controls="searchResults"
+              placeholder="搜索乐器、曲风、工具或知识点" maxlength="120"
+              autocomplete="off" spellcheck="false" enterkeyhint="go" autofocus />
+            <button type="button" id="clearSearch" aria-label="清空搜索" hidden></button>
+          </div>
+          <button type="button" id="closeSearch" aria-label="关闭搜索">
+            <kbd>Esc</kbd><span>取消</span>
+          </button>
+        </div>
+        <div class="searchFilters" role="group" aria-label="结果分类" hidden></div>
+        <div class="searchBody">
+          <div class="searchIdeas" hidden></div>
+          <div id="searchResults"></div>
+        </div>
+        <div class="searchFooter" aria-hidden="true">
+          <span><kbd>↑</kbd><kbd>↓</kbd>选择</span>
+          <span><kbd>↵</kbd>打开</span>
+          <span class="searchAudition" hidden><kbd>Alt</kbd><kbd>↵</kbd>试听</span>
+          <span class="searchSummary"></span>
+        </div>
+        <span class="sr" role="status"></span>
+      </dialog>
     </header>
     <main></main>
     <script type="module" src="/src/main.js"></script>

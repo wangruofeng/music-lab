@@ -1,5 +1,4 @@
 import { instrumentList, instrumentMeta } from "./studio/views/orchestra";
-import { genres } from "./genres";
 import { genreList, genreDetail } from "./genre-view";
 import "./range-control.css";
 import "./style.css";
@@ -23,19 +22,13 @@ import {
   directory,
 } from "./studio/shelf";
 import { mount } from "./studio/index";
+import { siteSearch } from "./search-view.js";
 
-const main = document.querySelector("main"),
-  search = document.querySelector("header [type=search]");
-const compact = matchMedia("(max-width:660px)");
-const fullHint = search.placeholder;
-function updateHint() {
-  search.placeholder = compact.matches ? "搜索" : fullHint;
-}
-compact.addEventListener("change", updateHint);
-updateHint();
+const main = document.querySelector("main");
 let session, detachPlayer;
 volumeControls();
-const stopCard = cardAudio(main, pause);
+const stopCard = cardAudio(document.body, pause);
+const search = siteSearch({ pause, stopCard, closeMenu: () => menu(false) });
 document
   .querySelector(".libraryLink")
   .insertAdjacentHTML("afterbegin", icon("bookmark"));
@@ -75,13 +68,50 @@ function navigation(g) {
   if (!order.includes(g) && g >= 0) order.splice(2, 0, g);
   return `<div class="navBar"><nav aria-label="栏目">${order.map((n) => `<a ${g === n ? 'class="active" aria-current="page"' : ""} href="#${n < 0 ? "" : "g" + n}">${groups[n] || "探索"}</a>`).join("")}</nav>
  <button id="browse" aria-expanded="false" aria-controls="directory">${icon("grid")}目录</button></div>
- <div hidden id="directory">${directory()}</div><div id="searchResults" hidden></div><article></article>`;
+ <div hidden id="directory">${directory()}</div><article></article>`;
 }
 function menu(open, focus = false) {
   const b = document.querySelector("#browse");
   b.setAttribute("aria-expanded", open);
   document.querySelector("#directory").hidden = !open;
   if (focus) b.focus();
+}
+function pageKeys(page, switchGenre) {
+  return (e) => {
+    const step = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+    if (
+      !step ||
+      e.defaultPrevented ||
+      e.isComposing ||
+      e.keyCode === 229 ||
+      e.altKey ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.shiftKey ||
+      e.target.isContentEditable ||
+      e.target.closest?.(
+        "input, select, textarea, audio, video, dialog, [role=slider]",
+      ) ||
+      !main.querySelector("#directory").hidden
+    )
+      return;
+    e.preventDefault();
+    if (e.repeat) return;
+    const direction = step < 0 ? "prev" : "next";
+    // 日期与制作步骤在对应控件获得焦点时优先翻页。
+    const pager = e.target.closest?.("[data-pager]");
+    if (pager && e.target.closest("button")) {
+      pager.querySelector(`[data-id="${direction}"]`).click();
+      pager
+        .querySelector(
+          '.calendar [aria-pressed="true"], .workflow [aria-pressed="true"]',
+        )
+        ?.focus({ preventScroll: true });
+      return;
+    }
+    if (switchGenre) return switchGenre(step);
+    page.querySelector(`footer a[rel="${direction}"]`)?.click();
+  };
 }
 function render() {
   dispose();
@@ -128,7 +158,7 @@ function render() {
    <h1>${item.name}</h1><small>${item.en}</small><p>${item.tip}</p>
    <h2 class="sr">互动内容</h2><div id="lab"></div>
    ${recommendations.length ? `<aside class="more"><strong>相关学习</strong>${recommendations.map(studyLink).join("")}</aside>` : ""}
-   <footer>${pos ? `<a href="#${items[pos - 1].id}" title="${items[pos - 1].name}">← 上一项</a>` : "<span></span>"}<button id="done"></button>${pos + 1 < items.length ? `<a href="#${items[pos + 1].id}" title="${items[pos + 1].name}">下一项 →</a>` : "<span></span>"}</footer>
+   <footer>${pos ? `<a rel="prev" aria-keyshortcuts="ArrowLeft" href="#${items[pos - 1].id}" title="${items[pos - 1].name}">上一项</a>` : "<span></span>"}<button id="done"></button>${pos + 1 < items.length ? `<a rel="next" aria-keyshortcuts="ArrowRight" href="#${items[pos + 1].id}" title="${items[pos + 1].name}">下一项</a>` : "<span></span>"}</footer>
   </section>`;
     draw();
     document.querySelector("#done").onclick = () => {
@@ -139,6 +169,7 @@ function render() {
       mark(hash, saved);
       draw();
     };
+    if (g !== 5) document.onkeydown = pageKeys(page);
     if (item.studio) {
       session = studioSession(document.querySelector("#lab"));
       try {
@@ -152,7 +183,7 @@ function render() {
     lab(item);
     if (g === 2) instrumentMeta(page, item);
     if (g === 5) {
-      genreDetail(item);
+      document.onkeydown = pageKeys(page, genreDetail(item));
       detachPlayer = registerMedia(page.querySelector("audio"));
     }
     return;
@@ -193,85 +224,45 @@ function render() {
     directory();
   lab(items[0]);
 }
-function showSearch() {
-  stopCard();
-  const q = search.value.trim().toLowerCase();
-  const results = document.querySelector("#searchResults");
-  menu(false);
-  if (q && results.hidden) pause();
-  results.hidden = !q;
-  main.querySelector("article").hidden = !!q;
-  if (!q) {
-    results.replaceChildren();
-    return;
-  }
-  const list = items.filter((x) =>
-    [
-      x.name,
-      x.en,
-      x.tip,
-      groups[x.g],
-      ...(x.g === 5 ? Object.values(genres[x.i]) : []),
-    ]
-      .join(" ")
-      .toLowerCase()
-      .includes(q),
-  );
-  results.innerHTML =
-    '<h1 class="listTitle">搜索结果 · ' +
-    list.length +
-    "</h1>" +
-    (list.length
-      ? cards(list)
-      : "<p>没有找到相关条目。试试「钢琴」「爵士」或「混音」。</p>");
-}
 // 返回长列表时回到刚才的卡片。只记录当前历史项，直接打开链接仍从页首开始。
 history.scrollRestoration = "manual";
 window.onhashchange = () => {
   const previous = history.state?.musicBrowse;
-  search.value = "";
+  search.close();
   render();
-  if (previous?.query) {
-    search.value = previous.query;
-    showSearch();
-  }
   scrollTo(0, previous?.top ?? 0);
+  if (previous?.search) search.open(previous.search);
 };
 document.addEventListener("click", (e) => {
   const a = e.target.closest("a");
   if (
     a?.getAttribute("href")?.startsWith("#") &&
-    a.hash !== location.hash &&
     !e.defaultPrevented &&
     !e.metaKey &&
     !e.ctrlKey &&
     !e.shiftKey &&
     !e.altKey
   ) {
-    history.replaceState(
-      { ...history.state, musicBrowse: { top: scrollY, query: search.value } },
-      "",
-    );
-  }
-  if (
-    a?.getAttribute("href") === "#" + location.hash.slice(1) &&
-    search.value
-  ) {
-    search.value = "";
-    showSearch();
+    if (a.hash !== location.hash) {
+      const musicBrowse = { top: scrollY, search: search.snapshot(a.hash) };
+      history.replaceState({ ...history.state, musicBrowse }, "");
+    }
+    search.close();
   }
   if (!e.target.closest("#browse,#directory") || a) menu(false);
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape") return;
+  if (e.key !== "Escape" || e.isComposing || e.defaultPrevented) return;
   if (!document.querySelector("#directory").hidden) {
     menu(false, true);
     return;
   }
-  if (search.value) {
-    search.value = "";
-    showSearch();
-    search.focus();
+  if (e.target.matches('input[type="search"]')) {
+    e.preventDefault();
+    if (e.target.value) {
+      e.target.value = "";
+      e.target.dispatchEvent(new Event("input", { bubbles: true }));
+    } else e.target.blur();
     return;
   }
   pause();
@@ -286,7 +277,6 @@ document.addEventListener("storage-unavailable", () => {
       '<p id="memoryHint" role="status">本地存储不可用，本次更改仅保留到页面关闭。</p>',
     );
 });
-search.oninput = showSearch;
 window.onpagehide = pause;
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) pause();

@@ -253,7 +253,7 @@ function workflow(s) {
   const plan = read(key, {});
   const steps = workflowSteps.length;
   let active = 0;
-  s.html(`<div class="pane">
+  s.html(`<div class="pane" data-pager>
  ${toolbar('<input data-id="title" aria-label="项目名称" placeholder="这段音乐叫什么？" type="text" maxlength="80">', '<span data-id="progress"></span>')}
  <div class="workflow">${workflowSteps.map(([label], i) => toggle("step" + i, i + 1 + " · " + label)).join("")}</div>
  <div class="sectionHeading"><h3 data-id="stage"></h3>${check("ready", "已完成")}</div>

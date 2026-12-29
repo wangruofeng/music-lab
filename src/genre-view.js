@@ -136,31 +136,16 @@ export function genreDetail(item) {
 
   const tracks = items.filter((x) => x.g === item.g);
   const index = tracks.indexOf(item);
-  document.onkeydown = (e) => {
-    if (
-      e.defaultPrevented ||
-      e.isComposing ||
-      e.altKey ||
-      e.ctrlKey ||
-      e.metaKey ||
-      e.shiftKey ||
-      e.target.isContentEditable ||
-      e.target.closest?.("input, select, textarea, [role=slider]")
-    )
-      return;
-    const step = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
-    if (!step) return;
-    e.preventDefault();
-    if (e.repeat) return;
-    const next = tracks[(index + step + tracks.length) % tracks.length];
-    if (!audio.paused) resumeGenre = { id: next.id, loop: audio.loop };
-    location.hash = next.id;
-  };
   audio.onerror = () =>
     (box.querySelector("[role=status]").innerHTML =
       '<button type="button">加载失败，重试</button>');
   box.querySelector("[role=status]").onclick = () => {
     box.querySelector("[role=status]").textContent = "";
     audio.load();
+  };
+  return (step) => {
+    const next = tracks[(index + step + tracks.length) % tracks.length];
+    if (!audio.paused) resumeGenre = { id: next.id, loop: audio.loop };
+    location.hash = next.id;
   };
 }
