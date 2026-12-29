@@ -5,3 +5,5 @@ dist/
 .env*
 .dev.vars*
 /promo/
+
+/.sound-masters/

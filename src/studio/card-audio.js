@@ -1,6 +1,14 @@
 import { byId } from "../data.js";
 import { instrumentUrl, trackUrl, registerMedia } from "./audio.js";
 import { icon } from "./ui.js";
+import { soundById } from "../sounds/catalog.js";
+import { remember } from "../sounds/shelf.js";
+
+export function previewUrl(item) {
+  if (item.g === 2) return instrumentUrl(item.i);
+  if (item.g === 5) return trackUrl(item.i);
+  return soundById.get(item.id)?.src;
+}
 
 export function previewButton(item) {
   return `<button class="cardListen" data-preview="${item.id}" type="button" aria-pressed="false" aria-label="试听${item.name}" title="试听${item.name}">${icon("play")}</button>`;
@@ -12,6 +20,11 @@ export function cardAudio(root, pause) {
     if (!current) return;
     const { player, button, detach, label } = current;
     current = null;
+    const row = button.closest("[data-sound]");
+    if (row) {
+      row.querySelector("[data-seek]").value = 0;
+      row.style.removeProperty("--played");
+    }
     player.pause();
     player.removeAttribute("src");
     player.load();
@@ -22,21 +35,52 @@ export function cardAudio(root, pause) {
     button.setAttribute("aria-label", label);
     button.style.removeProperty("--elapsed");
   }
-  root.addEventListener("click", async (event) => {
+  root.addEventListener("click", (event) => {
+    const loop = event.target.closest("[data-loop]");
+    if (loop) {
+      const on = loop.ariaPressed !== "true";
+      loop.ariaPressed = String(on);
+      if (current?.button.closest("[data-sound]")?.contains(loop))
+        current.player.loop = on;
+    }
     const b = event.target.closest("[data-preview]");
-    if (!b) return;
+    if (b) start(b);
+  });
+  root.addEventListener("input", (event) => {
+    const seek = event.target.closest("[data-seek]");
+    if (!seek) return;
+    start(
+      seek.closest("[data-sound]").querySelector("[data-preview]"),
+      Number(seek.value),
+    );
+  });
+  async function start(b, position) {
     if (b === current?.button) {
+      if (position != null) {
+        current.seek(position);
+        return;
+      }
       end();
       return;
     }
     pause();
-    const item = byId.get(b.dataset.preview);
-    const player = new Audio(
-      item.g === 2 ? instrumentUrl(item.i) : trackUrl(item.i),
-    );
+    const item =
+      byId.get(b.dataset.preview) ?? soundById.get(b.dataset.preview);
+    const player = new Audio(previewUrl(item));
+    const row = b.closest("[data-sound]");
+    if (row)
+      player.loop = row.querySelector("[data-loop]").ariaPressed === "true";
+    function seek(seconds) {
+      if (player.readyState) player.currentTime = seconds;
+      else
+        player.onloadedmetadata = () => {
+          player.currentTime = seconds;
+        };
+    }
+    if (position != null) seek(position);
     const detach = registerMedia(player);
     const label = "试听" + item.name;
-    current = { player, button: b, detach, label };
+    current = { player, button: b, detach, label, seek };
     b.title = "停止试听" + item.name;
     b.setAttribute("aria-label", b.title);
     b.innerHTML = icon("stop");
@@ -45,14 +89,18 @@ export function cardAudio(root, pause) {
       if (current?.player === player) end();
     };
     player.ontimeupdate = () => {
-      if (current?.player === player && player.duration)
-        b.style.setProperty(
-          "--elapsed",
-          (100 * player.currentTime) / player.duration + "%",
-        );
+      if (current?.player !== player || !player.duration) return;
+      const progress = (100 * player.currentTime) / player.duration + "%";
+      b.style.setProperty("--elapsed", progress);
+      if (row) {
+        row.style.setProperty("--played", progress);
+        row.querySelector("[data-seek]").value = player.currentTime;
+      }
     };
     try {
       await player.play();
+      if (current?.player === player && soundById.has(item.id))
+        remember(item.id);
     } catch {
       if (current?.player !== player) return;
       end();
@@ -60,7 +108,7 @@ export function cardAudio(root, pause) {
       b.title = "加载失败，重试" + label;
       b.setAttribute("aria-label", b.title);
     }
-  });
+  }
   // 切换筛选、收藏标签时，正在播放的卡片可能从列表中移除。
   function cleanup() {
     if (current && !current.button.isConnected) end();

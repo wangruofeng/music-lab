@@ -1,4 +1,6 @@
-import { groupPath } from "../routes.js";
+import { favorites, listened, mergeSounds } from "../sounds/shelf.js";
+import { sounds } from "../sounds/catalog.js";
+import { groupPath, pathFor } from "../routes.js";
 import { byId, items, groups, inGroup } from "../data.js";
 import { read, write, saveFile, icon, link } from "./ui.js";
 import { genres } from "../genres.js";
@@ -155,7 +157,7 @@ export const sections = [
   ["练习与工具", [6, 12, 13, 15]],
 ];
 export function directory() {
-  return `<div class="directory">${sections.map(([name, numbers]) => `<div><h3>${name}</h3>${numbers.map((n) => `<a href="${groupPath(n)}">${groups[n]} <small>${inGroup(n).length}</small></a>`).join("")}</div>`).join("")}</div>`;
+  return `<div class="directory">${sections.map(([name, numbers]) => `<div><h3>${name}</h3>${numbers.map((n) => `<a href="${groupPath(n)}">${groups[n]} <small>${inGroup(n).length}</small></a>`).join("")}${numbers.includes(2) ? `<a href="${pathFor("sounds")}">声音图鉴 <small>${sounds.length}</small></a>` : ""}</div>`).join("")}</div>`;
 }
 let libraryTab;
 export function library(s, cards) {
@@ -167,12 +169,12 @@ export function library(s, cards) {
     ["最近浏览", recent],
   ];
   const current = sources.findIndex(([, ids]) => ids.length > 0);
-  s.html(`<div class="sectionHeading"><h1>我的学习</h1><div class="tools">${studyLink("13-1")}${studyLink("13-0")}</div></div>
+  s.html(`<div class="sectionHeading"><h1>我的学习</h1><div class="tools"><a class="studyLink" href="/sounds?tab=saved">声音收藏 · ${favorites.size}</a>${studyLink("13-1")}${studyLink("13-0")}</div></div>
  <p>已完成 ${done.size} / ${items.length} 项，收藏 ${saved.size} 项。学习记录保存在这个浏览器。</p>
  <div class="tools">${sources.map(([title, ids], i) => `<button data-id="tab${i}">${title} · ${ids.length}</button>`).join("")}</div>
  <div id="shelf"></div>
  <details class="storageTools"><summary>学习记录备份</summary>
- <p>导出学习进度、收藏、浏览记录与通识计划。导入时合并记录，保留本机已完成的内容。作品草稿请在工作台单独导出。</p>
+ <p>导出学习进度、收藏、浏览记录、声音收藏、试听历史与通识计划。导入时合并记录，保留本机已完成的内容。作品草稿请在工作台单独导出。</p>
  <div class="tools"><button data-id="export">${icon("download")}导出 JSON</button><label class="fileButton">导入 JSON<input type="file" data-id="import" accept=".json,application/json"></label></div></details>`);
   function change(i) {
     const ids = sources[i][1];
@@ -197,6 +199,8 @@ export function library(s, cards) {
         {
           format: "music-lab-v1",
           saved: [...saved],
+          soundFavorites: [...favorites],
+          soundHistory: listened,
           done: [...done],
           recent,
           days: read("musicDays", []),
@@ -224,6 +228,7 @@ export function library(s, cards) {
       !["saved", "done", "recent", "days"].every((k) => Array.isArray(data[k]))
     )
       throw new Error("文件格式不符，请选择导出的学习记录。");
+    mergeSounds(data);
     valid(data.done).forEach((id) => done.add(id));
     valid(data.saved).forEach((id) => saved.add(id));
     recent.push(...valid(data.recent).filter((id) => !recent.includes(id)));

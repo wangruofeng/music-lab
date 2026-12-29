@@ -11,7 +11,8 @@ import { lab, stop, disposeLab } from "./lab";
 import { studioSession, icon } from "./studio/ui";
 import { toolLinks } from "./studio/catalog";
 import { registerMedia, volumeControls } from "./studio/audio";
-import { cardAudio, previewButton } from "./studio/card-audio.js";
+import { soundById } from "./sounds/catalog.js";
+import { cardAudio, previewButton, previewUrl } from "./studio/card-audio.js";
 import {
   done,
   saved,
@@ -64,7 +65,7 @@ function cards(list) {
   return `<div class="cards">${list
     .map((x) => {
       const card = `<a href="${pathFor(x.id)}" style="--bg:${x.g === 2 ? "#fafafa" : colors[(x.i + x.g) % 6]}"><div>${art(x)}</div><strong>${x.name} ${done.has(x.id) ? icon("check") + '<span class="sr">已学完</span>' : ""}</strong><small>${x.en}</small></a>`;
-      return x.g === 2 || x.g === 5
+      return previewUrl(x)
         ? `<div class="auditionCard">${card}${previewButton(x)}</div>`
         : card;
     })
@@ -85,9 +86,9 @@ function dispose() {
   document.onkeydown = null;
 }
 function navigation(g) {
-  const order = [-1, 0, 2, 3, 5, 7, 11, 12, 6, 13];
+  const order = [-1, 0, 2, "sounds", 3, 5, 7, 11, 12, 6, 13];
   if (!order.includes(g) && g >= 0) order.splice(2, 0, g);
-  return `<div class="navBar"><nav aria-label="栏目">${order.map((n) => `<a ${g === n ? 'class="active" aria-current="page"' : ""} href="${groupPath(n)}">${groups[n] || "探索"}</a>`).join("")}</nav>
+  return `<div class="navBar"><nav aria-label="栏目">${order.map((n) => `<a ${g === n ? 'class="active" aria-current="page"' : ""} href="${n === "sounds" ? pathFor(n) : groupPath(n)}">${n === "sounds" ? "声音图鉴" : groups[n] || "探索"}</a>`).join("")}</nav>
  <button id="browse" aria-expanded="false" aria-controls="directory">${icon("grid")}目录</button></div>
  <div hidden id="directory">${directory()}</div><article></article>`;
 }
@@ -134,14 +135,15 @@ function pageKeys(page, switchGenre) {
     page.querySelector(`footer a[rel="${direction}"]`)?.click();
   };
 }
-function render() {
+function render(restoreTop = 0) {
   dispose();
   update();
   const id = idForPath(location.pathname);
   const item = byId.get(id);
-  const g = item?.g ?? (id === "library" ? -2 : groups.findIndex((_, i) => id === "g" + i));
+  const sound = soundById.get(id);
+  const g = sound || id === "sounds" ? "sounds" : item?.g ?? (id === "library" ? -2 : groups.findIndex((_, i) => id === "g" + i));
   document.title =
-    (item?.name ||
+    (sound?.name || (g === "sounds" && "声音图鉴") || item?.name ||
       groups[g] ||
       (g === -2 ? "我的学习" : "看见音乐，听懂音乐")) + " · Music Lab";
   main.innerHTML = navigation(g);
@@ -156,6 +158,21 @@ function render() {
   if (id === undefined) {
     document.title = "找不到页面 · Music Lab";
     page.innerHTML = '<h1 class="listTitle">找不到页面</h1><a class="link" href="/">返回首页</a>';
+    return;
+  }
+  if (g === "sounds") {
+    // 全站搜索只需要档案，进入图鉴时再加载波形和界面。
+    page.innerHTML = '<p role="status">正在加载声音图鉴…</p>';
+    import("./sounds/views.js").then(({ renderSounds }) => {
+      if (!page.isConnected) return;
+      detachPlayer = renderSounds(page, sound, stopCard);
+      scrollTo(0, restoreTop);
+    }).catch((error) => {
+      if (!page.isConnected) return;
+      console.error(error);
+      page.innerHTML = '<p role="alert">声音图鉴加载失败。</p><button>重新加载</button>';
+      page.querySelector("button").onclick = () => location.reload();
+    });
     return;
   }
   if (g === -2) {
@@ -256,12 +273,12 @@ function normalizeURL() {
 }
 function showPage(previous) {
   search.close();
-  render();
+  render(previous?.top);
   scrollTo(0, previous?.top ?? 0);
   if (previous?.search) search.open(previous.search);
 }
 function openPage(path) {
-  if (path === location.pathname) {
+  if (path === location.pathname + location.search) {
     search.close();
     return;
   }
@@ -284,7 +301,7 @@ document.addEventListener("click", (e) => {
     !a.hasAttribute("download") &&
     a.origin === location.origin &&
     !a.hash &&
-    !a.search &&
+    (!a.search || a.pathname === pathFor("sounds")) &&
     idForPath(a.pathname) !== undefined &&
     e.button === 0 &&
     !e.defaultPrevented &&
@@ -294,7 +311,7 @@ document.addEventListener("click", (e) => {
     !e.altKey
   ) {
     e.preventDefault();
-    openPage(a.pathname);
+    openPage(a.pathname + a.search);
   }
 });
 document.addEventListener("keydown", (e) => {
@@ -313,7 +330,7 @@ document.addEventListener("keydown", (e) => {
   }
   pause();
 });
-document.addEventListener("progress-merged", render);
+document.addEventListener("progress-merged", () => render());
 document.addEventListener("storage-unavailable", () => {
   if (document.querySelector("#memoryHint")) return;
   document

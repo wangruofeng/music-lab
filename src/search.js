@@ -1,3 +1,4 @@
+import { sounds, soundFields, soundById } from "./sounds/catalog.js";
 import { items, groups } from "./data.js";
 import { genres } from "./genres.js";
 import { familyOf } from "./studio/instruments.js";
@@ -86,7 +87,9 @@ export function searchIndex(list, fields) {
   };
 }
 
-export const searchCatalog = searchIndex(items, (item) => {
+export const searchSounds = searchIndex(sounds, soundFields);
+export const searchCatalog = searchIndex([...items, ...sounds], (item) => {
+  if (soundById.has(item.id)) return soundFields(item);
   const { name, en, g, i, id, tip } = item;
   const fields = [name, en, groups[g]];
   if (g === 2) fields.push(familyOf(i));

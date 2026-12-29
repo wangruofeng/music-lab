@@ -5,6 +5,7 @@ import { preview } from "vite";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import assert from "node:assert/strict";
+import { sounds } from "../src/sounds/catalog.js";
 import { items, groups, byId, inGroup } from "../src/data.js";
 const argv = process.argv.slice(2);
 const base = process.env.MUSIC_LAB_TEST_URL;
@@ -152,6 +153,7 @@ async function go(routeId) {
         document.querySelector("article h1")?.textContent.startsWith(title),
       groups[Number(routeId.slice(1))],
     );
+  else if (routeId === "sounds") await p.waitForSelector(".soundLibrary");
   else if (routeId === "library") await p.waitForSelector("#shelf");
   else await p.waitForSelector(".hero");
   await p.waitForFunction(() => !document.querySelector('[aria-busy="true"]'));
@@ -251,7 +253,7 @@ async function verify(label) {
     };
   });
   for (const link of errors.links)
-    if (idForPath(link) === undefined)
+    if (idForPath(new URL(link, url).pathname) === undefined)
       errors.messages.push("无效站内链接 " + link);
   for (const error of errors.messages) {
     if (!seen.has(error)) {
@@ -556,7 +558,7 @@ try {
     await go("");
     await shot("home");
     await p.click("#browse");
-    assert.equal(await p.locator("#directory a").count(), groups.length);
+    assert.equal(await p.locator("#directory a").count(), groups.length + 1);
     await p.keyboard.press("Escape");
     await p.click("#openSearch");
     await p.locator("header input[type=search]").fill("钢琴");
@@ -578,6 +580,45 @@ try {
     });
     await p.waitForSelector('#shelf a[href="/melody-and-harmony/chords"]');
     assert.equal(await p.locator("#shelf .cards a").count(), 2);
+  });
+  await check("声音图鉴、波形定位、独立收藏与历史恢复", async () => {
+    await go("sounds");
+    const progress = await p.textContent("#progress");
+    assert.equal(await p.locator("[data-sound]").count(), sounds.length);
+    for (const category of await p.locator(".soundCategories button").all()) {
+      await category.click();
+      assert.equal(await p.locator("[data-sound]").count(), 10);
+    }
+    await p.click('[data-category="weather"]');
+    await p.fill('.soundFilters input', "平静 rain");
+    assert.equal(await p.locator("[data-sound]").count(), 1);
+    await p.click("[data-save]");
+    await p.click("[data-loop]");
+    await p.click("[data-seek]");
+    await p.waitForFunction(() => window.testAudio.player?.loop && window.testAudio.player.currentTime > 5 && window.testAudio.player.readyState >= 3 && !window.testAudio.player.seeking && localStorage.getItem("soundHistory")?.includes("sound:gentle-rain"));
+    await p.click(".soundName");
+    await p.waitForSelector(".soundDetail");
+    assert.equal(await p.textContent("#progress"), progress);
+    assert.ok(await p.evaluate(() => window.testAudio.player.paused));
+    await p.goBack();
+    await p.waitForSelector(".soundLibrary");
+    assert.equal(await p.inputValue(".soundFilters input"), "平静 rain");
+    await p.click('[data-tab="recent"]');
+    await p.waitForSelector('[data-sound="sound:gentle-rain"]');
+    await p.click('[data-tab="saved"]');
+    await p.reload();
+    await p.waitForSelector('[data-save][aria-pressed="true"]');
+    await p.click("[data-save]");
+    assert.equal(await p.locator("[data-sound]").count(), 0);
+    await p.click("[data-all]");
+    await p.click("[data-random]");
+    await p.waitForSelector(".soundRow [data-preview][aria-pressed=true]");
+    await p.keyboard.press("Escape");
+    await p.click("#openSearch");
+    await p.fill("#siteSearch input", "窗外小雨");
+    await p.keyboard.press("Alt+Enter");
+    await p.waitForSelector("#searchResults [data-preview][aria-pressed=true]");
+    await p.keyboard.press("Escape");
   });
   await check("卡片速听、筛选、音量与退出清理", async () => {
     await go("g2");

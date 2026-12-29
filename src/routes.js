@@ -1,3 +1,5 @@
+import { sounds } from "./sounds/catalog.js";
+
 // 与 data.js 的栏目、条目编号一一对应。路径独立于展示文案，发布后只在各组末尾追加。
 const sections = [
   [
@@ -88,6 +90,8 @@ const sections = [
 const paths = new Map([
   ["", "/"],
   ["library", "/library"],
+  ["sounds", "/sounds"],
+  ...sounds.map(({id, slug}) => [id, "/sounds/" + slug]),
 ]);
 sections.forEach(([section, entries], g) => {
   paths.set("g" + g, "/" + section);

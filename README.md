@@ -41,7 +41,7 @@
 
 ## 全站内容
 
-全站共有 **16 个栏目、287 个条目**。数量按独立条目计算，跨栏目快捷入口、词典释义和实验预设不重复计数。
+学习区共有 **16 个栏目、287 个条目**。另有独立的[声音图鉴](https://music-lab.wangruofeng007.com/sounds)，收录 **12 类、120 条声音**，每类 10 条，不计入学习进度。数量按独立条目计算，跨栏目快捷入口、词典释义和实验预设不重复计数。
 
 | 栏目       | 条目数 | 可以做什么                                                              |
 | ---------- | -----: | ----------------------------------------------------------------------- |
@@ -62,11 +62,17 @@
 | 作品赏析   |     13 | 读 12 首古典作品的导听与谱例，认识 10 位作曲家                          |
 | 创作助手   |      5 | 组合双语提示词、试听混合编曲、练习描述、分析本地音频、查制作词汇        |
 
+### 声音图鉴
+
+在声音图鉴按分类、情绪、形态、用途和时长筛选，也可以试搜「机械 低频」或「雨声 Lo-Fi」。点波形从指定位置试听，点名称查看听辨提示和两种创作用法。列表中按左右方向键切换试听，详情页按左右方向键翻页。筛选条件随网址保存，按浏览器后退能恢复列表。
+
+书签按钮将声音加入「我的收藏」，也可以从「我的学习」进入声音收藏。最近试听单独保留 60 条记录，与声音收藏一起纳入学习备份。这 120 条声音由 OpenAI Sound 生成，制作说明见[素材与谱例](./docs/素材与谱例.md)。
+
 ### 搜索
 
 点击顶部搜索框，或在输入框外按 `/`、`⌘ K`（Windows 用 `Ctrl K`）。可以搜「爵士 钢琴」这样的组合，也可以用英文名、音乐术语和音乐人姓名。
 
-用 `↑` `↓` 选择，按 `Enter` 打开，按 `Esc` 退出。乐器和曲风可以点播放按钮，或用 `Option + Enter`（Windows 用 `Alt + Enter`）直接试听。打开条目后用浏览器后退，可回到刚才的搜索结果。
+用 `↑` `↓` 选择，按 `Enter` 打开，按 `Esc` 退出。乐器、声音和曲风可以点播放按钮，或用 `Option + Enter`（Windows 用 `Alt + Enter`）直接试听。打开条目后用浏览器后退，可回到刚才的搜索结果。
 
 ### 试听与实验
 
@@ -108,7 +114,7 @@ npm run test:browser -- --all-widths
 ```
 
 - `npm test` 使用 Node.js 内置测试运行器，覆盖栏目、页面路径、旧书签、课程引用、图鉴素材、乐理、声部编排、工程、文件格式与信号分析。
-- `npm run check:assets` 需要 FFmpeg 和 ffprobe。检查乐器与曲风素材的编码、尺寸、时长、解码、重复文件和元数据引用。
+- `npm run check:assets` 需要 FFmpeg 和 ffprobe。检查声音、乐器与曲风素材的编码、尺寸、时长、解码、重复文件和元数据引用。
 - `npm run build` 生成 `dist/`，静态资源配置见 [wrangler.jsonc](./wrangler.jsonc)。
 - 浏览器测试使用本机构建，自动启动独立的本地预览，默认使用已安装的 Chrome。可通过 `MUSIC_BROWSER` 指定浏览器可执行文件。首次使用 WebKit 时运行 `npx playwright install webkit`，之后用 `npm run test:browser -- --webkit` 测试。`--fast` 跳过逐页巡检。测试用合成信号模拟麦克风，不读取硬件。更多细节见 [验收清单](./docs/验收.md)。
 
@@ -138,6 +144,7 @@ npm run test:browser -- --all-widths
 
 栏目和条目仍用从零开始的固定编号关联素材、学习进度和旧书签。新增内容时，在数据列表和 [src/routes.js](./src/routes.js) 的对应栏目末尾同步追加条目与路径名。修改展示名称时保留已有路径。站内链接使用 `groupPath(g)` 和 `pathFor(id)` 生成。
 
+- 声音图鉴使用独立的 `sound:<slug>` 标识。在 [entries.json](./src/sounds/entries.json) 中添加档案，在 `public/sounds/` 放入同名 MP3，然后运行 `npm run index:sounds` 更新波形。保留已发布的 slug，路由和搜索随目录自动更新。
 - 新增互动实验时，在 `src/studio/catalog.js` 追加定义，在 `src/studio/views/` 导出对应的 `views` 映射，同时补齐卡片插图、相关链接和测试。
 - 乐器的说明、家族与音域位于 [src/studio/instruments.js](./src/studio/instruments.js)。图片、音源和署名按 [素材说明](./docs/素材与谱例.md) 维护。变调试听前需核对采样的实际基音。
 - 曲风的前 20 条档案见 [src/genres.js](./src/genres.js)，后续条目见 [src/genre-expansion.js](./src/genre-expansion.js)。新曲风追加到最后，配套高清图 `N.webp`、缩略图 `N-sm.webp` 和 15～30 秒的试听 `N.mp3`。修改试听后运行 `npm run index:audio` 重建 [声音特征索引](./src/studio/listening-index.json)。详情逻辑见 [src/genre-view.js](./src/genre-view.js)。
