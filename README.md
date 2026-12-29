@@ -86,6 +86,8 @@
 
 ## 自动部署
 
+首次接入时，先在 GitHub 的 Cloudflare Workers and Pages 应用中授权该仓库，再到 Worker 的「设置 → 构建」连接源码。仓库能被搜索到并不代表应用已有权限。
+
 Cloudflare Workers Builds 已连接 GitHub 仓库 `wangruofeng/music-lab`。推送到 `main` 后，Cloudflare 在仓库根目录运行 `npm run build`，再通过 `npx wrangler deploy` 发布到[正式站](https://music-lab.wangruofeng007.com/)。其他分支使用预览构建。
 ## 本地运行
 
