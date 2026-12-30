@@ -2763,3 +2763,24 @@ canvas[data-id="envelope"] {
 .clipRetry[hidden] {
   display: none;
 }
+
+button.exportPending {
+  cursor: progress;
+}
+/* 四小节工作台没有下载图标，内阴影不改变工具栏换行或焦点轮廓。 */
+button.exportPending:not(:has(.ui-icon)) {
+  box-shadow: inset 0 -3px var(--leaf);
+}
+button.exportPending .ui-icon {
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button.exportPending .ui-icon {
+    animation: exportPulse 0.8s ease-in-out infinite alternate;
+  }
+  @keyframes exportPulse {
+    to {
+      opacity: 1;
+    }
+  }
+}

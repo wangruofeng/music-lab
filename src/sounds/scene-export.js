@@ -1,3 +1,4 @@
+import { withExportState } from "../studio/export-state.js";
 import { canUse, requireSound, soundById } from "./catalog.js";
 import { makeClip, soundIdea } from "./clips.js";
 import { promptIdea } from "./brief.js";
@@ -87,13 +88,12 @@ export function sceneTools(scene) {
   <small>${editable ? "仅使用当前听到的声层，导出从场景开头开始。发布时请保留署名。" : "本例仅供试听参考。选择「创作」分类可编辑并导出场景。"}</small></div>`;
 }
 export function bindSceneTools(s, scene, getMix) {
-  let exporting = false;
   const button = s.el("sceneWav");
   function update() {
     const empty = !usedLayers(scene, getMix()).length;
     s.el("scenePrompt").disabled = empty;
     if (!button) return;
-    button.disabled = empty || exporting;
+    button.disabled = empty;
     s.el("sceneProject").disabled = s.el("sceneCredits").disabled = empty;
   }
   s.click("scenePrompt", () =>
@@ -111,25 +111,18 @@ export function bindSceneTools(s, scene, getMix) {
       const text = await sceneText(scene, getMix());
       if (!s.signal.aborted) saveCredits(scene.slug, text);
     });
-    s.click("sceneWav", async () => {
-      const mix = structuredClone(getMix());
-      exporting = true;
-      const title = button.innerHTML;
-      button.textContent = "正在导出";
-      update();
-      try {
+    s.click("sceneWav", () =>
+      withExportState(button, async () => {
+        s.tell("");
+        const mix = structuredClone(getMix());
         const [audio, credits] = await Promise.all([
           renderSceneAudio(scene, mix),
           sceneText(scene, mix),
         ]);
         if (!s.signal.aborted)
           saveFile(scene.slug + ".wav", wav(audio, credits), "audio/wav");
-      } finally {
-        button.innerHTML = title;
-        exporting = false;
-        update();
-      }
-    });
+      }),
+    );
   }
   return update;
 }

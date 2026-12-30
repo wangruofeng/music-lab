@@ -1,3 +1,4 @@
+import { withExportState } from "./export-state.js";
 import { isLocal } from "../capture/store.js";
 import { renderClipTrack, silentTrack } from "../sounds/clip-audio.js";
 import { issueFor } from "../sounds/clips.js";
@@ -378,22 +379,20 @@ export function transport(
         return saveAttribution(name, current.parts, getMix());
     });
   if (s.el("wav"))
-    s.click("wav", async (e, b) => {
+    s.click("wav", (_, b) => {
       if (!current || pending) return;
-      const missing = current.parts.find(
-        (p, i) =>
-          p.clip &&
-          gainFor(getMix(), i) > 0 &&
-          (p.unavailable || issueFor(p.clip)),
-      );
-      if (missing)
-        throw new Error(
-          "有声音不可用，请先替换、关闭或移除对应音轨，也可在网络恢复后重试。",
+      return withExportState(b, async () => {
+        s.tell("");
+        const missing = current.parts.find(
+          (p, i) =>
+            p.clip &&
+            gainFor(getMix(), i) > 0 &&
+            (p.unavailable || issueFor(p.clip)),
         );
-      const original = b.innerHTML;
-      b.disabled = true;
-      b.textContent = "正在导出";
-      try {
+        if (missing)
+          throw new Error(
+            "有声音不可用，请先替换、关闭或移除对应音轨，也可在网络恢复后重试。",
+          );
         const { buffers, parts } = current;
         const settings = structuredClone(getMix());
         const [audio, credits] = await Promise.all([
@@ -404,10 +403,7 @@ export function transport(
         ]);
         if (!s.signal.aborted)
           saveFile(name + ".wav", wav(audio, credits), "audio/wav");
-      } finally {
-        b.disabled = pending;
-        b.innerHTML = original;
-      }
+      });
     });
   if (s.el("midi"))
     s.click("midi", () => {
@@ -426,12 +422,12 @@ export function transport(
       saveFile(name + ".mid", midi(parts, current.bpm, beats), "audio/midi");
     });
   if (s.el("singleTrack"))
-    s.click("singleTrack", async (e, b) => {
+    s.click("singleTrack", (_, b) => {
       if (!current || pending) return;
-      const i = s.num("trackSelect"),
-        { buffers, parts, bpm } = current;
-      b.disabled = true;
-      try {
+      return withExportState(b, async () => {
+        s.tell("");
+        const i = s.num("trackSelect"),
+          { buffers, parts, bpm } = current;
         const audio = await mixdown([buffers[i]], [{ volume: 100, pan: 0 }]);
         if (!s.signal.aborted)
           saveFile(
@@ -439,9 +435,7 @@ export function transport(
             wav(audio),
             "audio/wav",
           );
-      } finally {
-        b.disabled = pending || !current;
-      }
+      });
     });
   const cancel = () => {
     requested = false;
