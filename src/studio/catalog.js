@@ -1,4 +1,6 @@
+import { drills, challenges } from "../practice/catalog.js";
 // 已发布的栏目和条目使用位置作为永久编号。新内容仅在相应数组末尾添加。
+import { pieces } from "./dissection/pieces.js";
 export const chapters = [
   "曲风实验室",
   "旋律与和声",
@@ -9,8 +11,12 @@ export const chapters = [
   "学习地图",
   "作品赏析",
   "创作助手",
+  "音乐解剖室",
+  "创作挑战",
 ];
 export const additions = {
+  17: challenges.map(({ name, en, tip }) => [name, en, tip, "challenge"]),
+  16: pieces.map(({ name, en, tip }) => [name, en, tip, "dissect"]),
   0: [
     [
       "一首音乐是怎样诞生的",
@@ -294,6 +300,18 @@ export const additions = {
       "用一个小项目走过写作、编曲、录制、编辑、混音与交付。每一步都能记录决定，导出制作单。",
       "workflow",
     ],
+    [
+      "灵感速记",
+      "Voice and MIDI notebook",
+      "录一段单音哼唱，或导入自己的音频和 MIDI。听原声，校对音高与节奏，再带到工作台。",
+      "recorder",
+    ],
+    [
+      "作品编排",
+      "Song arranger",
+      "把四小节片段排成一首歌。听听鼓组何时进来，给副歌做一次变奏，再把整曲导出来。",
+      "arranger",
+    ],
   ],
   12: [
     [
@@ -332,6 +350,7 @@ export const additions = {
       "从相同的起点向上听，留意第三、第六和第七级。",
       "scaleQuiz",
     ],
+    ...drills.map(({ name, en, tip }) => [name, en, tip, "practice"]),
   ],
   13: [
     [

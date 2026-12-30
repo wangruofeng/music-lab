@@ -1,13 +1,16 @@
 import { byId } from "../data.js";
 import { instrumentUrl, trackUrl, registerMedia } from "./audio.js";
 import { icon } from "./ui.js";
-import { soundById } from "../sounds/catalog.js";
+import { soundById, canUse } from "../sounds/catalog.js";
 import { remember } from "../sounds/shelf.js";
+
+export const previewItem = (id) => byId.get(id) ?? soundById.get(id);
 
 export function previewUrl(item) {
   if (item.g === 2) return instrumentUrl(item.i);
   if (item.g === 5) return trackUrl(item.i);
-  return soundById.get(item.id)?.src;
+  // 首页与搜索也通过此函数判断普通学习卡片是否有试听。
+  return canUse(item, "preview") ? soundById.get(item.id).src : undefined;
 }
 
 export function previewButton(item) {
@@ -47,7 +50,7 @@ export function cardAudio(root, pause) {
     if (b) start(b);
   });
   root.addEventListener("input", (event) => {
-    const seek = event.target.closest("[data-seek]");
+    const seek = event.target.closest("[data-sound] [data-seek]");
     if (!seek) return;
     start(
       seek.closest("[data-sound]").querySelector("[data-preview]"),
@@ -64,9 +67,10 @@ export function cardAudio(root, pause) {
       return;
     }
     pause();
-    const item =
-      byId.get(b.dataset.preview) ?? soundById.get(b.dataset.preview);
-    const player = new Audio(previewUrl(item));
+    const item = previewItem(b.dataset.preview);
+    const url = item && previewUrl(item);
+    if (!url) return;
+    const player = new Audio(url);
     const row = b.closest("[data-sound]");
     if (row)
       player.loop = row.querySelector("[data-loop]").ariaPressed === "true";

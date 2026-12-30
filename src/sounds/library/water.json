@@ -1,0 +1,773 @@
+[
+  {
+    "slug": "rocky-surf",
+    "name": "礁岩撞浪",
+    "en": "Waves on Coastal Rocks",
+    "mood": "震撼",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "海浪",
+      "礁石",
+      "浪花"
+    ],
+    "listen": "听浪头撞上岸以后，哪一边退得慢，哪一边先飞溅成细沙般的高频？",
+    "ideas": [
+      "把撞岩的重音落在最大景别切换处。",
+      "将退潮尾部对齐，比较岸边反射的远近。"
+    ],
+    "reference": "shore-break",
+    "contrast": "coastal-swell",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "rushing-river",
+    "name": "大河奔流",
+    "en": "Rushing River",
+    "mood": "震撼",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "大河",
+      "水流",
+      "急流"
+    ],
+    "listen": "快速流动的水里，能否听到一团一团的泡沫越过河床？",
+    "ideas": [
+      "在河谷远景铺开宽阔水声，让脚步只出现在近处。",
+      "先将两者调到相近响度，再辨认离水面远近的差异。"
+    ],
+    "reference": "waterfall",
+    "contrast": "river-rapids",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "shallow-river",
+    "name": "浅滩过水",
+    "en": "Shallow River",
+    "mood": "清新",
+    "form": "起伏",
+    "use": "节奏点缀",
+    "texture": "圆润",
+    "space": "户外",
+    "tags": [
+      "溪流",
+      "气泡",
+      "浅水"
+    ],
+    "listen": "听最圆润的那一声咕嘟，浅滩与急溪的间隔有多大差别？",
+    "ideas": [
+      "在慢镜头里留一串浅水涌动，给每一步安排轻重。",
+      "跟水泡数两组节奏，试着把最轻的一拍删掉。"
+    ],
+    "reference": "rocky-brook",
+    "contrast": "gurgling-creek",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "gurgling-creek",
+    "name": "急溪冒泡",
+    "en": "Gurgling Creek",
+    "mood": "清新",
+    "form": "起伏",
+    "use": "节奏点缀",
+    "texture": "圆润",
+    "space": "户外",
+    "tags": [
+      "溪流",
+      "气泡",
+      "浅水"
+    ],
+    "listen": "听最圆润的那一声咕嘟，浅滩与急溪的间隔有多大差别？",
+    "ideas": [
+      "让密集的小气泡填满拨奏的间隙。",
+      "跟水泡数两组节奏，试着把最轻的一拍删掉。"
+    ],
+    "reference": "rocky-brook",
+    "contrast": "shallow-river",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "park-stream",
+    "name": "公园溪水近听",
+    "en": "Park Stream",
+    "mood": "宁静",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "细密",
+    "space": "近场",
+    "tags": [
+      "流水",
+      "小溪",
+      "公园"
+    ],
+    "listen": "哪条溪流的细节更靠近，哪一条还留着周围的空气声？",
+    "ideas": [
+      "近处的小水流适合接在俯身看水的瞬间。",
+      "用低通滤波慢慢收掉近景细节，模拟离开溪边。"
+    ],
+    "reference": "rocky-brook",
+    "contrast": "forest-trickle",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "steady-falls",
+    "name": "连绵水瀑",
+    "en": "Steady Falls",
+    "mood": "空旷",
+    "form": "连续",
+    "use": "空间塑造",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "落水",
+      "瀑布",
+      "混响"
+    ],
+    "listen": "瀑流连续时，洞壁回声会不会让每朵水花的边缘变模糊？",
+    "ideas": [
+      "把连续的水雾当成开阔远景里的恒定背景。",
+      "用这两条水声衔接洞外和洞内，比较交叉淡化与硬切的差别。"
+    ],
+    "reference": "waterfall",
+    "contrast": "cave-cascade",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "river-rapids",
+    "name": "河道急流",
+    "en": "River Rapids",
+    "mood": "震撼",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "大河",
+      "水流",
+      "急流"
+    ],
+    "listen": "快速流动的水里，能否听到一团一团的泡沫越过河床？",
+    "ideas": [
+      "用急流最密的一层替代鼓组中的持续沙声。",
+      "先将两者调到相近响度，再辨认离水面远近的差异。"
+    ],
+    "reference": "waterfall",
+    "contrast": "rushing-river",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "water-over-log",
+    "name": "水过倒木",
+    "en": "Stream over a Fallen Log",
+    "mood": "清新",
+    "form": "连续",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "户外",
+    "tags": [
+      "倒木",
+      "障碍",
+      "溪水"
+    ],
+    "listen": "水绕过木头和穿过石缝时，哪些细响像是被截断了？",
+    "ideas": [
+      "把绕木的细小跌落放在枝叶移动的画面上。",
+      "截取两种障碍前后的水声，试着用左右位置画出河道。"
+    ],
+    "reference": "rocky-brook",
+    "contrast": "stream-under-rocks",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "rock-in-river",
+    "name": "抛石进河",
+    "en": "Rock Thrown into a River",
+    "mood": "轻快",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "水润",
+    "space": "户外",
+    "tags": [
+      "石子",
+      "落水",
+      "河边"
+    ],
+    "listen": "从石头撞到水面数到最后的水滴，哪一段尾巴更长？",
+    "ideas": [
+      "让河流在投石前后保持不变，凸显打断水流的一下。",
+      "比较碰撞与水花的比例，用更长的尾巴暗示更深的水。"
+    ],
+    "reference": "pond-splash",
+    "contrast": "rock-splash",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "cave-cascade",
+    "name": "洞中跌水",
+    "en": "Cave Cascade",
+    "mood": "神秘",
+    "form": "连续",
+    "use": "空间塑造",
+    "texture": "宽厚",
+    "space": "封闭",
+    "tags": [
+      "落水",
+      "瀑布",
+      "混响"
+    ],
+    "listen": "瀑流连续时，洞壁回声会不会让每朵水花的边缘变模糊？",
+    "ideas": [
+      "在暗处保留洞中的低频，让方向感变得模糊。",
+      "用这两条水声衔接洞外和洞内，比较交叉淡化与硬切的差别。"
+    ],
+    "reference": "waterfall",
+    "contrast": "steady-falls",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "submerged-drain",
+    "name": "水听器里的排水口",
+    "en": "Submerged Drain",
+    "mood": "神秘",
+    "form": "起伏",
+    "use": "转场",
+    "texture": "空心",
+    "space": "水下",
+    "tags": [
+      "水听器",
+      "排水",
+      "涡流"
+    ],
+    "listen": "浸在水里听进水和排水，声音从哪一刻开始带着吸入感？",
+    "ideas": [
+      "用低沉的吞咽声衔接水下通道的转弯。",
+      "把进水与排水拼成一次吸气和呼气。"
+    ],
+    "reference": "drain-swirl",
+    "contrast": "submerged-faucet",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "coastal-swell",
+    "name": "海面中浪",
+    "en": "Coastal Swell",
+    "mood": "舒展",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "海浪",
+      "海岸",
+      "浪花"
+    ],
+    "listen": "听浪头撞上岸以后，哪一边退得慢，哪一边先飞溅成细沙般的高频？",
+    "ideas": [
+      "用中等浪头的周期控制呼吸和帆船的起伏。",
+      "将退潮尾部对齐，比较岸边反射的远近。"
+    ],
+    "reference": "shore-break",
+    "contrast": "rocky-surf",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "mountain-river",
+    "name": "山谷河水",
+    "en": "Mountain River",
+    "mood": "舒展",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "山涧",
+      "溪水",
+      "流动"
+    ],
+    "listen": "大股水流和细小涌泉，哪一种更容易听清单独一滴？",
+    "ideas": [
+      "把山谷河水铺在长镜头里，保留低频的方向感。",
+      "用两种水量表现镜头从河面移向岸边细流的过程。"
+    ],
+    "reference": "rocky-brook",
+    "contrast": "spring-brook",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "spring-brook",
+    "name": "瑞典春溪",
+    "en": "Spring Brook",
+    "mood": "清新",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "清脆",
+    "space": "户外",
+    "tags": [
+      "春天",
+      "溪水",
+      "流动"
+    ],
+    "listen": "大股水流和细小涌泉，哪一种更容易听清单独一滴？",
+    "ideas": [
+      "让明亮的春溪在每次拨弦后面冒几个泡。",
+      "用两种水量表现镜头从河面移向岸边细流的过程。"
+    ],
+    "reference": "rocky-brook",
+    "contrast": "mountain-river",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "fan-surf",
+    "name": "风扇拟海浪",
+    "en": "Surf Foley with a Fan",
+    "mood": "舒展",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "柔和",
+    "space": "近场",
+    "tags": [
+      "海浪",
+      "风扇",
+      "拟音对照"
+    ],
+    "listen": "闭眼先听起伏，再听退潮。风扇模拟的浪里缺少了哪些细节？",
+    "ideas": [
+      "让风扇的响度包络对准影像里的波峰。",
+      "把实录的细节放在拟音上方，试试怎样用更少的素材暗示海岸。"
+    ],
+    "reference": "shore-break",
+    "contrast": "cornwall-waves",
+    "source": "cc0",
+    "kind": "拟音",
+    "method": "原料是一台风扇。录下稳定的风声，再反复推高、降低音量，就能模拟海浪涌来、退去的节奏。"
+  },
+  {
+    "slug": "whangarei-falls",
+    "name": "旺阿雷瀑布",
+    "en": "Whangarei Falls",
+    "mood": "震撼",
+    "form": "连续",
+    "use": "空间塑造",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "瀑布",
+      "水雾",
+      "自然"
+    ],
+    "listen": "两座瀑布在相近的响度下，哪一边更像大片的水雾，哪一边像一堵水墙？",
+    "ideas": [
+      "用旺阿雷的持续响声盖住场景变换时的杂音。",
+      "把两条的低频与高频分别留下，拼出一座想象中的瀑布。"
+    ],
+    "reference": "waterfall",
+    "contrast": "plitvice-falls",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "plitvice-falls",
+    "name": "十六湖瀑流",
+    "en": "Plitvice Falls",
+    "mood": "震撼",
+    "form": "连续",
+    "use": "空间塑造",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "瀑布",
+      "水雾",
+      "自然"
+    ],
+    "listen": "两座瀑布在相近的响度下，哪一边更像大片的水雾，哪一边像一堵水墙？",
+    "ideas": [
+      "让十六湖的水声在近景出现前先变亮。",
+      "把两条的低频与高频分别留下，拼出一座想象中的瀑布。"
+    ],
+    "reference": "waterfall",
+    "contrast": "whangarei-falls",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "forest-trickle",
+    "name": "林间细流",
+    "en": "Forest Trickle",
+    "mood": "宁静",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "细密",
+    "space": "户外",
+    "tags": [
+      "流水",
+      "小溪",
+      "森林"
+    ],
+    "listen": "哪条溪流的细节更靠近，哪一条还留着周围的空气声？",
+    "ideas": [
+      "把林间的涓涓水声压在鸟鸣后面，只在空拍露出来。",
+      "用低通滤波慢慢收掉近景细节，模拟离开溪边。"
+    ],
+    "reference": "rocky-brook",
+    "contrast": "park-stream",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "cornwall-waves",
+    "name": "康沃尔海浪",
+    "en": "Cornwall Waves",
+    "mood": "舒展",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "柔和",
+    "space": "户外",
+    "tags": [
+      "海浪",
+      "海岸",
+      "拟音对照"
+    ],
+    "listen": "闭眼先听起伏，再听退潮。风扇模拟的浪里缺少了哪些细节？",
+    "ideas": [
+      "在真实海浪里挑出退潮最细的一段，用作乐句尾声。",
+      "把实录的细节放在拟音上方，试试怎样用更少的素材暗示海岸。"
+    ],
+    "reference": "shore-break",
+    "contrast": "fan-surf",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "stream-under-rocks",
+    "name": "石下暗流",
+    "en": "Stream Under Rocks",
+    "mood": "清新",
+    "form": "连续",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "户外",
+    "tags": [
+      "石缝",
+      "障碍",
+      "溪水"
+    ],
+    "listen": "水绕过木头和穿过石缝时，哪些细响像是被截断了？",
+    "ideas": [
+      "用石缝下不规则的水泡给低音打小小的反拍。",
+      "截取两种障碍前后的水声，试着用左右位置画出河道。"
+    ],
+    "reference": "rocky-brook",
+    "contrast": "water-over-log",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "pouring-wine",
+    "name": "杯中斟酒",
+    "en": "Pouring Wine",
+    "mood": "温暖",
+    "form": "起伏",
+    "use": "旋律参考",
+    "texture": "水润",
+    "space": "近场",
+    "tags": [
+      "倒水",
+      "注水",
+      "杯子"
+    ],
+    "listen": "听液体进入杯子时，哪一个容器的共鸣变化更容易跟着哼唱？",
+    "ideas": [
+      "把斟酒声接在酒杯轻碰后，形成连续动作。",
+      "截取不同水位的短声，作为一高一低的回应。"
+    ],
+    "reference": "water-drops",
+    "contrast": "water-into-glass",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "two-tone-drops",
+    "name": "双音水滴",
+    "en": "Two Pitches of Water Drops",
+    "mood": "空灵",
+    "form": "间歇",
+    "use": "旋律参考",
+    "texture": "圆润",
+    "space": "近场",
+    "tags": [
+      "水桶",
+      "滴答",
+      "水滴"
+    ],
+    "listen": "逐颗比较音高，哪两颗水珠听起来像在互相应答？",
+    "ideas": [
+      "把两种水滴各选一个，交替弹出一个简短问句。",
+      "把第一个落点对齐，留意余下的水珠怎样分叉。"
+    ],
+    "reference": "water-drops",
+    "contrast": "three-droplets",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "water-into-glass",
+    "name": "杯中注水",
+    "en": "Water into Glass",
+    "mood": "温暖",
+    "form": "起伏",
+    "use": "旋律参考",
+    "texture": "水润",
+    "space": "近场",
+    "tags": [
+      "倒水",
+      "注水",
+      "杯子"
+    ],
+    "listen": "听液体进入杯子时，哪一个容器的共鸣变化更容易跟着哼唱？",
+    "ideas": [
+      "让杯里的水声带着上行滑音一起停止。",
+      "截取不同水位的短声，作为一高一低的回应。"
+    ],
+    "reference": "water-drops",
+    "contrast": "pouring-wine",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "three-droplets",
+    "name": "三颗水珠",
+    "en": "Three Droplets",
+    "mood": "空灵",
+    "form": "间歇",
+    "use": "旋律参考",
+    "texture": "圆润",
+    "space": "近场",
+    "tags": [
+      "水桶",
+      "滴答",
+      "水滴"
+    ],
+    "listen": "逐颗比较音高，哪两颗水珠听起来像在互相应答？",
+    "ideas": [
+      "保留三次下落的实际间隔，给移动的小物件配声。",
+      "把第一个落点对齐，留意余下的水珠怎样分叉。"
+    ],
+    "reference": "water-drops",
+    "contrast": "two-tone-drops",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "pour-and-drips",
+    "name": "水柱收成滴",
+    "en": "Water Pour Slowing to Drips",
+    "mood": "平静",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "清脆",
+    "space": "近场",
+    "tags": [
+      "倒水",
+      "收尾",
+      "水珠"
+    ],
+    "listen": "连续的水柱收成单滴时，最后两滴之间能留出多久的空白？",
+    "ideas": [
+      "把水柱收尾点放在字幕出现之前。",
+      "用单滴替掉连续声末尾的一颗，比较落点是否自然。"
+    ],
+    "reference": "water-drops",
+    "contrast": "close-drips",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "large-splash",
+    "name": "大片水花",
+    "en": "Large Splash",
+    "mood": "轻快",
+    "form": "单次",
+    "use": "转场",
+    "texture": "水润",
+    "space": "近场",
+    "tags": [
+      "水花",
+      "泳池",
+      "水面"
+    ],
+    "listen": "水面破开的大片撞击和杯中气泡，哪一种更适合表现向上移动？",
+    "ideas": [
+      "把大片水花对准镜头没入水里的瞬间。",
+      "从水花切到气泡，模拟一次由岸上转到水下的视角变化。"
+    ],
+    "reference": "underwater-bubbles",
+    "contrast": "bubbles-in-glass",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "rock-splash",
+    "name": "石头溅水",
+    "en": "Rock Splash",
+    "mood": "轻快",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "水润",
+    "space": "户外",
+    "tags": [
+      "石子",
+      "落水",
+      "河边"
+    ],
+    "listen": "从石头撞到水面数到最后的水滴，哪一段尾巴更长？",
+    "ideas": [
+      "把较重的入水声用于物体坠落，后面不再叠鼓。",
+      "比较碰撞与水花的比例，用更长的尾巴暗示更深的水。"
+    ],
+    "reference": "pond-splash",
+    "contrast": "rock-in-river",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "barrel-drops",
+    "name": "水滴敲桶",
+    "en": "Barrel Drops",
+    "mood": "孤独",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "金属桶",
+      "水滴",
+      "敲击"
+    ],
+    "listen": "同一滴水，桶壁的低鸣和龙头下的短响，哪一个更像乐器？",
+    "ideas": [
+      "用敲铁桶的水滴代替打击乐里的一下空鼓。",
+      "把两种音色错开半拍，轮流突出桶壁共鸣和水滴本身。"
+    ],
+    "reference": "water-drops",
+    "contrast": "dripping-faucet",
+    "source": "cc0",
+    "kind": "录音",
+    "method": "水滴落在金属桶上，桶壁让很小的撞击多出一段共鸣。试着只截取两次滴落中间的空腔声。"
+  },
+  {
+    "slug": "dripping-faucet",
+    "name": "漏水龙头",
+    "en": "Dripping Faucet",
+    "mood": "孤独",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "空心",
+    "space": "近场",
+    "tags": [
+      "龙头",
+      "水滴",
+      "敲击"
+    ],
+    "listen": "同一滴水，桶壁的低鸣和龙头下的短响，哪一个更像乐器？",
+    "ideas": [
+      "保留漏水的空隙，让安静的房间有一把不准的钟。",
+      "把两种音色错开半拍，轮流突出桶壁共鸣和水滴本身。"
+    ],
+    "reference": "water-drops",
+    "contrast": "barrel-drops",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "close-drips",
+    "name": "近距离滴水",
+    "en": "Water Drips Up Close",
+    "mood": "平静",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "清脆",
+    "space": "近场",
+    "tags": [
+      "水池",
+      "收尾",
+      "水珠"
+    ],
+    "listen": "连续的水柱收成单滴时，最后两滴之间能留出多久的空白？",
+    "ideas": [
+      "取一颗近处的水滴，在长音消失后点一下。",
+      "用单滴替掉连续声末尾的一颗，比较落点是否自然。"
+    ],
+    "reference": "water-drops",
+    "contrast": "pour-and-drips",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "submerged-faucet",
+    "name": "水听器里的水龙头",
+    "en": "Submerged Faucet",
+    "mood": "神秘",
+    "form": "起伏",
+    "use": "转场",
+    "texture": "空心",
+    "space": "水下",
+    "tags": [
+      "水听器",
+      "进水",
+      "涡流"
+    ],
+    "listen": "浸在水里听进水和排水，声音从哪一刻开始带着吸入感？",
+    "ideas": [
+      "让水听器收到的流动从微弱变清晰，暗示靠近水源。",
+      "把进水与排水拼成一次吸气和呼气。"
+    ],
+    "reference": "drain-swirl",
+    "contrast": "submerged-drain",
+    "source": "cc0",
+    "kind": "录音",
+    "method": "水听器放在装满水的洗手盆里。比较在水下和空气里听同一类水流时，哪些高频细节被磨平了。"
+  },
+  {
+    "slug": "bubbles-in-glass",
+    "name": "高杯冒泡",
+    "en": "Bubbles in a Tall Glass",
+    "mood": "轻快",
+    "form": "脉冲",
+    "use": "转场",
+    "texture": "水润",
+    "space": "水下",
+    "tags": [
+      "气泡",
+      "杯子",
+      "水面"
+    ],
+    "listen": "水面破开的大片撞击和杯中气泡，哪一种更适合表现向上移动？",
+    "ideas": [
+      "将细泡声放在低频涌流上方，给上浮加一条运动轨迹。",
+      "从水花切到气泡，模拟一次由岸上转到水下的视角变化。"
+    ],
+    "reference": "underwater-bubbles",
+    "contrast": "large-splash",
+    "source": "cc0",
+    "kind": "录音"
+  }
+]

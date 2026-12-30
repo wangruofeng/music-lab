@@ -1,0 +1,771 @@
+[
+  {
+    "slug": "ferry-engine",
+    "name": "渡轮引擎",
+    "en": "Ferry Engine",
+    "mood": "沉重",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "低沉",
+    "space": "户外",
+    "tags": [
+      "船舶",
+      "轮机",
+      "航行"
+    ],
+    "listen": "听船体低频，哪一段能听出转速由静到动的分界？",
+    "ideas": [
+      "用稳定轮机声撑住甲板上的长镜头。",
+      "从短促启动切到稳定运转，拼出一段离港的听觉线索。"
+    ],
+    "reference": "engine-idle",
+    "contrast": "lobster-boat",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "shipyard",
+    "name": "造船厂",
+    "en": "Shipyard",
+    "mood": "忙碌",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "金属",
+    "space": "户外",
+    "tags": [
+      "工业",
+      "港口",
+      "碰撞"
+    ],
+    "listen": "背景里连续工作的机械和单次倾倒的重音，哪一个更能交代场地大小？",
+    "ideas": [
+      "把船厂放在水面远处，制造一条工业天际线。",
+      "在空旷码头上轮换两条，保留一远一近两种作业距离。"
+    ],
+    "reference": "construction-site",
+    "contrast": "dump-truck",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "rail-door",
+    "name": "气动列车门",
+    "en": "Pneumatic Train Door",
+    "mood": "利落",
+    "form": "单次",
+    "use": "转场",
+    "texture": "金属",
+    "space": "封闭",
+    "tags": [
+      "车门",
+      "轨道",
+      "气压"
+    ],
+    "listen": "先听气流再听门闩，哪一条的两个动作隔得更开？",
+    "ideas": [
+      "让喷气开始的时刻对应画面亮起。",
+      "分别取开头和结尾交叉拼接，设计一扇新的自动门。"
+    ],
+    "reference": "bus-brakes",
+    "contrast": "tilting-train-door",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "bicycle-ring",
+    "name": "单车按铃",
+    "en": "Bicycle Ring",
+    "mood": "轻快",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "清脆",
+    "space": "户外",
+    "tags": [
+      "提醒",
+      "铃声",
+      "音高"
+    ],
+    "listen": "哪一种提醒声要靠多次重复才能交代方向？",
+    "ideas": [
+      "把单车铃的余音放在木吉他换和弦处。",
+      "去掉多余重复，听只响一次时两种信号各自的语气。"
+    ],
+    "reference": "bike-bell",
+    "contrast": "reverse-beeper",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "tilting-train-door",
+    "name": "倾摆列车门",
+    "en": "Tilting Train Door",
+    "mood": "利落",
+    "form": "单次",
+    "use": "转场",
+    "texture": "闷厚",
+    "space": "封闭",
+    "tags": [
+      "车门",
+      "轨道",
+      "气压"
+    ],
+    "listen": "先听气流再听门闩，哪一条的两个动作隔得更开？",
+    "ideas": [
+      "以车门扣紧的声响结束一小段旅程。",
+      "分别取开头和结尾交叉拼接，设计一扇新的自动门。"
+    ],
+    "reference": "bus-brakes",
+    "contrast": "rail-door",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "dump-truck",
+    "name": "自卸卡车",
+    "en": "Dump Truck",
+    "mood": "沉重",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "工业",
+      "工地",
+      "碰撞"
+    ],
+    "listen": "背景里连续工作的机械和单次倾倒的重音，哪一个更能交代场地大小？",
+    "ideas": [
+      "将翻斗动作最重的一下当作场景落点。",
+      "在空旷码头上轮换两条，保留一远一近两种作业距离。"
+    ],
+    "reference": "construction-site",
+    "contrast": "shipyard",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "bus-engine",
+    "name": "公交引擎",
+    "en": "Bus Engine",
+    "mood": "平静",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "低沉",
+    "space": "近场",
+    "tags": [
+      "公交",
+      "车内",
+      "引擎"
+    ],
+    "listen": "车厢的底噪和引擎停止时的余振，哪一层最后才消失？",
+    "ideas": [
+      "让稳定引擎贴住低音乐器，模拟坐车时的持续振动。",
+      "把运行与熄火连起来，用逐渐减少的振动代替结束和弦。"
+    ],
+    "reference": "engine-idle",
+    "contrast": "bus-shutdown",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "reverse-beeper",
+    "name": "卡车倒车警示",
+    "en": "Reverse Beeper",
+    "mood": "警觉",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "尖锐",
+    "space": "户外",
+    "tags": [
+      "提醒",
+      "倒车",
+      "音高"
+    ],
+    "listen": "哪一种提醒声要靠多次重复才能交代方向？",
+    "ideas": [
+      "用一次倒车提示替代机械节拍中的高音。",
+      "去掉多余重复，听只响一次时两种信号各自的语气。"
+    ],
+    "reference": "bike-bell",
+    "contrast": "bicycle-ring",
+    "source": "cc0",
+    "kind": "合成",
+    "method": "用合成器产生倒车信号，再加一点失真。试着用旁通开关比较失真前后警示声的穿透力。"
+  },
+  {
+    "slug": "bus-shutdown",
+    "name": "车内听熄火",
+    "en": "Engine Shutdown Inside a Bus",
+    "mood": "孤独",
+    "form": "渐弱",
+    "use": "氛围铺底",
+    "texture": "闷厚",
+    "space": "封闭",
+    "tags": [
+      "公交",
+      "车内",
+      "引擎"
+    ],
+    "listen": "车厢的底噪和引擎停止时的余振，哪一层最后才消失？",
+    "ideas": [
+      "在熄火后多留一点空白，让到站感自然出现。",
+      "把运行与熄火连起来，用逐渐减少的振动代替结束和弦。"
+    ],
+    "reference": "engine-idle",
+    "contrast": "bus-engine",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "skateboard-flip",
+    "name": "滑板翻转",
+    "en": "Skateboard Flip",
+    "mood": "轻快",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "坚硬",
+    "space": "近场",
+    "tags": [
+      "滑板",
+      "板面",
+      "动作"
+    ],
+    "listen": "分辨板尾磕地和板面转回来的声音，哪段更像两个分开的拍点？",
+    "ideas": [
+      "提取翻板过程中最短的敲击，做一记弱起。",
+      "拼成一次翻转再收板的动作，试试移动中间的停顿。"
+    ],
+    "reference": "jump-landing",
+    "contrast": "board-pickup",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "ferry-horn",
+    "name": "渡轮近鸣",
+    "en": "Ferry Horn Up Close",
+    "mood": "震撼",
+    "form": "单次",
+    "use": "空间塑造",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "码头",
+      "汽笛",
+      "船舶"
+    ],
+    "listen": "关注每一声开始前后的空气感，哪次鸣笛显得离人更近？",
+    "ideas": [
+      "让近处笛声先于船头出现，空出中低频给它。",
+      "把其中一声降到背景，与前景鸣笛做远距离对答。"
+    ],
+    "reference": "boat-horn",
+    "contrast": "double-horn",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "revving-truck",
+    "name": "卡车轰油门",
+    "en": "Revving Truck",
+    "mood": "激昂",
+    "form": "渐强",
+    "use": "冲击",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "卡车",
+      "引擎",
+      "点火"
+    ],
+    "listen": "成功加速的上扬和多次起动的停顿，哪一个更适合制造悬念？",
+    "ideas": [
+      "用轰油门的升高带起下一段鼓组。",
+      "先反复点火再接加速，试出从失败到成功最可信的间隔。"
+    ],
+    "reference": "car-start",
+    "contrast": "difficult-ignition",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "leaving-bus",
+    "name": "公交离站",
+    "en": "Bus Leaving a Stop",
+    "mood": "忙碌",
+    "form": "起伏",
+    "use": "转场",
+    "texture": "低沉",
+    "space": "户外",
+    "tags": [
+      "巴士",
+      "站点",
+      "发车"
+    ],
+    "listen": "同样是发动机升速，哪一段的音量会随着车驶远而下降？",
+    "ideas": [
+      "让离站的尾音把镜头留在人行道。",
+      "从车内的启动交叉淡入站外的离去，切换听者的位置。"
+    ],
+    "reference": "car-start",
+    "contrast": "bus-start",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "helicopter-pass",
+    "name": "直升机飞掠",
+    "en": "Helicopter Pass",
+    "mood": "紧张",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "旋翼",
+      "飞越",
+      "多普勒"
+    ],
+    "listen": "旋翼每次扑动的间隔在最近点前后有什么变化？",
+    "ideas": [
+      "把飞掠的方向沿声像从左推到右。",
+      "先对齐两段最响的位置，再比较前后音高下降的幅度。"
+    ],
+    "reference": "helicopter",
+    "contrast": "chopper-overhead",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "skateboard-pass",
+    "name": "滑板掠过",
+    "en": "Skateboard Pass",
+    "mood": "轻快",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "颗粒",
+    "space": "户外",
+    "tags": [
+      "滑板",
+      "滚轮",
+      "回声"
+    ],
+    "listen": "只听轮子离开以后留下的短尾巴，能分出室内和室外吗？",
+    "ideas": [
+      "用粗细变化的路面声表现滑行速度。",
+      "将同一次起步分别接到两种滚轮上，听环境如何改变动作。"
+    ],
+    "reference": "bike-freewheel",
+    "contrast": "indoor-skate",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "train-stop",
+    "name": "列车进站停车",
+    "en": "Train Pulling into a Station",
+    "mood": "沉重",
+    "form": "渐弱",
+    "use": "转场",
+    "texture": "金属",
+    "space": "户外",
+    "tags": [
+      "列车",
+      "刹车",
+      "气阀"
+    ],
+    "listen": "车轮减速和刹车放气各自是在什么时候停下的？",
+    "ideas": [
+      "把站台出现的时刻安排在最后一阵轮声之后。",
+      "把泄压声前后移动，找出列车真正停稳的感觉。"
+    ],
+    "reference": "bus-brakes",
+    "contrast": "rail-brakes",
+    "source": "cc0",
+    "kind": "设计"
+  },
+  {
+    "slug": "train-flyby",
+    "name": "铁路旁听火车",
+    "en": "Train Passing by the Tracks",
+    "mood": "期待",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "金属",
+    "space": "户外",
+    "tags": [
+      "铁路",
+      "过车",
+      "速度"
+    ],
+    "listen": "数一段车轮经过的拍点，哪一条更快连成连续的噪声？",
+    "ideas": [
+      "在铁轨旁用车轮的间距确定打击乐速度。",
+      "对齐两个车头经过的时刻，只用中间部分比较车身长度。"
+    ],
+    "reference": "train-wheels",
+    "contrast": "express-pass",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "bike-pedal",
+    "name": "自行车脚踏",
+    "en": "Bike Pedal",
+    "mood": "利落",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "坚硬",
+    "space": "近场",
+    "tags": [
+      "脚踏",
+      "链条",
+      "机械"
+    ],
+    "listen": "用力踩下和脚踏回弹，哪一下带出的细碎响动更多？",
+    "ideas": [
+      "把踏板触底当成低音鼓旁的短重音。",
+      "交替放置踩下与弹回，拼出有重量的骑行循环。"
+    ],
+    "reference": "bike-freewheel",
+    "contrast": "chain-slap",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "chain-slap",
+    "name": "脚踏回弹",
+    "en": "Bicycle Pedal Springing Back",
+    "mood": "利落",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "脚踏",
+      "链条",
+      "机械"
+    ],
+    "listen": "用力踩下和脚踏回弹，哪一下带出的细碎响动更多？",
+    "ideas": [
+      "在主拍之后塞入回弹的颤动。",
+      "交替放置踩下与弹回，拼出有重量的骑行循环。"
+    ],
+    "reference": "bike-freewheel",
+    "contrast": "bike-pedal",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "express-pass",
+    "name": "长途列车高速经过",
+    "en": "Express Pass",
+    "mood": "急促",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "铁路",
+      "过车",
+      "速度"
+    ],
+    "listen": "数一段车轮经过的拍点，哪一条更快连成连续的噪声？",
+    "ideas": [
+      "把快速刮过的风声接在长笛延音之后。",
+      "对齐两个车头经过的时刻，只用中间部分比较车身长度。"
+    ],
+    "reference": "train-wheels",
+    "contrast": "train-flyby",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "difficult-ignition",
+    "name": "卡车反复点火",
+    "en": "Difficult Ignition",
+    "mood": "紧张",
+    "form": "间歇",
+    "use": "冲击",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "卡车",
+      "引擎",
+      "点火"
+    ],
+    "listen": "成功加速的上扬和多次起动的停顿，哪一个更适合制造悬念？",
+    "ideas": [
+      "把几次没有接上的点火当作故意拖延的起拍。",
+      "先反复点火再接加速，试出从失败到成功最可信的间隔。"
+    ],
+    "reference": "car-start",
+    "contrast": "revving-truck",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "zagreb-diesel",
+    "name": "萨格勒布柴油列车",
+    "en": "Zagreb Diesel",
+    "mood": "怀旧",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "粗糙",
+    "space": "户外",
+    "tags": [
+      "铁路",
+      "柴油",
+      "经过"
+    ],
+    "listen": "低频正在变远时，能否听到第二个运动方向？",
+    "ideas": [
+      "保留柴油列车粗粝的尾段衬托老站台。",
+      "把单一经过和交会并排试听，尝试不用画面表达双向交通。"
+    ],
+    "reference": "motorcycle-pass",
+    "contrast": "bike-and-car",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "board-pickup",
+    "name": "翻起滑板",
+    "en": "Board Pickup",
+    "mood": "轻快",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "坚硬",
+    "space": "近场",
+    "tags": [
+      "滑板",
+      "板面",
+      "动作"
+    ],
+    "listen": "分辨板尾磕地和板面转回来的声音，哪段更像两个分开的拍点？",
+    "ideas": [
+      "把翘起板头的一下接在脚步后面。",
+      "拼成一次翻转再收板的动作，试试移动中间的停顿。"
+    ],
+    "reference": "jump-landing",
+    "contrast": "skateboard-flip",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "rail-brakes",
+    "name": "列车制动泄压",
+    "en": "Train Brake Air Release",
+    "mood": "利落",
+    "form": "单次",
+    "use": "转场",
+    "texture": "沙哑",
+    "space": "近场",
+    "tags": [
+      "列车",
+      "刹车",
+      "气阀"
+    ],
+    "listen": "车轮减速和刹车放气各自是在什么时候停下的？",
+    "ideas": [
+      "用短促泄压给停顿添一点仍在运动的空气。",
+      "把泄压声前后移动，找出列车真正停稳的感觉。"
+    ],
+    "reference": "bus-brakes",
+    "contrast": "train-stop",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "bus-start",
+    "name": "巴士启动",
+    "en": "Bus Engine Starting",
+    "mood": "忙碌",
+    "form": "渐强",
+    "use": "转场",
+    "texture": "低沉",
+    "space": "近场",
+    "tags": [
+      "巴士",
+      "站点",
+      "发车"
+    ],
+    "listen": "同样是发动机升速，哪一段的音量会随着车驶远而下降？",
+    "ideas": [
+      "把启动瞬间作为车内旅程的开端。",
+      "从车内的启动交叉淡入站外的离去，切换听者的位置。"
+    ],
+    "reference": "car-start",
+    "contrast": "leaving-bus",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "indoor-skate",
+    "name": "室内滑板",
+    "en": "Indoor Skate",
+    "mood": "轻快",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "颗粒",
+    "space": "室内",
+    "tags": [
+      "滑板",
+      "滚轮",
+      "回声"
+    ],
+    "listen": "只听轮子离开以后留下的短尾巴，能分出室内和室外吗？",
+    "ideas": [
+      "让室内滚轮与墙面的回声交代空场地。",
+      "将同一次起步分别接到两种滚轮上，听环境如何改变动作。"
+    ],
+    "reference": "bike-freewheel",
+    "contrast": "skateboard-pass",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "lobster-boat",
+    "name": "捕虾船启停",
+    "en": "Lobster Boat",
+    "mood": "沉重",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "低沉",
+    "space": "户外",
+    "tags": [
+      "船舶",
+      "轮机",
+      "航行"
+    ],
+    "listen": "听船体低频，哪一段能听出转速由静到动的分界？",
+    "ideas": [
+      "让启停之间的变化决定乐句渐强的时长。",
+      "从短促启动切到稳定运转，拼出一段离港的听觉线索。"
+    ],
+    "reference": "engine-idle",
+    "contrast": "ferry-engine",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "bike-and-car",
+    "name": "机车与汽车交会",
+    "en": "Motorcycle and Car Passing",
+    "mood": "忙碌",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "公路",
+      "柴油",
+      "经过"
+    ],
+    "listen": "低频正在变远时，能否听到第二个运动方向？",
+    "ideas": [
+      "用两种引擎交会的瞬间做一次镜头反打。",
+      "把单一经过和交会并排试听，尝试不用画面表达双向交通。"
+    ],
+    "reference": "motorcycle-pass",
+    "contrast": "zagreb-diesel",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "bus-hatch",
+    "name": "公交舱门打开",
+    "en": "Opening a Bus Hatch",
+    "mood": "利落",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "空心",
+    "space": "近场",
+    "tags": [
+      "车体",
+      "机械",
+      "转动"
+    ],
+    "listen": "一次舱门响和一串辐条振动里，各能数到几个细小的起音？",
+    "ideas": [
+      "把舱门打开的声响加在装运行李的第一帧。",
+      "在舱门的重音后接一小串辐条声，做出机关转动的错觉。"
+    ],
+    "reference": "gear-ratchet",
+    "contrast": "spinning-spokes",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "double-horn",
+    "name": "两声船笛",
+    "en": "Two Blasts of a Ship Horn",
+    "mood": "空旷",
+    "form": "间歇",
+    "use": "空间塑造",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "码头",
+      "汽笛",
+      "船舶"
+    ],
+    "listen": "关注每一声开始前后的空气感，哪次鸣笛显得离人更近？",
+    "ideas": [
+      "将两声船笛当作港口场景的开场和回应。",
+      "把其中一声降到背景，与前景鸣笛做远距离对答。"
+    ],
+    "reference": "boat-horn",
+    "contrast": "ferry-horn",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "spinning-spokes",
+    "name": "旋转的辐条",
+    "en": "Spinning Spokes",
+    "mood": "轻快",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "清脆",
+    "space": "近场",
+    "tags": [
+      "车轮",
+      "机械",
+      "转动"
+    ],
+    "listen": "一次舱门响和一串辐条振动里，各能数到几个细小的起音？",
+    "ideas": [
+      "从辐条里剪下匀速的几个脉冲做踩镲。",
+      "在舱门的重音后接一小串辐条声，做出机关转动的错觉。"
+    ],
+    "reference": "gear-ratchet",
+    "contrast": "bus-hatch",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "chopper-overhead",
+    "name": "直升机越顶",
+    "en": "Chopper Overhead",
+    "mood": "紧张",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "低沉",
+    "space": "户外",
+    "tags": [
+      "旋翼",
+      "飞越",
+      "多普勒"
+    ],
+    "listen": "旋翼每次扑动的间隔在最近点前后有什么变化？",
+    "ideas": [
+      "在越顶最响的瞬间暂时撤去其他低频。",
+      "先对齐两段最响的位置，再比较前后音高下降的幅度。"
+    ],
+    "reference": "helicopter",
+    "contrast": "helicopter-pass",
+    "source": "cc0",
+    "kind": "录音"
+  }
+]

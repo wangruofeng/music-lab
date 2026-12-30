@@ -20,7 +20,10 @@
       "把雨声放在钢琴的停顿里，让乐句之间仍有空气流动。",
       "削掉一点高频，试着把听雨的位置从屋檐下移进房间。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "细密",
+    "space": "室内"
   },
   {
     "slug": "rolling-thunder",
@@ -42,7 +45,10 @@
       "在段落开始前先露出一声远雷，等余响消退再让主奏进入。",
       "试着只用后半段的低鸣，为空旷的画面增加距离感。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "低沉",
+    "space": "远场"
   },
   {
     "slug": "roof-downpour",
@@ -65,7 +71,10 @@
       "把最密的一段接在小雨后面，让听众听出雨势骤然变大。",
       "在低鼓之间露出几下金属响，给工业节奏加一层不规则的细拍。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "金属",
+    "space": "室内"
   },
   {
     "slug": "hailstones",
@@ -88,7 +97,10 @@
       "挑出一串弹跳声，放在段落末尾做鼓花。",
       "用一层柔和的雨声衬底，比较两种降水的硬度。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "坚硬",
+    "space": "户外"
   },
   {
     "slug": "thunder-crack",
@@ -110,7 +122,10 @@
       "让强光画面先出现，隔一瞬再进雷声，试着改变两者间距。",
       "只保留开头的短促爆裂，叠在落地的一拍上。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "宽厚",
+    "space": "近场"
   },
   {
     "slug": "blizzard",
@@ -133,7 +148,10 @@
       "在门关闭的一刻突然收掉风声，突出屋里的安静。",
       "让风最猛烈的地方压过脚步，再在风弱时把脚步推近。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "粗糙",
+    "space": "户外"
   },
   {
     "slug": "window-draft",
@@ -156,7 +174,10 @@
       "让长笛贴着风声进入，再慢慢偏离它的音高。",
       "把风哨放在声场的一侧，给空房间安排一扇窗。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "尖锐",
+    "space": "室内"
   },
   {
     "slug": "umbrella-rain",
@@ -179,7 +200,10 @@
       "用深浅不同的几下雨点，替代一小节里的沙锤。",
       "从开阔的街道雨景切到伞下，让听觉视角落到一个行人身上。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "清脆",
+    "space": "近场"
   },
   {
     "slug": "gusting-wind",
@@ -201,7 +225,10 @@
       "在远景里让一阵风横穿左右声道，交代平原的宽度。",
       "把风弱处留给一个独奏音，让阵风代替伴奏回答。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "飘忽",
+    "space": "户外"
   },
   {
     "slug": "rain-puddle",
@@ -224,7 +251,10 @@
       "把水洼声放在镜头最低的位置，与车流声交替出现。",
       "挑两下有明显音高的水花，穿插在木琴的空隙里。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "水润",
+    "space": "近场"
   },
   {
     "slug": "shore-break",
@@ -246,7 +276,10 @@
       "用浪头的起伏安排长音的强弱，让两个声部一起呼吸。",
       "把浪花最响的一刻对准画面切换，保留退潮的尾巴。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "柔和",
+    "space": "户外"
   },
   {
     "slug": "water-drops",
@@ -268,7 +301,10 @@
       "挑出最圆润的一滴，隔几个拍子回应一次木琴。",
       "把两颗水滴分置左右，保留原来的不等间隔。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "圆润",
+    "space": "近场"
   },
   {
     "slug": "rocky-brook",
@@ -291,7 +327,10 @@
       "把溪声铺在原声吉他下面，拨弦停下时让水声接着走。",
       "在左右声道分别强调细水和较厚的涌流，拉开河床的宽度。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "水润",
+    "space": "户外"
   },
   {
     "slug": "waterfall",
@@ -313,7 +352,10 @@
       "让瀑布由闷变亮，模拟从林间走到崖边。",
       "在大段合奏结束后留下水声，把乐器的余响接进自然环境。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "宽厚",
+    "space": "远场"
   },
   {
     "slug": "underwater-bubbles",
@@ -336,7 +378,10 @@
       "截一串短泡声，放在低音跳动后的空拍。",
       "把细碎气泡逐渐移向高处的音区，暗示人物正在上浮。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "颗粒",
+    "space": "水下"
   },
   {
     "slug": "pond-splash",
@@ -358,7 +403,10 @@
       "让落水的重音踩在画面切换点，细滴延伸到下一幕。",
       "放慢后半段，给一个特写镜头留出涟漪散开的时间。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "清脆",
+    "space": "户外"
   },
   {
     "slug": "oar-strokes",
@@ -381,7 +429,10 @@
       "用入水那一下带出低鼓，让桨上的水滴填补下一拍之前的空隙。",
       "把船桨放在近处，远处配上轻微的岸边鸟鸣，交代行进路线。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "水润",
+    "space": "近场"
   },
   {
     "slug": "drain-swirl",
@@ -403,7 +454,10 @@
       "把最响的一声吸水对准物件消失的瞬间。",
       "反向播放排水尾声，尝试做一个从小到大的气泡转场。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "空心",
+    "space": "室内"
   },
   {
     "slug": "boat-lapping",
@@ -425,7 +479,10 @@
       "用小幅左右摆动跟着水拍的间隔，模拟船身慢慢摇动。",
       "让拨弦只回应较重的几下水声，留出漂浮的空白。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "闷厚",
+    "space": "户外"
   },
   {
     "slug": "hydrophone",
@@ -448,7 +505,10 @@
       "在潜入水下的一刻换掉岸边的高频，保留低沉涌流。",
       "让声呐的回音沉进这层底声，试着用间隔暗示水深。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "低沉",
+    "space": "水下"
   },
   {
     "slug": "campfire",
@@ -471,7 +531,10 @@
       "把火声压在木吉他下面，让零星的爆裂声填进扫弦间隙。",
       "让噼啪声逐渐稀疏，暗示火光正在变弱。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "颗粒",
+    "space": "近场"
   },
   {
     "slug": "forest-wind",
@@ -493,7 +556,10 @@
       "用一阵风串起两个场景，让下一幕先从耳边出现。",
       "配合弦乐渐强，试着让叶片的高频盖过弓弦摩擦。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "飘忽",
+    "space": "户外"
   },
   {
     "slug": "dry-leaves",
@@ -515,7 +581,10 @@
       "挑三下长短不同的碎响，替代鼓组里的开闭镲。",
       "把叶子的碎裂声放在转身的一刻，暗示脚下的季节。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "粗糙",
+    "space": "近场"
   },
   {
     "slug": "pine-woods",
@@ -537,7 +606,10 @@
       "用这层长风垫在拉长的弦乐下，让换弓位置不那么明显。",
       "让风在两句对白之间短暂抬起，提示人物身处高处。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "宽厚",
+    "space": "远场"
   },
   {
     "slug": "bamboo-grove",
@@ -559,7 +631,10 @@
       "挑两下共鸣不同的碰响，和木鱼轮流应答。",
       "在竹笛换气的位置放一声远处的轻碰，保持林间的纵深。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "清脆",
+    "space": "户外"
   },
   {
     "slug": "rockslide",
@@ -581,7 +656,10 @@
       "让第一颗石子先于画面滚动，为后面的崩塌埋下提示。",
       "只取尾声的碎响，给沉重的鼓点添一层下落感。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "低沉",
+    "space": "远场"
   },
   {
     "slug": "ice-crack",
@@ -603,7 +681,10 @@
       "用冰裂声给静止的雪景划开一道缝，让下一幕从余振中出现。",
       "把一声裂响放慢，和低音弦乐的滑音交叠。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "坚硬",
+    "space": "户外"
   },
   {
     "slug": "snow-crunch",
@@ -625,7 +706,10 @@
       "在稳定的拍子上隔拍放一次雪响，留出一步一停的感觉。",
       "让积雪声从近到远变轻，画面停留在原地。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "松软",
+    "space": "近场"
   },
   {
     "slug": "cave-drips",
@@ -647,7 +731,10 @@
       "把鼓声撤掉，靠几滴水的距离感交代地下空间。",
       "让下一声落水出现在上一滴的余响消失之前，听空间怎样变密。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "圆润",
+    "space": "封闭"
   },
   {
     "slug": "forest-floor",
@@ -669,7 +756,10 @@
       "用一次拂动衔接田野远景与手掌掠过草尖的特写。",
       "把高频擦响配在刷奏军鼓下，给均匀节拍添一些松动。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "细密",
+    "space": "户外"
   },
   {
     "slug": "dawn-birds",
@@ -692,7 +782,10 @@
       "用短笛回应鸟鸣，模仿它的停顿和句子长度。",
       "把鸟鸣留在前奏，等第一个乐句结束再让它回来。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "明亮",
+    "space": "户外"
   },
   {
     "slug": "crickets",
@@ -715,7 +808,10 @@
       "让虫鸣从远处淡入，为夜景建立不显眼的节奏。",
       "试着用很轻的闭镲回应其中一组脉冲。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "细密",
+    "space": "远场"
   },
   {
     "slug": "cat-purr",
@@ -737,7 +833,10 @@
       "把呼噜声放在近处，让远处的雨声衬出室内的温暖。",
       "滤掉较亮的杂声，只让低沉振动陪着缓慢的贝斯。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "圆润",
+    "space": "近场"
   },
   {
     "slug": "dog-bark",
@@ -759,7 +858,10 @@
       "让一声犬吠从画面外传来，把注意力引向巷口。",
       "拉开连续两声之间的空隙，试着改变场景里的警觉程度。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "沙哑",
+    "space": "户外"
   },
   {
     "slug": "frog-pond",
@@ -781,7 +883,10 @@
       "把蛙声分成近处和远处两组，给夜景添上水岸的层次。",
       "让拨奏低音回应最慢的鸣叫，保留原来的不规则间距。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "空心",
+    "space": "远场"
   },
   {
     "slug": "cicadas",
@@ -803,7 +908,10 @@
       "把蝉鸣留在午睡场景的开头，人物入睡时逐渐削弱高频。",
       "让蝉声最密的地方接上持续的弦乐泛音，试着藏起交界。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "尖锐",
+    "space": "户外"
   },
   {
     "slug": "honeybee",
@@ -825,7 +933,10 @@
       "让蜂声越过左右声道，给静态花朵特写加一条运动轨迹。",
       "截一小段振翅，跟合成器的颤音交替出现。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "细密",
+    "space": "近场"
   },
   {
     "slug": "owl-call",
@@ -847,7 +958,10 @@
       "让低音木管用同样的句长回应，音量比鸟声更轻。",
       "把第一声放在镜头外，第二声再配上树林的远景。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "低沉",
+    "space": "远场"
   },
   {
     "slug": "horse-gallop",
@@ -869,7 +983,10 @@
       "让通鼓只跟每组最重的一下，把细分留给马蹄。",
       "在追逐镜头里逐步拉近蹄声，经过之后迅速削弱高频。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "闷厚",
+    "space": "户外"
   },
   {
     "slug": "seagulls",
@@ -891,7 +1008,10 @@
       "先让海鸥出声，下一镜才露出海面和船只。",
       "放在浪声最弱的空隙，让鸟鸣成为海岸的方向提示。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "明亮",
+    "space": "户外"
   },
   {
     "slug": "coffee-shop",
@@ -914,7 +1034,10 @@
       "把人群声铺在独奏背后，在乐曲开头保留几秒空镜。",
       "降低背景的高频，让前景的一只杯子听起来更近。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "柔和",
+    "space": "室内"
   },
   {
     "slug": "street-traffic",
@@ -937,7 +1060,10 @@
       "让车辆掠过的峰值对齐镜头摇动，暗示观察者站在路边。",
       "在安静的段落间留一次远去的车声，衬出街道的空旷。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "低沉",
+    "space": "户外"
   },
   {
     "slug": "market-hall",
@@ -960,7 +1086,10 @@
       "让集市声先从窄窄的单声道出来，走进市场时再拉宽。",
       "在摊位特写里降低人群音量，把包装袋的细响留在前景。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "细密",
+    "space": "室内"
   },
   {
     "slug": "subway-platform",
@@ -983,7 +1112,10 @@
       "让隧道中的低鸣提前进入，暗示列车即将抵达。",
       "用高频摩擦声衔接站台与车厢，切入车内后压低高频。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "金属",
+    "space": "封闭"
   },
   {
     "slug": "library-room",
@@ -1006,7 +1138,10 @@
       "把一声近处翻书放在安静的阅览室里，听人物位置怎样变得明确。",
       "让走廊人声在推门的一瞬间退下，只剩阅读时的细小动作。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "柔和",
+    "space": "室内"
   },
   {
     "slug": "office-floor",
@@ -1029,7 +1164,10 @@
       "用键盘声的疏密表现工作节奏，不必额外加鼓。",
       "让办公室底噪随着人物戴上耳机而变闷，转入主观听觉。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "颗粒",
+    "space": "室内"
   },
   {
     "slug": "park-fountain",
@@ -1052,7 +1190,10 @@
       "把喷泉放在中央，路人的脚步从两侧经过，勾出广场的范围。",
       "拉近水花的高频，模拟从树荫走到水池边。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "水润",
+    "space": "户外"
   },
   {
     "slug": "sports-crowd",
@@ -1075,7 +1216,10 @@
       "让欢呼的最高点略晚于进球镜头，给观众留出反应时间。",
       "剪出声浪涌起前的片段，给比赛结果揭晓前增加悬念。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "宽厚",
+    "space": "远场"
   },
   {
     "slug": "construction-site",
@@ -1098,7 +1242,10 @@
       "让高频敲打承担快速细分，低鼓只落在每组的开头。",
       "关窗时先削弱尖锐部分，留下从墙体传来的振动。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "粗糙",
+    "space": "远场"
   },
   {
     "slug": "hallway",
@@ -1121,7 +1268,10 @@
       "让近处的摩擦声退去，只留下长廊深处模糊的谈话。",
       "在门打开前露出一小段走廊回声，把相邻房间连起来。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "空心",
+    "space": "封闭"
   },
   {
     "slug": "train-wheels",
@@ -1144,7 +1294,10 @@
       "让打击乐先跟随车轮，再逐渐接替它的节拍。",
       "保留车厢的低频作背景，用短促的拨弦呼应轮轨声。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "金属",
+    "space": "封闭"
   },
   {
     "slug": "bike-bell",
@@ -1167,7 +1320,10 @@
       "在段落收尾留出一小段空白，让车铃独自响完。",
       "把短促的第一下放在弱拍，为轻快的画面添一点动势。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "清脆",
+    "space": "近场"
   },
   {
     "slug": "jet-flyover",
@@ -1190,7 +1346,10 @@
       "用飞机经过的声浪把街景推向天空，再落回地面。",
       "让引擎盖住一瞬间的对白，等它远去再恢复环境细节。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "宽厚",
+    "space": "户外"
   },
   {
     "slug": "motorcycle-pass",
@@ -1213,7 +1372,10 @@
       "让音高拐弯的一刻正好经过画面中心。",
       "剪下加速的尾段，接进节奏越来越快的鼓组。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "粗糙",
+    "space": "户外"
   },
   {
     "slug": "tram-bell",
@@ -1236,7 +1398,10 @@
       "把铃声放在街道底声前面，让老城场景多一个辨认线索。",
       "隔两小节响一次，代替打击乐里的固定重音。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "明亮",
+    "space": "户外"
   },
   {
     "slug": "boat-horn",
@@ -1259,7 +1424,10 @@
       "让低音铜管从汽笛尾音里接过长音，慢慢改变和声。",
       "在码头画面结束前让汽笛响起，下一幕只保留远远的余声。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "低沉",
+    "space": "远场"
   },
   {
     "slug": "helicopter",
@@ -1282,7 +1450,10 @@
       "让鼓点逐渐接近旋翼的重复速度，再把机器声撤掉。",
       "从声场侧后方推近低频，制造还没看到飞机就先听到它的感觉。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "宽厚",
+    "space": "户外"
   },
   {
     "slug": "car-start",
@@ -1305,7 +1476,10 @@
       "让音乐跟着发动机点着的那一刻开始。",
       "把起动机单独剪出，在出发前重复两次，制造迟疑。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "闷厚",
+    "space": "近场"
   },
   {
     "slug": "bus-brakes",
@@ -1328,7 +1502,10 @@
       "把泄气声放在乐句结尾，替代一次开镲。",
       "用逐渐减弱的气声过渡到站台的人群，让车辆停稳。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "沙哑",
+    "space": "户外"
   },
   {
     "slug": "bike-freewheel",
@@ -1351,7 +1528,10 @@
       "把逐渐加密的飞轮声放在段落开头，让鼓组接住最后的速度。",
       "将连续咔嗒声铺在沙锤下方，让骑行镜头有更细的速度感。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "颗粒",
+    "space": "近场"
   },
   {
     "slug": "page-turn",
@@ -1373,7 +1553,10 @@
       "用书页落下的轻响替代一次弱拍，保留纸张摩擦的前奏。",
       "把翻页声放在旁白的停顿里，提示时间向前走了一步。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "柔和",
+    "space": "近场"
   },
   {
     "slug": "door-latch",
@@ -1396,7 +1579,10 @@
       "在门合上时切断上一场的环境声，让室内突然变静。",
       "把门板的低沉撞击与门锁的高频分开，比较各自带来的重量感。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "坚硬",
+    "space": "室内"
   },
   {
     "slug": "clock-tick",
@@ -1419,7 +1605,10 @@
       "在倒计时场景中保持钟速不变，逐渐抽走其余声部。",
       "把第二下换成木块轻敲，让生活声自然过渡到节拍。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "清脆",
+    "space": "室内"
   },
   {
     "slug": "zipper",
@@ -1441,7 +1630,10 @@
       "把拉开和合上的声音分别用在面板展开与收起时。",
       "截取最短的一段拉链声，放在鼓点之前作吸气般的引子。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "粗糙",
+    "space": "近场"
   },
   {
     "slug": "keys-jingle",
@@ -1463,7 +1655,10 @@
       "把钥匙声放在门锁声之前，即使不见画面也能提示有人回来。",
       "挑一串有短尾的碰撞，替换每两小节末尾的铃鼓。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "金属",
+    "space": "近场"
   },
   {
     "slug": "light-switch",
@@ -1485,7 +1680,10 @@
       "让开关的瞬间同时切换两层不同的房间底声。",
       "把较轻的一下用作界面选中反馈，较重的一下留给确认动作。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "清脆",
+    "space": "室内"
   },
   {
     "slug": "kettle-boil",
@@ -1507,7 +1705,10 @@
       "用沸腾渐息的过程给早餐场景计时，等最后一个气泡破裂再切镜头。",
       "在水声最弱的地方，接上一记清脆的瓷杯碰响。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "尖锐",
+    "space": "室内"
   },
   {
     "slug": "coffee-grinder",
@@ -1529,7 +1730,10 @@
       "把转动周期对准拍子，再让一两次转动故意慢下来。",
       "用磨豆声和倒水声接成一段短短的早餐场景。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "颗粒",
+    "space": "近场"
   },
   {
     "slug": "writing-pencil",
@@ -1551,7 +1755,10 @@
       "让一串笔画跟随字幕逐字出现，停笔时留白。",
       "把最长的擦声放在短促的敲木声之间，模仿刷子的扫动。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "沙哑",
+    "space": "近场"
   },
   {
     "slug": "alarm-clock",
@@ -1573,7 +1780,10 @@
       "让铃声打断一段模糊的梦境声，立刻切到干燥的房间。",
       "只取铃声开头的一小截，给日程提醒加一点机械感。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "金属",
+    "space": "室内"
   },
   {
     "slug": "typewriter",
@@ -1596,7 +1806,10 @@
       "用敲键声做切分节奏，在每串敲击的空隙放一个低鼓。",
       "保留原来的快慢变化，让机械声带一点人的犹豫。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "金属",
+    "space": "近场"
   },
   {
     "slug": "engine-idle",
@@ -1619,7 +1832,10 @@
       "在工业场景里先放入引擎，等观众习惯节奏再加入鼓组。",
       "逐渐滤掉高频，只留下隔墙传来的低鸣。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "低沉",
+    "space": "近场"
   },
   {
     "slug": "sewing-machine",
@@ -1641,7 +1857,10 @@
       "用一串越来越密的针脚引出副歌的第一拍。",
       "让底鼓只回应机器启动和停下的时刻，保留中间的忙碌感。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "细密",
+    "space": "室内"
   },
   {
     "slug": "electric-drill",
@@ -1663,7 +1882,10 @@
       "把电钻上升的尖音接到电子扫频之前。",
       "在镜头从工位切到门外时只保留电机的低频振动。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "尖锐",
+    "space": "近场"
   },
   {
     "slug": "steam-valve",
@@ -1685,7 +1907,10 @@
       "把阀门打开的瞬间与鼓点重合，代替镲片的长尾。",
       "让设备停止转动后只剩泄压声，表现机器逐渐冷却。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "沙哑",
+    "space": "户外"
   },
   {
     "slug": "factory-press",
@@ -1708,7 +1933,10 @@
       "让重击落在强拍，机械抬起的过程占据弱拍。",
       "选取冲床闭合的一下，叠在大型机械门的锁止声上。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "闷厚",
+    "space": "室内"
   },
   {
     "slug": "gear-ratchet",
@@ -1730,7 +1958,10 @@
       "剪下一组棘响作为短促的滚奏，接在低鼓前。",
       "左右交替摆放两次扳动，让修理场景有连续的动作感。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "金属",
+    "space": "近场"
   },
   {
     "slug": "desk-fan",
@@ -1753,7 +1984,10 @@
       "给安静房间铺一层很低的风扇声，再叠上远处蝉鸣。",
       "让风扇声在停电的一刻消失，用空白突出环境的变化。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "柔和",
+    "space": "室内"
   },
   {
     "slug": "old-printer",
@@ -1775,7 +2009,10 @@
       "让每一行打印成为一个小节，换行时插入一个短音。",
       "用一声走纸把画面从电脑屏幕切到纸质文件。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "颗粒",
+    "space": "室内"
   },
   {
     "slug": "elevator-motor",
@@ -1797,7 +2034,10 @@
       "在密闭空间里用电机升降表现楼层移动，门开后换成开阔的房间声。",
       "把停车的闷响放在一段持续低音的末端，让声音有明确落点。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "低沉",
+    "space": "封闭"
   },
   {
     "slug": "gravel-steps",
@@ -1820,7 +2060,10 @@
       "按脚步的间隔安排底鼓，让人物的步速决定片段速度。",
       "让脚步在一句话之前停住，利用突然安静制造等待感。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "颗粒",
+    "space": "户外"
   },
   {
     "slug": "hand-claps",
@@ -1842,7 +2085,10 @@
       "在第二和第四拍放入不同的拍掌，保留轻微的力度差。",
       "把一次拍掌放在军鼓稍后的位置，听两次起音如何分开。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "清脆",
+    "space": "室内"
   },
   {
     "slug": "heartbeat",
@@ -1864,7 +2110,10 @@
       "让底鼓接替第一下，保留第二下微弱的回弹。",
       "在紧张镜头里慢慢收窄周围环境，最后只留下心跳。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "低沉",
+    "space": "近场"
   },
   {
     "slug": "quiet-breath",
@@ -1886,7 +2135,10 @@
       "让长音随呼气渐弱，吸气时给下一个乐句留位置。",
       "在近景里轻轻带入一口呼吸，暗示观察者就在身旁。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "柔和",
+    "space": "近场"
   },
   {
     "slug": "finger-snap",
@@ -1908,7 +2160,10 @@
       "在反拍加一个响指，让简洁的鼓组有人的动作感。",
       "轮流使用不同力度的响指，给界面翻页做细微的听觉变化。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "清脆",
+    "space": "近场"
   },
   {
     "slug": "rub-hands",
@@ -1930,7 +2185,10 @@
       "接在踩雪声之后，让人物进屋的动作可以被听见。",
       "把一组摩擦剪成短循环，轻轻垫在刷奏下方。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "沙哑",
+    "space": "近场"
   },
   {
     "slug": "running-steps",
@@ -1952,7 +2210,10 @@
       "先跟脚步确定节拍，再加入略慢的低音制造拉扯感。",
       "用越跑越远的脚步接上空街的底噪，让动作离开镜头。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "闷厚",
+    "space": "户外"
   },
   {
     "slug": "high-heels",
@@ -1974,7 +2235,10 @@
       "把鞋跟声放在人物出现之前，先用步速介绍来人。",
       "逐渐缩短混响，模拟从长廊走进铺着地毯的房间。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "坚硬",
+    "space": "封闭"
   },
   {
     "slug": "jacket-rustle",
@@ -1997,7 +2261,10 @@
       "让衣料掠过的最响处贴合人物转身，藏住画面切点。",
       "叠一层较慢的低频风声，把小动作放大成披风摆动。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "粗糙",
+    "space": "近场"
   },
   {
     "slug": "jump-landing",
@@ -2019,7 +2286,10 @@
       "用较轻的后续摩擦补足动画人物落地后的惯性。",
       "把起音对准底鼓，留下木地板的短共鸣增加重量。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "闷厚",
+    "space": "近场"
   },
   {
     "slug": "glass-clink",
@@ -2042,7 +2312,10 @@
       "让碰杯声跟在拨弦之后，听两种余音怎样交叠。",
       "挑出最长的尾音，放慢后作为下一幕的开头。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "明亮",
+    "space": "近场"
   },
   {
     "slug": "wood-knock",
@@ -2065,7 +2338,10 @@
       "用较重的一下代替小鼓，较轻的几下填进拍子之间。",
       "把敲击拉开间隔，试试像敲门一样的一问一答。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "空心",
+    "space": "近场"
   },
   {
     "slug": "metal-hit",
@@ -2087,7 +2363,10 @@
       "把钢板长尾放在大鼓下方，给低沉起音增加一层亮边。",
       "将尾音反转，做一道逐渐靠近的机械摩擦声。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "金属",
+    "space": "室内"
   },
   {
     "slug": "ceramic-taps",
@@ -2109,7 +2388,10 @@
       "把几次轻敲编进木琴的停顿，保留不完全一致的敲击位置。",
       "在茶水倒完后留一声轻碰，让动作听起来完整。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "圆润",
+    "space": "近场"
   },
   {
     "slug": "paper-tear",
@@ -2131,7 +2413,10 @@
       "让画面沿撕裂方向展开，用结束的短响确定下一幕起点。",
       "把中间的纤维声放慢，给破旧木料的断裂加一层细节。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "粗糙",
+    "space": "近场"
   },
   {
     "slug": "foil-crumple",
@@ -2154,7 +2439,10 @@
       "截取一小团脆响，轻轻叠在踩镲的重拍上。",
       "把锡纸声压低音高，尝试表现碎冰在压力下挤动。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "金属",
+    "space": "近场"
   },
   {
     "slug": "plastic-crush",
@@ -2176,7 +2464,10 @@
       "让凹陷的脆响与卡通人物挤压的动作同步。",
       "选出轻重两种弹响，跟低沉的木桌敲击轮流出现。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "坚硬",
+    "space": "近场"
   },
   {
     "slug": "gravel-pour",
@@ -2198,7 +2489,10 @@
       "让石粒渐稀的尾巴接在一次强烈撞击之后，补上散落的细节。",
       "反向播放末尾的石子声，把零散轻响带成一片密集滚奏。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "颗粒",
+    "space": "户外"
   },
   {
     "slug": "chain-drag",
@@ -2220,7 +2514,10 @@
       "让铁链拖动跟随沉重脚步，每次停步后多留半拍。",
       "把摩擦声拉长、碰撞声保持原速，表现巨大物体缓慢移动。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "金属",
+    "space": "户外"
   },
   {
     "slug": "rubber-bounce",
@@ -2242,7 +2539,10 @@
       "让鼓点跟随弹跳加速，直到最后一下突然停住。",
       "把最早的一次落地给大物体，最后几下给小物体，比较重量错觉。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "圆润",
+    "space": "室内"
   },
   {
     "slug": "radio-static",
@@ -2265,7 +2565,10 @@
       "用调频声衔接两段质感不同的录音，在噪声最密处切换。",
       "保留很轻的一层底噪，让干净的人声带一点旧广播的距离。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "沙哑",
+    "space": "近场"
   },
   {
     "slug": "digital-glitch",
@@ -2288,7 +2591,10 @@
       "把故障声压缩在换拍前的空隙，下一拍回到干净的音色。",
       "挑一个极短的毛刺，在画面闪烁时让它只出现一次。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "颗粒",
+    "space": "近场"
   },
   {
     "slug": "button-beep",
@@ -2311,7 +2617,10 @@
       "把提示音放在按钮松开的一刻，比较与按下时播放的差别。",
       "用一次轻微的电子音标出节拍器的第一拍，其余拍保留木声。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "清脆",
+    "space": "近场"
   },
   {
     "slug": "error-buzz",
@@ -2334,7 +2643,10 @@
       "让短促的蜂鸣与门锁没有打开的画面配合，减少文字提示。",
       "把低沉的蜂鸣压短，做一处打断节奏的重音。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "粗糙",
+    "space": "近场"
   },
   {
     "slug": "modem-connect",
@@ -2357,7 +2669,10 @@
       "在复古电脑画面里让连接声走完一段，再出现第一条消息。",
       "从不同阶段各剪一个短音，用作一问一答的电子节奏。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "尖锐",
+    "space": "室内"
   },
   {
     "slug": "tape-hiss",
@@ -2380,7 +2695,10 @@
       "把底噪留在乐曲开头的空白里，主奏进来后再降低音量。",
       "切换两段录音时延续同一层磁带声，让它们像录在同一盘带上。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "细密",
+    "space": "近场"
   },
   {
     "slug": "power-hum",
@@ -2403,7 +2721,10 @@
       "把低鸣放进空旷的机房，关机时让它跟着灯光一起熄灭。",
       "让合成器保持邻近的长音，听两层振动怎样相互干涉。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "低沉",
+    "space": "室内"
   },
   {
     "slug": "sonar-ping",
@@ -2426,7 +2747,10 @@
       "把声呐放在深海涌流上方，留出能听清回波的空白。",
       "逐步缩短两次探测的间距，暗示目标靠近。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "空心",
+    "space": "水下"
   },
   {
     "slug": "phone-vibrate",
@@ -2449,7 +2773,10 @@
       "在安静的谈话中放一组短振动，引导视线转向桌面。",
       "把马达声剪成等长的小段，给电子贝斯加一层粗糙的起音。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "闷厚",
+    "space": "近场"
   },
   {
     "slug": "camera-shutter",
@@ -2472,7 +2799,10 @@
       "把快门最响的一下对准画面定格，再留一段静音。",
       "用不同长度的停顿串起几次快门，给照片组安排浏览速度。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "坚硬",
+    "space": "近场"
   },
   {
     "slug": "fast-whoosh",
@@ -2495,7 +2825,10 @@
       "让最响的一刻落在剪辑点，提前一点开始播放。",
       "把气流声放慢，听短动作怎样变成更重的移动。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "飘忽",
+    "space": "近场"
   },
   {
     "slug": "deep-impact",
@@ -2519,7 +2852,10 @@
       "在重击前留一瞬静音，给低频腾出空间。",
       "让画面先切黑，继续保留尾音，等它消失后再出现字幕。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "低沉",
+    "space": "近场"
   },
   {
     "slug": "noise-riser",
@@ -2542,7 +2878,10 @@
       "倒推高潮前的时长，让上升声恰好在强拍前结束。",
       "在顶点前突然静音半拍，试试比直接进入重鼓多出多少期待。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "细密",
+    "space": "近场"
   },
   {
     "slug": "sub-drop",
@@ -2565,7 +2904,10 @@
       "把下滑的起点对准物体离地的一刻，落地时再加入实物碰撞。",
       "让低音下坠带走段落里的能量，下一段从很轻的声音开始。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "低沉",
+    "space": "近场"
   },
   {
     "slug": "reverse-swell",
@@ -2588,7 +2930,10 @@
       "让声响收紧的一刻接上清晰的人声或乐器起音。",
       "把反向尾音放在画面闪回之前，像有人把时间往回拉。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "飘忽",
+    "space": "近场"
   },
   {
     "slug": "space-drone",
@@ -2611,7 +2956,10 @@
       "把仪表按键放在干燥的近景，舱底声留在远处，建立驾驶舱的纵深。",
       "让低频逐渐消失，再接上单独的风扇声，暗示飞船切换动力状态。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "闷厚",
+    "space": "封闭"
   },
   {
     "slug": "laser-shot",
@@ -2634,7 +2982,10 @@
       "用较短的尾音配近处发射，较长的回声配远处反射。",
       "把发射声轻轻放在电子鼓的反拍，给一组重复节奏加一次意外。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "尖锐",
+    "space": "远场"
   },
   {
     "slug": "portal-open",
@@ -2657,7 +3008,10 @@
       "让镜头在最密的声响处穿过传送门，另一侧换成完全不同的环境。",
       "只用能量积聚的前一段，给即将启动的装置做准备声。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "空心",
+    "space": "封闭"
   },
   {
     "slug": "magic-sparkles",
@@ -2680,7 +3034,10 @@
       "把闪烁声放在一个长和弦的末端，给余音加几粒微光。",
       "让亮点随画面中的粒子散开，最后只留最远的一点回响。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "明亮",
+    "space": "近场"
   },
   {
     "slug": "trailer-boom",
@@ -2703,6 +3060,9 @@
       "把爆发与碎片落地分成两层，调整两者的距离来表现场面大小。",
       "让画面提前切到远景，继续保留轰响的尾巴，交代震动的范围。"
     ],
-    "source": "sound"
+    "source": "sound",
+    "kind": "AI 生成",
+    "texture": "宽厚",
+    "space": "远场"
   }
 ]

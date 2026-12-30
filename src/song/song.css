@@ -1,0 +1,172 @@
+.song [data-id="songTitle"] {
+  font-weight: 650;
+  font-size: 17px;
+  color: var(--leaf);
+}
+.song [data-id="length"],
+.song [data-id="saved"],
+.song [data-id="rendering"] {
+  font-size: 14px;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+.song .seekLine {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+.song .seekLine .readout {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.song .seekLine input {
+  flex-basis: 150px;
+}
+.songRow,
+.songLabels,
+.songStrip,
+.songTrack {
+  display: flex;
+}
+.songRow {
+  gap: 9px;
+  align-items: stretch;
+}
+.songLabels {
+  position: sticky;
+  left: -5px;
+  background: var(--mist);
+  z-index: 1;
+  padding: 0 5px 13px;
+  flex: none;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.songLabels span {
+  line-height: 10px;
+}
+.workshop .songRow button {
+  position: relative;
+  flex-basis: 0;
+  min-width: 95px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: 6px;
+  padding: 12px;
+  background: white;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 11px;
+  overflow: hidden;
+}
+.workshop .songRow button:hover {
+  background: #edf3ef;
+  border-color: #97b9a6;
+}
+.workshop .songRow button[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--leaf);
+  border-color: var(--leaf);
+}
+.songRow button strong {
+  font-size: 15px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.songRow button small {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 7px;
+  color: #58665e;
+  white-space: nowrap;
+}
+.songStrip {
+  gap: 2px;
+  height: 10px;
+}
+.songStrip i {
+  flex: 1;
+  background: rgba(46, 88, 69, 0.075);
+  border-radius: 3px;
+}
+.songStrip i.on {
+  background: #488873;
+}
+.songStrip:nth-of-type(2) i.on {
+  background: #c69352;
+}
+.songStrip:nth-of-type(3) i.on {
+  background: #758cb0;
+}
+.songStrip:nth-of-type(4) i.on {
+  background: #b8766b;
+}
+.songStrip:nth-of-type(5) i.on {
+  background: #9281b2;
+}
+.songNow b {
+  position: absolute;
+  bottom: 7px;
+  top: 7px;
+  left: clamp(2px, var(--progress), calc(100% - 4px));
+  width: 2px;
+  border-radius: 2px;
+  background: var(--leaf);
+  box-shadow: 0 0 0 1px #fffe;
+}
+.songTracks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 222px), 1fr));
+  gap: 10px;
+}
+.songTrack {
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--sub);
+  font-size: 13px;
+}
+.songTrack button {
+  min-width: 64px;
+}
+.songTrack .field {
+  font-size: 0;
+  gap: 0;
+}
+.songTrack .field select {
+  font-size: 14px;
+  min-width: 52px;
+}
+.song .tools .field .select-control {
+  max-width: min(100%, 285px);
+}
+.song [data-id="warnings"] button,
+.song .tools button {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.song [data-id="confirm"] {
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+.song [data-id="clipPicker"] {
+  margin-top: 16px;
+}
+@media (max-width: 540px) {
+  .song .seekLine input {
+    flex-basis: 100%;
+  }
+  .song .songTrack {
+    gap: 6px;
+  }
+  .songTrack button {
+    min-width: 54px;
+    padding: 6px 9px;
+  }
+}

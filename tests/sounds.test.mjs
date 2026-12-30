@@ -1,10 +1,12 @@
+import { collections } from "../src/sounds/collections.js";
+import notes from "../src/sounds/notes.json" with { type: "json" };
 import { readFileSync } from "node:fs";
 import waves from "../src/sounds/waves.json" with { type: "json" };
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { sounds, sources, soundById } from "../src/sounds/catalog.js";
 import { categories } from "../src/sounds/categories.js";
-import { byId } from "../src/data.js";
+import { byId, items } from "../src/data.js";
 import { pathFor, idForPath } from "../src/routes.js";
 import { keywords, searchSounds, searchCatalog } from "../src/search.js";
 import { previewUrl } from "../src/studio/card-audio.js";
@@ -21,12 +23,12 @@ test("声音不进入学习进度，每条有独立路径、音频、波形与�
   assert.equal(pathFor("sounds"), "/sounds");
   const keys = Object.keys(categories);
   assert.equal(keys.length, 12);
-  assert.equal(sounds.length, 120);
+  assert.equal(sounds.length, 504);
   assert.equal(new Set(sounds.map((s) => s.name)).size, sounds.length);
   for (const category of keys) {
     assert.equal(
       sounds.filter((s) => s.category === category).length,
-      10,
+      42,
       category,
     );
   }
@@ -45,7 +47,11 @@ test("声音不进入学习进度，每条有独立路径、音频、波形与�
     assert.equal(previewUrl(s), s.src);
     const { duration, wave } = waves[s.slug];
     assert.ok(duration > 0 && wave.length === 128 && Math.max(...wave) === 100);
-    assert.ok(s.listen && s.ideas.length >= 2 && sources[s.source]);
+    assert.ok(
+      notes[s.slug].listen &&
+        notes[s.slug].ideas.length >= 2 &&
+        sources[s.source],
+    );
   }
 });
 test("声音搜索可以组合分类、英文和标签，全站能找到同一条声音", () => {
@@ -77,4 +83,16 @@ test("声音记录独立去重，兼容不含声音的旧版备份", () => {
   });
   assert.deepEqual([...favorites], [a, b]);
   assert.deepEqual(listened, [a, b]);
+});
+
+test("首页与全站搜索可检查所有卡片的试听能力，非音源条目和未知版本不应发起请求", () => {
+  for (const item of [...items, ...collections]) {
+    if (item.g === 2 || item.g === 5) assert.ok(previewUrl(item));
+    else assert.equal(previewUrl(item), undefined, item.name);
+  }
+  assert.equal(previewUrl({ ...sounds[0], version: "missing" }), undefined);
+  assert.equal(
+    previewUrl({ ...sounds[0], src: "https://example.invalid" }),
+    sounds[0].src,
+  );
 });

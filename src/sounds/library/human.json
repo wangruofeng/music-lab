@@ -1,0 +1,770 @@
+[
+  {
+    "slug": "hall-run",
+    "name": "沿走廊跑过",
+    "en": "Running Along a Hallway",
+    "mood": "急促",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "坚硬",
+    "space": "室内",
+    "tags": [
+      "走廊",
+      "奔跑",
+      "鞋底"
+    ],
+    "listen": "同在走廊里跑过，落脚的尖锐部分和身体移动的闷响哪个更接近？",
+    "ideas": [
+      "用走廊的短反射拉长脚步接近的过程。",
+      "把两段最靠近听者的时刻对齐，比较鞋底和脚掌的触地差异。"
+    ],
+    "reference": "running-steps",
+    "contrast": "barefoot-run",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "wooden-floor-run",
+    "name": "木地板快步",
+    "en": "Wooden Floor Run",
+    "mood": "急促",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "坚硬",
+    "space": "室内",
+    "tags": [
+      "木地板",
+      "鞋跟",
+      "快步"
+    ],
+    "listen": "脚尖和脚跟的两下声响在哪一段更容易分开？",
+    "ideas": [
+      "取木地板上近似均匀的几步当作鼓组前奏。",
+      "按同一速度剪出四步，比较地面和鞋跟改变的重音。"
+    ],
+    "reference": "high-heels",
+    "contrast": "tile-heels",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "dirt-run",
+    "name": "泥地原地跑",
+    "en": "Running in Place on Dirt",
+    "mood": "忙碌",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "闷厚",
+    "space": "户外",
+    "tags": [
+      "泥地",
+      "跑步",
+      "地面"
+    ],
+    "listen": "脚抬起之后，哪种地面还有细小颗粒继续移动？",
+    "ideas": [
+      "用泥地原地跑的沉响加厚底鼓。",
+      "用同一层低频脚步垫底，换掉上方的地面纹理。"
+    ],
+    "reference": "running-steps",
+    "contrast": "runner-pass",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "receding-steps",
+    "name": "脚步渐远",
+    "en": "Receding Steps",
+    "mood": "孤独",
+    "form": "渐弱",
+    "use": "空间塑造",
+    "texture": "柔和",
+    "space": "远场",
+    "tags": [
+      "远近",
+      "楼梯",
+      "移动"
+    ],
+    "listen": "脚步变小和回声变多，哪一个更快让你觉得人已离开？",
+    "ideas": [
+      "让脚步自行远去，画面留在原地不动。",
+      "先拼一段快速冲上楼，再放远脚步，试听转角该留多长的空白。"
+    ],
+    "reference": "running-steps",
+    "contrast": "stairs-run",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "tile-heels",
+    "name": "瓷砖上高跟跑步",
+    "en": "High Heels Running on Tile",
+    "mood": "急促",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "清脆",
+    "space": "室内",
+    "tags": [
+      "瓷砖",
+      "鞋跟",
+      "快步"
+    ],
+    "listen": "脚尖和脚跟的两下声响在哪一段更容易分开？",
+    "ideas": [
+      "让高跟鞋的亮点越过弦乐，表现匆忙赶路。",
+      "按同一速度剪出四步，比较地面和鞋跟改变的重音。"
+    ],
+    "reference": "high-heels",
+    "contrast": "wooden-floor-run",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "gravel-walk",
+    "name": "粗砾慢步",
+    "en": "Slow Steps on Gravel",
+    "mood": "平静",
+    "form": "间歇",
+    "use": "空间塑造",
+    "texture": "颗粒",
+    "space": "户外",
+    "tags": [
+      "石子",
+      "慢走",
+      "脚步"
+    ],
+    "listen": "哪些细响来自鞋子，哪些声音像从地面传到更远的地方？",
+    "ideas": [
+      "截取踩下和松开碎石的一整步，给独行镜头配音。",
+      "让人物从碎石路走上室内地板，用两种触感交代进门。"
+    ],
+    "reference": "gravel-steps",
+    "contrast": "creaking-floor",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "snapping-fingers",
+    "name": "手指弹响",
+    "en": "Snapping Fingers",
+    "mood": "利落",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "清脆",
+    "space": "近场",
+    "tags": [
+      "响指",
+      "手势",
+      "拍点"
+    ],
+    "listen": "哪一段最集中的起音过后，还有明显的房间反射？",
+    "ideas": [
+      "将响指放在强拍之前一点，给出进入的提示。",
+      "叠放响指和拍掌，逐渐分开两者，听何时开始像两个人。"
+    ],
+    "reference": "finger-snap",
+    "contrast": "room-clap",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "room-clap",
+    "name": "客厅拍掌",
+    "en": "Hand Clap in a Living Room",
+    "mood": "明快",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "宽厚",
+    "space": "室内",
+    "tags": [
+      "拍手",
+      "手势",
+      "拍点"
+    ],
+    "listen": "哪一段最集中的起音过后，还有明显的房间反射？",
+    "ideas": [
+      "把拍掌里的房间声留到下一次弱拍。",
+      "叠放响指和拍掌，逐渐分开两者，听何时开始像两个人。"
+    ],
+    "reference": "finger-snap",
+    "contrast": "snapping-fingers",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "creaking-floor",
+    "name": "踩响地板",
+    "en": "Creaking Floor",
+    "mood": "警觉",
+    "form": "间歇",
+    "use": "空间塑造",
+    "texture": "空心",
+    "space": "室内",
+    "tags": [
+      "地板",
+      "慢走",
+      "脚步"
+    ],
+    "listen": "哪些细响来自鞋子，哪些声音像从地面传到更远的地方？",
+    "ideas": [
+      "把踩响的地板留在安静房间的一侧。",
+      "让人物从碎石路走上室内地板，用两种触感交代进门。"
+    ],
+    "reference": "gravel-steps",
+    "contrast": "gravel-walk",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "stairs-run",
+    "name": "楼梯跑动",
+    "en": "Running on Stairs",
+    "mood": "急促",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "坚硬",
+    "space": "室内",
+    "tags": [
+      "远近",
+      "楼梯",
+      "移动"
+    ],
+    "listen": "脚步变小和回声变多，哪一个更快让你觉得人已离开？",
+    "ideas": [
+      "用楼梯的层层回声提示人物移动到另一层。",
+      "先拼一段快速冲上楼，再放远脚步，试听转角该留多长的空白。"
+    ],
+    "reference": "running-steps",
+    "contrast": "receding-steps",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "downstairs",
+    "name": "沿阶下楼",
+    "en": "Walking Downstairs",
+    "mood": "忙碌",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "坚硬",
+    "space": "室内",
+    "tags": [
+      "楼梯",
+      "下楼",
+      "步态"
+    ],
+    "listen": "同样走一段楼梯，上楼和下楼哪次落脚听起来更重？",
+    "ideas": [
+      "保留下楼时突然加重的一步，做节奏收尾。",
+      "把两段各取四步交替播放，尝试不用音高表达上下方向。"
+    ],
+    "reference": "high-heels",
+    "contrast": "upstairs",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "runner-pass",
+    "name": "碎石慢跑",
+    "en": "Jogging over Gravel",
+    "mood": "急促",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "户外",
+    "tags": [
+      "碎石",
+      "跑步",
+      "地面"
+    ],
+    "listen": "脚抬起之后，哪种地面还有细小颗粒继续移动？",
+    "ideas": [
+      "让碎石脚步里散开的沙声填补反拍。",
+      "用同一层低频脚步垫底，换掉上方的地面纹理。"
+    ],
+    "reference": "running-steps",
+    "contrast": "dirt-run",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "warm-palms",
+    "name": "掌心摩擦",
+    "en": "Rubbing Palms",
+    "mood": "清新",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "细密",
+    "space": "近场",
+    "tags": [
+      "双手",
+      "摩擦",
+      "干湿"
+    ],
+    "listen": "手掌相互摩擦时，水让哪些高频细节消失，又带来了哪些新声音？",
+    "ideas": [
+      "截取双手摩擦最匀的一段做轻柔沙锤。",
+      "从干手摩擦渐变到湿手，试着只靠质感描写动作。"
+    ],
+    "reference": "rub-hands",
+    "contrast": "hand-washing",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "hardwood-steps",
+    "name": "硬木地板步声",
+    "en": "Hardwood Steps",
+    "mood": "利落",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "空心",
+    "space": "室内",
+    "tags": [
+      "木头",
+      "地板",
+      "足音"
+    ],
+    "listen": "落脚以后，硬木和金属分别在哪个频段留下尾音？",
+    "ideas": [
+      "取木地板的一次轻重交替当作步行节奏。",
+      "挑出一对同样快的脚步，交替表现人物走过接缝。"
+    ],
+    "reference": "gravel-steps",
+    "contrast": "metal-floor",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "awkward-clap",
+    "name": "犹豫的掌声",
+    "en": "Awkward Clap",
+    "mood": "诙谐",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "柔和",
+    "space": "室内",
+    "tags": [
+      "复合节奏",
+      "掌声",
+      "多人"
+    ],
+    "listen": "闭眼数独立落点，稀落拍手和几个人的脚步哪段更难对齐？",
+    "ideas": [
+      "让试探的掌声回应一句没有说完的话。",
+      "用一记拍掌回应一次明显的鞋跟重音，保留自然错位。"
+    ],
+    "reference": "hand-claps",
+    "contrast": "three-heels",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "hands-on-wall",
+    "name": "攀墙手声",
+    "en": "Hands Gripping a Wall",
+    "mood": "紧张",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "接触",
+      "墙面",
+      "细节"
+    ],
+    "listen": "只取接触开始的一瞬，能否判断摩擦和碎裂分别来自哪里？",
+    "ideas": [
+      "把攀爬时的手声放在身体移动之前，表现用力。",
+      "遮住两个动作的尾声，听听哪段最适合给枯枝断裂配音。"
+    ],
+    "reference": "jacket-rustle",
+    "contrast": "crunching-chips",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "metal-floor",
+    "name": "金属地板足音",
+    "en": "Footsteps on a Metal Floor",
+    "mood": "沉重",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "金属",
+    "space": "室内",
+    "tags": [
+      "金属",
+      "地板",
+      "足音"
+    ],
+    "listen": "落脚以后，硬木和金属分别在哪个频段留下尾音？",
+    "ideas": [
+      "保留金属地面短促的嗡响，让脚步带出工业空间。",
+      "挑出一对同样快的脚步，交替表现人物走过接缝。"
+    ],
+    "reference": "gravel-steps",
+    "contrast": "hardwood-steps",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "three-heels",
+    "name": "三人的鞋跟",
+    "en": "Three People Walking in Heels",
+    "mood": "忙碌",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "清脆",
+    "space": "室内",
+    "tags": [
+      "复合节奏",
+      "鞋跟",
+      "多人"
+    ],
+    "listen": "闭眼数独立落点，稀落拍手和几个人的脚步哪段更难对齐？",
+    "ideas": [
+      "把几人的脚步作为多条交错的打击声部。",
+      "用一记拍掌回应一次明显的鞋跟重音，保留自然错位。"
+    ],
+    "reference": "hand-claps",
+    "contrast": "awkward-clap",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "barefoot-run",
+    "name": "赤足跑过走廊",
+    "en": "Barefoot Run",
+    "mood": "轻快",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "柔和",
+    "space": "室内",
+    "tags": [
+      "走廊",
+      "奔跑",
+      "赤足"
+    ],
+    "listen": "同在走廊里跑过，落脚的尖锐部分和身体移动的闷响哪个更接近？",
+    "ideas": [
+      "让赤足落地的轻响出现在清晨的室内。",
+      "把两段最靠近听者的时刻对齐，比较鞋底和脚掌的触地差异。"
+    ],
+    "reference": "running-steps",
+    "contrast": "hall-run",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "hand-washing",
+    "name": "近听洗手",
+    "en": "Hand Washing",
+    "mood": "清新",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "水润",
+    "space": "近场",
+    "tags": [
+      "双手",
+      "摩擦",
+      "干湿"
+    ],
+    "listen": "手掌相互摩擦时，水让哪些高频细节消失，又带来了哪些新声音？",
+    "ideas": [
+      "用近处洗手声拉近听者和水池的距离。",
+      "从干手摩擦渐变到湿手，试着只靠质感描写动作。"
+    ],
+    "reference": "rub-hands",
+    "contrast": "warm-palms",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "upstairs",
+    "name": "沿阶上楼",
+    "en": "Walking Upstairs",
+    "mood": "忙碌",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "坚硬",
+    "space": "室内",
+    "tags": [
+      "楼梯",
+      "上楼",
+      "步态"
+    ],
+    "listen": "同样走一段楼梯，上楼和下楼哪次落脚听起来更重？",
+    "ideas": [
+      "把上楼的间隔当作逐步抬升的配器提示。",
+      "把两段各取四步交替播放，尝试不用音高表达上下方向。"
+    ],
+    "reference": "high-heels",
+    "contrast": "downstairs",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "sneeze",
+    "name": "喷嚏",
+    "en": "Sneeze",
+    "mood": "急促",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "沙哑",
+    "space": "近场",
+    "tags": [
+      "身体",
+      "喷嚏",
+      "气流"
+    ],
+    "listen": "短促的爆发之前，哪一段能先听到吸气或准备动作？",
+    "ideas": [
+      "留住喷嚏前的准备，让突然的响动显得自然。",
+      "比较带准备动作和直接切入爆发的版本，判断哪个更意外。"
+    ],
+    "reference": "quiet-breath",
+    "contrast": "single-cough",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "sigh",
+    "name": "叹气",
+    "en": "Sigh",
+    "mood": "孤独",
+    "form": "渐弱",
+    "use": "氛围铺底",
+    "texture": "沙哑",
+    "space": "近场",
+    "tags": [
+      "叹息",
+      "情绪",
+      "呼气"
+    ],
+    "listen": "两声叹息的气流在什么位置放松，尾音落下的速度有何不同？",
+    "ideas": [
+      "在迟疑的停顿后轻放一声叹气。",
+      "给同一段无对白特写换两种叹息，比较人物心情。"
+    ],
+    "reference": "quiet-breath",
+    "contrast": "relieved-sigh",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "startled-gasp",
+    "name": "惊讶吸气",
+    "en": "Startled Gasp",
+    "mood": "警觉",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "明亮",
+    "space": "近场",
+    "tags": [
+      "吸气",
+      "表情",
+      "气息"
+    ],
+    "listen": "惊讶和普通吸气从哪一个起音开始有了区别？",
+    "ideas": [
+      "让吸气比突然出现的画面早一点，提示人物先看见了什么。",
+      "缩短或拉长两段起音前的安静，听紧张感是否随之改变。"
+    ],
+    "reference": "quiet-breath",
+    "contrast": "inhale",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "heavy-breathing",
+    "name": "粗重呼吸",
+    "en": "Heavy Breathing",
+    "mood": "沉重",
+    "form": "脉冲",
+    "use": "氛围铺底",
+    "texture": "低沉",
+    "space": "近场",
+    "tags": [
+      "呼吸",
+      "喘息",
+      "运动"
+    ],
+    "listen": "数一次吸气到下一次吸气的距离，哪段节拍更不稳定？",
+    "ideas": [
+      "让低音按照粗重呼吸慢慢起伏。",
+      "把两段呼吸各配同一条心跳，找出听起来最吃力的组合。"
+    ],
+    "reference": "heartbeat",
+    "contrast": "nervous-breath",
+    "source": "cc0",
+    "kind": "拟音"
+  },
+  {
+    "slug": "crunching-chips",
+    "name": "咬脆片",
+    "en": "Crunching Chips",
+    "mood": "诙谐",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "近场",
+    "tags": [
+      "接触",
+      "咀嚼",
+      "细节"
+    ],
+    "listen": "只取接触开始的一瞬，能否判断摩擦和碎裂分别来自哪里？",
+    "ideas": [
+      "将咬碎脆片的声音拉长，做出夸张的碎裂。",
+      "遮住两个动作的尾声，听听哪段最适合给枯枝断裂配音。"
+    ],
+    "reference": "jacket-rustle",
+    "contrast": "hands-on-wall",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "relieved-sigh",
+    "name": "舒心叹息",
+    "en": "Relieved Sigh",
+    "mood": "舒展",
+    "form": "渐弱",
+    "use": "氛围铺底",
+    "texture": "柔和",
+    "space": "近场",
+    "tags": [
+      "叹息",
+      "情绪",
+      "呼气"
+    ],
+    "listen": "两声叹息的气流在什么位置放松，尾音落下的速度有何不同？",
+    "ideas": [
+      "用较松的叹息接住紧张段落的结束。",
+      "给同一段无对白特写换两种叹息，比较人物心情。"
+    ],
+    "reference": "quiet-breath",
+    "contrast": "sigh",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "sniff",
+    "name": "吸鼻声",
+    "en": "Sniff",
+    "mood": "诙谐",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "沙哑",
+    "space": "近场",
+    "tags": [
+      "鼻息",
+      "气流",
+      "方向"
+    ],
+    "listen": "用耳朵判断气流方向，哪一段像往里收，哪一段像向外散？",
+    "ideas": [
+      "用短促吸鼻声在人物停顿里补一个小动作。",
+      "把吸气和吹气连起来，调节中间的蓄力时间。"
+    ],
+    "reference": "quiet-breath",
+    "contrast": "blow-candle",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "inhale",
+    "name": "吸气",
+    "en": "Inhale",
+    "mood": "平静",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "柔和",
+    "space": "近场",
+    "tags": [
+      "吸气",
+      "表情",
+      "气息"
+    ],
+    "listen": "惊讶和普通吸气从哪一个起音开始有了区别？",
+    "ideas": [
+      "把普通换气藏在旋律乐句开始前。",
+      "缩短或拉长两段起音前的安静，听紧张感是否随之改变。"
+    ],
+    "reference": "quiet-breath",
+    "contrast": "startled-gasp",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "blow-candle",
+    "name": "吹灭蜡烛",
+    "en": "Blowing Out a Candle",
+    "mood": "平静",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "飘忽",
+    "space": "近场",
+    "tags": [
+      "吹气",
+      "气流",
+      "方向"
+    ],
+    "listen": "用耳朵判断气流方向，哪一段像往里收，哪一段像向外散？",
+    "ideas": [
+      "让吹气和烛光消失的瞬间对上。",
+      "把吸气和吹气连起来，调节中间的蓄力时间。"
+    ],
+    "reference": "quiet-breath",
+    "contrast": "sniff",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "nervous-breath",
+    "name": "紧张喘息",
+    "en": "Nervous Breath",
+    "mood": "紧张",
+    "form": "脉冲",
+    "use": "氛围铺底",
+    "texture": "沙哑",
+    "space": "近场",
+    "tags": [
+      "呼吸",
+      "喘息",
+      "运动"
+    ],
+    "listen": "数一次吸气到下一次吸气的距离，哪段节拍更不稳定？",
+    "ideas": [
+      "只在喘息间隙放脚步声，保留急迫感。",
+      "把两段呼吸各配同一条心跳，找出听起来最吃力的组合。"
+    ],
+    "reference": "heartbeat",
+    "contrast": "heavy-breathing",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "single-cough",
+    "name": "咳嗽声",
+    "en": "Single Cough",
+    "mood": "急促",
+    "form": "间歇",
+    "use": "冲击",
+    "texture": "沙哑",
+    "space": "近场",
+    "tags": [
+      "身体",
+      "咳嗽",
+      "气流"
+    ],
+    "listen": "短促的爆发之前，哪一段能先听到吸气或准备动作？",
+    "ideas": [
+      "在寂静的人群里轻放一次咳嗽，打破完全静止。",
+      "比较带准备动作和直接切入爆发的版本，判断哪个更意外。"
+    ],
+    "reference": "quiet-breath",
+    "contrast": "sneeze",
+    "source": "cc0",
+    "kind": "录音"
+  }
+]

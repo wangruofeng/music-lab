@@ -1,0 +1,792 @@
+[
+  {
+    "slug": "quick-swish",
+    "name": "快速甩动",
+    "en": "Quick Swish",
+    "mood": "利落",
+    "form": "单次",
+    "use": "转场",
+    "texture": "清脆",
+    "space": "近场",
+    "tags": [
+      "挥动",
+      "动作",
+      "速度"
+    ],
+    "listen": "单个动作和连续动作里，气流最高的一瞬各在哪里？",
+    "ideas": [
+      "将短甩动放在物件突然出画的位置。",
+      "把一记短响接到连续动作开头，听它像预备还是第一次击打。"
+    ],
+    "reference": "fast-whoosh",
+    "contrast": "multiple-whooshes",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "hanger-swish",
+    "name": "衣架挥动",
+    "en": "Coat Hanger Swish",
+    "mood": "轻快",
+    "form": "单次",
+    "use": "转场",
+    "texture": "柔和",
+    "space": "近场",
+    "tags": [
+      "衣架",
+      "道具",
+      "挥动"
+    ],
+    "listen": "只听空气被划开的部分，能猜出哪个物体边缘更薄吗？",
+    "ideas": [
+      "用衣架的低风声给较大的手臂动作配音。",
+      "把两种道具同速挥过的感觉叠起来，分别调整距离。"
+    ],
+    "reference": "fast-whoosh",
+    "contrast": "ruler-swish",
+    "source": "cc0",
+    "kind": "拟音",
+    "method": "塑料衣架在麦克风旁挥过，录下空气流动。做类似拟音时先放远麦克风，避免强气流直接吹到振膜。"
+  },
+  {
+    "slug": "smooth-swoosh",
+    "name": "柔和掠过",
+    "en": "Smooth Swoosh",
+    "mood": "舒展",
+    "form": "起伏",
+    "use": "转场",
+    "texture": "飘忽",
+    "space": "近场",
+    "tags": [
+      "风声",
+      "摩擦",
+      "拟风"
+    ],
+    "listen": "一段移动的风和手扫地毯的摩擦，在减速后还像同一种空气声吗？",
+    "ideas": [
+      "用柔和掠过衔接两幅亮度接近的画面。",
+      "削去摩擦最尖的一瞬，试着用室内动作模拟户外阵风。"
+    ],
+    "reference": "gusting-wind",
+    "contrast": "carpet-swish",
+    "source": "cc0",
+    "kind": "设计"
+  },
+  {
+    "slug": "carpet-swish",
+    "name": "手扫地毯拟风",
+    "en": "Carpet Swish",
+    "mood": "平静",
+    "form": "起伏",
+    "use": "转场",
+    "texture": "沙哑",
+    "space": "近场",
+    "tags": [
+      "风声",
+      "地毯",
+      "拟风"
+    ],
+    "listen": "一段移动的风和手扫地毯的摩擦，在减速后还像同一种空气声吗？",
+    "ideas": [
+      "让地毯摩擦藏在较远的风声下，补近处的纹理。",
+      "削去摩擦最尖的一瞬，试着用室内动作模拟户外阵风。"
+    ],
+    "reference": "gusting-wind",
+    "contrast": "smooth-swoosh",
+    "source": "cc0",
+    "kind": "拟音",
+    "method": "手掌扫过地毯表面就能录到一阵摩擦。把动作收尾最粗糙的部分剪短，风声会显得更轻。"
+  },
+  {
+    "slug": "firework-shower",
+    "name": "烟花散落",
+    "en": "Firework Shower",
+    "mood": "梦幻",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "颗粒",
+    "space": "户外",
+    "tags": [
+      "烟花",
+      "夜晚",
+      "密度"
+    ],
+    "listen": "哪一条能单独听到一次爆开之后细小的散落？",
+    "ideas": [
+      "将烟花散落的尾巴接在明亮和弦后。",
+      "从远处的大片焰火切近到单个火星，保持夜空的纵深。"
+    ],
+    "reference": "trailer-boom",
+    "contrast": "new-year-fireworks",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "twin-whoosh",
+    "name": "竹竿双掠",
+    "en": "Two Bamboo Pole Swishes",
+    "mood": "轻快",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "飘忽",
+    "space": "近场",
+    "tags": [
+      "竹竿",
+      "道具",
+      "动效"
+    ],
+    "listen": "两下明显掠过和一串细小火星，哪个更像手上完成的动作？",
+    "ideas": [
+      "把两次竹竿挥动分配给角色转身和停住。",
+      "让两次掠过带出一串小火星，设计从动作到反应的顺序。"
+    ],
+    "reference": "magic-sparkles",
+    "contrast": "sparks",
+    "source": "cc0",
+    "kind": "拟音",
+    "method": "录音者用了竹竿来产生两次风声。只取一次完整动作也能用作转场。"
+  },
+  {
+    "slug": "firework-pop",
+    "name": "单发烟花",
+    "en": "Firework Pop",
+    "mood": "震撼",
+    "form": "单次",
+    "use": "空间塑造",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "烟花",
+      "距离",
+      "爆响"
+    ],
+    "listen": "爆开之后哪条还保留清晰的高频，哪条只剩一阵低鸣？",
+    "ideas": [
+      "把单发烟花的起音放在最亮的一帧。",
+      "将远处的声音稍稍推后，试着让同一片亮光有远近不同的来源。"
+    ],
+    "reference": "deep-impact",
+    "contrast": "distant-fireworks",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "tube-impact",
+    "name": "漆桶拟低击",
+    "en": "Low Impact with a Paint Can",
+    "mood": "沉重",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "空心",
+    "space": "近场",
+    "tags": [
+      "漆桶",
+      "重击",
+      "设计"
+    ],
+    "listen": "两声低击中，哪一声还能听出容器的空腔？",
+    "ideas": [
+      "把漆桶低击与门板碰撞叠在一起，扩大门的体积。",
+      "交换两声冲击的起音和尾音，比较空间感来自哪一部分。"
+    ],
+    "reference": "deep-impact",
+    "contrast": "deep-thumps",
+    "source": "cc0",
+    "kind": "设计",
+    "method": "录音者用大金属漆桶做起始音，再调整音高、加入混响。比较第一下撞击和延长后的空腔声。"
+  },
+  {
+    "slug": "new-year-fireworks",
+    "name": "新年焰火",
+    "en": "New Year Fireworks",
+    "mood": "热闹",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "烟花",
+      "夜晚",
+      "密度"
+    ],
+    "listen": "哪一条能单独听到一次爆开之后细小的散落？",
+    "ideas": [
+      "让密集焰火铺在庆祝场景较远的地方。",
+      "从远处的大片焰火切近到单个火星，保持夜空的纵深。"
+    ],
+    "reference": "trailer-boom",
+    "contrast": "firework-shower",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "ruler-swish",
+    "name": "塑料尺挥动",
+    "en": "Plastic Ruler Swish",
+    "mood": "利落",
+    "form": "单次",
+    "use": "转场",
+    "texture": "尖锐",
+    "space": "近场",
+    "tags": [
+      "尺子",
+      "道具",
+      "挥动"
+    ],
+    "listen": "只听空气被划开的部分，能猜出哪个物体边缘更薄吗？",
+    "ideas": [
+      "用尺子一闪而过的细响加强精细切换。",
+      "把两种道具同速挥过的感觉叠起来，分别调整距离。"
+    ],
+    "reference": "fast-whoosh",
+    "contrast": "hanger-swish",
+    "source": "cc0",
+    "kind": "拟音",
+    "method": "用塑料尺挥过空气。试着改变尺子迎风的角度，比较窄边和宽面产生的风声。"
+  },
+  {
+    "slug": "timber-impact",
+    "name": "木质撞击",
+    "en": "Timber Impact",
+    "mood": "沉重",
+    "form": "单次",
+    "use": "空间塑造",
+    "texture": "坚硬",
+    "space": "近场",
+    "tags": [
+      "木头",
+      "撞击",
+      "反射"
+    ],
+    "listen": "哪次冲击更容易听出第一道反射和原始起音之间的空隙？",
+    "ideas": [
+      "保留木质撞击的短促边缘，表现重物撞实。",
+      "让木击先响，逐步延后远处回声，听场地怎样变大。"
+    ],
+    "reference": "trailer-boom",
+    "contrast": "natural-echo",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "natural-echo",
+    "name": "爆响自然回声",
+    "en": "Natural Echo",
+    "mood": "空旷",
+    "form": "单次",
+    "use": "空间塑造",
+    "texture": "宽厚",
+    "space": "远场",
+    "tags": [
+      "回声",
+      "撞击",
+      "反射"
+    ],
+    "listen": "哪次冲击更容易听出第一道反射和原始起音之间的空隙？",
+    "ideas": [
+      "把自然回声的后段衔接到另一声撞击。",
+      "让木击先响，逐步延后远处回声，听场地怎样变大。"
+    ],
+    "reference": "trailer-boom",
+    "contrast": "timber-impact",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "multiple-whooshes",
+    "name": "连续挥动",
+    "en": "Multiple Whooshes",
+    "mood": "急促",
+    "form": "间歇",
+    "use": "转场",
+    "texture": "尖锐",
+    "space": "近场",
+    "tags": [
+      "挥动",
+      "动作",
+      "速度"
+    ],
+    "listen": "单个动作和连续动作里，气流最高的一瞬各在哪里？",
+    "ideas": [
+      "用连续的几次挥动给一组快切分配轻重。",
+      "把一记短响接到连续动作开头，听它像预备还是第一次击打。"
+    ],
+    "reference": "fast-whoosh",
+    "contrast": "quick-swish",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "deep-thumps",
+    "name": "深沉闷击",
+    "en": "Deep Thumps",
+    "mood": "震撼",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "低沉",
+    "space": "近场",
+    "tags": [
+      "低频",
+      "重击",
+      "设计"
+    ],
+    "listen": "两声低击中，哪一声还能听出容器的空腔？",
+    "ideas": [
+      "让深沉闷击填补画面落地时缺少的低频。",
+      "交换两声冲击的起音和尾音，比较空间感来自哪一部分。"
+    ],
+    "reference": "deep-impact",
+    "contrast": "tube-impact",
+    "source": "cc0",
+    "kind": "设计"
+  },
+  {
+    "slug": "sparks",
+    "name": "笔帽拟火星",
+    "en": "Spark Foley with a Pen Cap",
+    "mood": "诙谐",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "近场",
+    "tags": [
+      "笔帽",
+      "道具",
+      "动效"
+    ],
+    "listen": "两下明显掠过和一串细小火星，哪个更像手上完成的动作？",
+    "ideas": [
+      "让笔帽碰响的细碎部分跟着微光散开。",
+      "让两次掠过带出一串小火星，设计从动作到反应的顺序。"
+    ],
+    "reference": "magic-sparkles",
+    "contrast": "twin-whoosh",
+    "source": "cc0",
+    "kind": "拟音",
+    "method": "在粗糙墙面上摩擦笔帽，录到的碎响像一串细小火星。改变按压力度，就能让同样的动作更疏或更密。"
+  },
+  {
+    "slug": "distant-fireworks",
+    "name": "远处烟花",
+    "en": "Distant Fireworks",
+    "mood": "空旷",
+    "form": "间歇",
+    "use": "空间塑造",
+    "texture": "闷厚",
+    "space": "远场",
+    "tags": [
+      "烟花",
+      "距离",
+      "爆响"
+    ],
+    "listen": "爆开之后哪条还保留清晰的高频，哪条只剩一阵低鸣？",
+    "ideas": [
+      "用远方烟花填补窗外的节庆夜景。",
+      "将远处的声音稍稍推后，试着让同一片亮光有远近不同的来源。"
+    ],
+    "reference": "deep-impact",
+    "contrast": "firework-pop",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "cloth-swish",
+    "name": "软布拂过",
+    "en": "Soft Cloth Swish",
+    "mood": "舒展",
+    "form": "单次",
+    "use": "转场",
+    "texture": "柔和",
+    "space": "近场",
+    "tags": [
+      "软布",
+      "掠过",
+      "轻重"
+    ],
+    "listen": "相同的划过动作，哪个起音更适合柔和切换，哪个更像快速切断？",
+    "ideas": [
+      "用软布拂过衬托翻页或衣袖。",
+      "给同一段移动画面换一次配音，只改变声音的边缘感。"
+    ],
+    "reference": "fast-whoosh",
+    "contrast": "blade-swish",
+    "source": "program",
+    "kind": "合成",
+    "method": "用两段峰值错开的柔和噪声表现布料的前缘与余摆。后一段更轻、更宽。"
+  },
+  {
+    "slug": "blade-swish",
+    "name": "锐边掠过",
+    "en": "Sharp Edge Swish",
+    "mood": "利落",
+    "form": "单次",
+    "use": "转场",
+    "texture": "尖锐",
+    "space": "近场",
+    "tags": [
+      "锐边",
+      "掠过",
+      "轻重"
+    ],
+    "listen": "相同的划过动作，哪个起音更适合柔和切换，哪个更像快速切断？",
+    "ideas": [
+      "把最亮的锐边对准剪切瞬间。",
+      "给同一段移动画面换一次配音，只改变声音的边缘感。"
+    ],
+    "reference": "fast-whoosh",
+    "contrast": "cloth-swish",
+    "source": "program",
+    "kind": "合成",
+    "method": "把短促的高频风声集中到同一点，再接一个很快下滑的窄音，模拟锐边掠过。"
+  },
+  {
+    "slug": "low-flyby",
+    "name": "低空慢掠",
+    "en": "Slow Low Flyby",
+    "mood": "沉重",
+    "form": "起伏",
+    "use": "转场",
+    "texture": "低沉",
+    "space": "户外",
+    "tags": [
+      "飞越",
+      "速度",
+      "多普勒"
+    ],
+    "listen": "声源从接近到离开的转折点，在两次飞越中各持续多久？",
+    "ideas": [
+      "让低空慢掠紧贴较重的物体。",
+      "保持画面速度不变，只换飞越声，比较感受到的物体大小。"
+    ],
+    "reference": "jet-flyover",
+    "contrast": "fast-flyby",
+    "source": "program",
+    "kind": "合成",
+    "method": "在较长的低频起伏中加入缓慢改变音高的振动，让最近点前后的声音有明显距离差。"
+  },
+  {
+    "slug": "fast-flyby",
+    "name": "高速飞越",
+    "en": "High-Speed Flyby",
+    "mood": "急促",
+    "form": "起伏",
+    "use": "转场",
+    "texture": "明亮",
+    "space": "户外",
+    "tags": [
+      "飞越",
+      "速度",
+      "多普勒"
+    ],
+    "listen": "声源从接近到离开的转折点，在两次飞越中各持续多久？",
+    "ideas": [
+      "把高速经过的短峰值放在镜头甩动中心。",
+      "保持画面速度不变，只换飞越声，比较感受到的物体大小。"
+    ],
+    "reference": "jet-flyover",
+    "contrast": "low-flyby",
+    "source": "program",
+    "kind": "合成",
+    "method": "同时压短音量峰值与音高转折的持续时间，让经过的瞬间显得更快。"
+  },
+  {
+    "slug": "hollow-thump",
+    "name": "空心重击",
+    "en": "Hollow Thump",
+    "mood": "沉重",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "空心",
+    "space": "近场",
+    "tags": [
+      "重击",
+      "共振",
+      "材质"
+    ],
+    "listen": "相同的碰撞时刻，哪一声的尾音还带着可以哼出的音高？",
+    "ideas": [
+      "让空心重击给巨大的箱体一个低音轮廓。",
+      "把明亮的一层从无到有混进低击，找出材质发生变化的比例。"
+    ],
+    "reference": "metal-hit",
+    "contrast": "bright-hit",
+    "source": "program",
+    "kind": "合成",
+    "method": "把迅速下落的低音和固定的 118 Hz 共振叠在一起，再混入一小段低频噪声。"
+  },
+  {
+    "slug": "bright-hit",
+    "name": "明亮金属击",
+    "en": "Bright Metallic Hit",
+    "mood": "利落",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "重击",
+      "共振",
+      "材质"
+    ],
+    "listen": "相同的碰撞时刻，哪一声的尾音还带着可以哼出的音高？",
+    "ideas": [
+      "用明亮金属的短鸣勾出画面硬边。",
+      "把明亮的一层从无到有混进低击，找出材质发生变化的比例。"
+    ],
+    "reference": "metal-hit",
+    "contrast": "hollow-thump",
+    "source": "program",
+    "kind": "合成",
+    "method": "起音用短噪声模拟硬物接触，余音用几组不成整倍数的频率模拟金属振动。"
+  },
+  {
+    "slug": "inward-suction",
+    "name": "真空收拢",
+    "en": "Inward Suction",
+    "mood": "期待",
+    "form": "渐强",
+    "use": "转场",
+    "texture": "飘忽",
+    "space": "近场",
+    "tags": [
+      "收拢",
+      "气流",
+      "反向"
+    ],
+    "listen": "听最响的一瞬前后，哪条像把空气吸走，哪条像向外推开？",
+    "ideas": [
+      "把真空收拢最紧的位置对准画面停住。",
+      "把两段峰值相接，中间留极短静音，试出蓄力到释放的落差。"
+    ],
+    "reference": "reverse-swell",
+    "contrast": "outward-surge",
+    "source": "program",
+    "kind": "合成",
+    "method": "逐渐提高噪声和上滑音的音量，在约 1.86 秒处迅速收住，模拟空气向内聚拢。"
+  },
+  {
+    "slug": "outward-surge",
+    "name": "气浪扩散",
+    "en": "Outward Surge",
+    "mood": "震撼",
+    "form": "渐弱",
+    "use": "转场",
+    "texture": "宽厚",
+    "space": "近场",
+    "tags": [
+      "扩散",
+      "气流",
+      "反向"
+    ],
+    "listen": "听最响的一瞬前后，哪条像把空气吸走，哪条像向外推开？",
+    "ideas": [
+      "让气浪从冲击点向后延展。",
+      "把两段峰值相接，中间留极短静音，试出蓄力到释放的落差。"
+    ],
+    "reference": "reverse-swell",
+    "contrast": "inward-suction",
+    "source": "program",
+    "kind": "合成",
+    "method": "让低频噪声先冲出来，再把一个持续下滑的音高埋进衰减尾部，制造向外扩散的感觉。"
+  },
+  {
+    "slug": "ice-glints",
+    "name": "冰晶散射",
+    "en": "Scattering Ice Crystals",
+    "mood": "寒冷",
+    "form": "渐弱",
+    "use": "空间塑造",
+    "texture": "明亮",
+    "space": "近场",
+    "tags": [
+      "冰晶",
+      "散射",
+      "颗粒"
+    ],
+    "listen": "高频散开的过程中，哪一条还能数出单独的颗粒？",
+    "ideas": [
+      "把冰晶的亮点放在结霜纹路伸展处。",
+      "用同一个起音分别接两种尾巴，听冷硬和柔软的变化。"
+    ],
+    "reference": "magic-sparkles",
+    "contrast": "dust-trail",
+    "source": "program",
+    "kind": "合成",
+    "method": "给 20 个小亮点分别指定略有不同的频率和发声时间，越晚出现的颗粒越轻。"
+  },
+  {
+    "slug": "dust-trail",
+    "name": "粉尘尾迹",
+    "en": "Dust Trail",
+    "mood": "梦幻",
+    "form": "渐弱",
+    "use": "空间塑造",
+    "texture": "细密",
+    "space": "近场",
+    "tags": [
+      "粉尘",
+      "散射",
+      "颗粒"
+    ],
+    "listen": "高频散开的过程中，哪一条还能数出单独的颗粒？",
+    "ideas": [
+      "用粉尘渐弱的沙声延长物体消失的轨迹。",
+      "用同一个起音分别接两种尾巴，听冷硬和柔软的变化。"
+    ],
+    "reference": "magic-sparkles",
+    "contrast": "ice-glints",
+    "source": "program",
+    "kind": "合成",
+    "method": "让轻微风声持续流动，在上面间歇露出很短的高频颗粒，模拟细尘飘散。"
+  },
+  {
+    "slug": "hull-rumble",
+    "name": "舰体低振",
+    "en": "Low Hull Vibration",
+    "mood": "神秘",
+    "form": "连续",
+    "use": "空间塑造",
+    "texture": "低沉",
+    "space": "封闭",
+    "tags": [
+      "舰体",
+      "共振",
+      "科幻"
+    ],
+    "listen": "一条靠低频振动，一条靠明亮反射，哪条更像厚重的封闭空间？",
+    "ideas": [
+      "让舰体的低振始终留在近乎静音的舱内。",
+      "沿一次开门的动作交叉淡化两层，表现人物从机舱走向长廊。"
+    ],
+    "reference": "space-drone",
+    "contrast": "glass-corridor",
+    "source": "program",
+    "kind": "合成",
+    "method": "让 52 Hz 的低音轻微漂移，再叠加约 107 Hz 的起伏与低频噪声。耳机更容易听到最底层。"
+  },
+  {
+    "slug": "glass-corridor",
+    "name": "玻璃长廊",
+    "en": "Glass Corridor",
+    "mood": "空灵",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "明亮",
+    "space": "封闭",
+    "tags": [
+      "玻璃",
+      "共振",
+      "科幻"
+    ],
+    "listen": "一条靠低频振动，一条靠明亮反射，哪条更像厚重的封闭空间？",
+    "ideas": [
+      "把玻璃长廊的亮响放在转角后方。",
+      "沿一次开门的动作交叉淡化两层，表现人物从机舱走向长廊。"
+    ],
+    "reference": "space-drone",
+    "contrast": "hull-rumble",
+    "source": "program",
+    "kind": "合成",
+    "method": "叠加 374 Hz 和 375.4 Hz 附近的振动，再放入一条更高的细音，模拟明亮的空间共鸣。"
+  },
+  {
+    "slug": "airlock-hiss",
+    "name": "气闸放气",
+    "en": "Airlock Hiss",
+    "mood": "利落",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "沙哑",
+    "space": "近场",
+    "tags": [
+      "气压",
+      "阀门",
+      "科幻"
+    ],
+    "listen": "稳定放气和间断泄压里，哪一种可以直接当作节拍？",
+    "ideas": [
+      "让气闸喷出的空气盖住门锁松开的过程。",
+      "先连续喷气再改成间歇脉冲，听压力逐渐降低的感觉。"
+    ],
+    "reference": "steam-valve",
+    "contrast": "pressure-valve",
+    "source": "program",
+    "kind": "合成",
+    "method": "先放机械扣响和低频振动，约 200 毫秒后再放出高频气流。试着分辨开锁与泄压的先后。"
+  },
+  {
+    "slug": "pressure-valve",
+    "name": "脉冲阀门",
+    "en": "Pressure Valve",
+    "mood": "紧张",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "近场",
+    "tags": [
+      "气压",
+      "阀门",
+      "科幻"
+    ],
+    "listen": "稳定放气和间断泄压里，哪一种可以直接当作节拍？",
+    "ideas": [
+      "截取两次阀门脉冲，放在低鼓的间隙。",
+      "先连续喷气再改成间歇脉冲，听压力逐渐降低的感觉。"
+    ],
+    "reference": "steam-valve",
+    "contrast": "airlock-hiss",
+    "source": "program",
+    "kind": "合成",
+    "method": "用短促金属声提示阀门启动，再以 420 毫秒为间隔放出四次噪声脉冲。"
+  },
+  {
+    "slug": "time-freeze",
+    "name": "时间凝滞",
+    "en": "Time Freeze",
+    "mood": "神秘",
+    "form": "渐弱",
+    "use": "转场",
+    "texture": "飘忽",
+    "space": "近场",
+    "tags": [
+      "时间",
+      "凝滞",
+      "变速"
+    ],
+    "listen": "声音间距和音高一起变化时，哪个线索最先让你感到时间变快？",
+    "ideas": [
+      "在画面即将静止之前逐渐抽掉高频。",
+      "先凝滞再加速，挪动两段之间的静止长度，比较恢复速度的冲击。"
+    ],
+    "reference": "noise-riser",
+    "contrast": "time-rush",
+    "source": "program",
+    "kind": "合成",
+    "method": "让一连串短响之间的距离逐渐变大，接近静止时截掉最后一段，留下安静。"
+  },
+  {
+    "slug": "time-rush",
+    "name": "时间加速",
+    "en": "Time Rush",
+    "mood": "急促",
+    "form": "渐强",
+    "use": "转场",
+    "texture": "细密",
+    "space": "近场",
+    "tags": [
+      "时间",
+      "加速",
+      "变速"
+    ],
+    "listen": "声音间距和音高一起变化时，哪个线索最先让你感到时间变快？",
+    "ideas": [
+      "把加速的末端留给追逐开始的第一步。",
+      "先凝滞再加速，挪动两段之间的静止长度，比较恢复速度的冲击。"
+    ],
+    "reference": "noise-riser",
+    "contrast": "time-freeze",
+    "source": "program",
+    "kind": "合成",
+    "method": "让短响越来越密，同时逐步加入更多气流。试着只跟着前几下数拍，直到拍点合成一片。"
+  }
+]

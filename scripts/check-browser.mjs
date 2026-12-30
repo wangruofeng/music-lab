@@ -1,3 +1,10 @@
+import { checkSpace } from "./check-space.mjs";
+import {checkArrangement} from "./check-song.mjs";
+import {checkRecorder} from "./check-recorder.mjs";
+import {checkPractice} from "./check-practice.mjs";
+import {checkElements} from "./check-elements.mjs";
+import { checkDissection } from "./check-dissection.mjs";
+import { checkInspiration } from "./check-inspiration.mjs";
 import { idForPath, pathFor } from "../src/routes.js";
 // 本地构建回归测试。独立浏览器上下文，模拟音频输入，不读取真实麦克风或个人浏览器资料。
 import { chromium, webkit } from "playwright";
@@ -6,6 +13,7 @@ import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import assert from "node:assert/strict";
 import { sounds } from "../src/sounds/catalog.js";
+import { collections } from "../src/sounds/collections.js";
 import { items, groups, byId, inGroup } from "../src/data.js";
 const argv = process.argv.slice(2);
 const base = process.env.MUSIC_LAB_TEST_URL;
@@ -71,7 +79,10 @@ await ctx.addInitScript(() => {
         osc = ac.createOscillator(),
         dest = ac.createMediaStreamDestination();
       osc.frequency.value = 440;
-      osc.connect(dest);
+      // 模拟麦克风留出录音余量，原始 WAV 不经过混音限幅器。
+      const signal=ac.createGain();
+      signal.gain.value=.25;
+      osc.connect(signal).connect(dest);
       osc.start();
       await ac.resume();
       const stream = dest.stream;
@@ -325,7 +336,11 @@ async function check(label, fn) {
     await verify(label);
     console.log("通过", label);
   } catch (e) {
-    console.error("失败", label, e.message.slice(0, 340));
+    console.error(
+      "失败",
+      label,
+      e.stack?.slice(0, 850) ?? e.message.slice(0, 340),
+    );
     failures.push(label + " " + e.message.slice(0, 460));
     await shot("failed-" + failures.length);
     await p.goto(url);
@@ -366,6 +381,29 @@ async function checkTouch() {
     );
   };
   try {
+    await open("sounds", ".soundLibrary");
+    await screen.tap("[data-topics]");
+    await screen.tap('[data-topic="foley"]');
+    await screen.tap('[data-sound="sound:snow-foley"] .soundName');
+    await tap("takeSample");
+    await tap("apply");
+    await screen.waitForSelector('[data-id="sampleActions"]');
+    await tap("toStudio");
+    await tap("apply");
+    await screen.waitForSelector(".clipTrack");
+    await screen.tap('[data-act="replace"]');
+    await screen.fill('[data-id="clipSearch"]', "前挡风玻璃");
+    await tap("confirmSound");
+    await screen.waitForSelector('.clipTrack a:text("前挡风玻璃雨声")');
+    assert.ok(await screen.evaluate(() => document.body.scrollWidth <= 391));
+    await open("collections", ".sceneDesk");
+    await tap("browseScenes");
+    await screen.tap('[data-group="自然"]');
+    await screen.tap('[data-kind="自然"]');
+    await screen.waitForSelector('.sceneTitle h1:text("清晨森林")');
+    await screen.tap('[data-layer="3"] [data-solo]');
+    await screen.waitForSelector('[data-layer="3"].sounding');
+    await tap("stopScene");
     await open("g5", ".filterToggle");
     await screen.tap("#openSearch");
     await screen.tap('[data-query="爵士"]');
@@ -374,7 +412,9 @@ async function checkTouch() {
     await query.fill("钢琴");
     await screen.tap('[data-scope="工具"]');
     assert.ok(
-      await screen.locator('#searchResults a[href="/tools/virtual-piano"]').isVisible(),
+      await screen
+        .locator('#searchResults a[href="/tools/virtual-piano"]')
+        .isVisible(),
     );
     await screen.tap("#clearSearch");
     assert.equal(await query.inputValue(), "");
@@ -434,24 +474,24 @@ async function checkTouch() {
   }
 }
 async function download(key, magic) {
-  const pending = p.waitForEvent("download", { timeout: 10000 });
-  await click(key);
-  const d = await pending;
+  const [d] = await Promise.all([
+    p.waitForEvent("download", { timeout: 10000 }),
+    click(key),
+  ]);
   const path = await d.path();
   const bytes = readFileSync(path);
   if (magic) assert.equal(bytes.subarray(0, magic.length).toString(), magic);
   if (magic === "RIFF") {
     assert.equal(bytes.readUInt32LE(4) + 8, bytes.length);
     let max = 0;
-    for (let i = 44; i < bytes.length; i += 2)
+    for (let i = 44; i < 44 + bytes.readUInt32LE(40); i += 2)
       max = Math.max(max, Math.abs(bytes.readInt16LE(i)));
     assert.ok(max > 200 && max < 32767, "导出的 WAV 峰值 " + max);
   }
   if (out) await d.saveAs(join(out, d.suggestedFilename()));
   return bytes;
 }
-try {
-  console.log("浏览器已启动", engine.name());
+async function checkSite() {
   await p.goto(url);
   await p.waitForSelector(".hero");
   await check("旧书签、语义路径、刷新和历史导航", async () => {
@@ -467,7 +507,7 @@ try {
     await p.waitForSelector('[data-id="genre0"]');
     assert.equal(p.url(), compare);
     await p.goForward();
-    await p.waitForSelector('section h1');
+    await p.waitForSelector("section h1");
     assert.equal(await p.textContent("section h1"), byId.get("7-2").name);
     await p.goto(new URL("/genres/cool-jazz/", url).href);
     await p.waitForSelector(".record");
@@ -550,7 +590,9 @@ try {
       el.value = "钢琴";
       el.dispatchEvent(new CompositionEvent("compositionend"));
     });
-    assert.ok(await p.locator('#searchResults a[href="/tools/virtual-piano"]').count());
+    assert.ok(
+      await p.locator('#searchResults a[href="/tools/virtual-piano"]').count(),
+    );
     await p.mouse.click(40, 90);
     await p.waitForSelector("#siteSearch", { state: "hidden" });
   });
@@ -558,7 +600,7 @@ try {
     await go("");
     await shot("home");
     await p.click("#browse");
-    assert.equal(await p.locator("#directory a").count(), groups.length + 1);
+    assert.equal(await p.locator("#directory a").count(), groups.length + 3);
     await p.keyboard.press("Escape");
     await p.click("#openSearch");
     await p.locator("header input[type=search]").fill("钢琴");
@@ -587,15 +629,30 @@ try {
     assert.equal(await p.locator("[data-sound]").count(), sounds.length);
     for (const category of await p.locator(".soundCategories button").all()) {
       await category.click();
-      assert.equal(await p.locator("[data-sound]").count(), 10);
+      const key = await category.getAttribute("data-category");
+      assert.equal(
+        await p.locator("[data-sound]").count(),
+        sounds.filter((x) => x.category === key).length,
+      );
     }
     await p.click('[data-category="weather"]');
-    await p.fill('.soundFilters input', "平静 rain");
-    assert.equal(await p.locator("[data-sound]").count(), 1);
+    await p.fill(".soundFilters input", "平静 rain");
+    assert.ok((await p.locator("[data-sound]").count()) > 1);
+    assert.equal(
+      await p.locator("[data-sound]").first().getAttribute("data-sound"),
+      "sound:gentle-rain",
+    );
     await p.click("[data-save]");
     await p.click("[data-loop]");
     await p.click("[data-seek]");
-    await p.waitForFunction(() => window.testAudio.player?.loop && window.testAudio.player.currentTime > 5 && window.testAudio.player.readyState >= 3 && !window.testAudio.player.seeking && localStorage.getItem("soundHistory")?.includes("sound:gentle-rain"));
+    await p.waitForFunction(
+      () =>
+        window.testAudio.player?.loop &&
+        window.testAudio.player.currentTime > 5 &&
+        window.testAudio.player.readyState >= 3 &&
+        !window.testAudio.player.seeking &&
+        localStorage.getItem("soundHistory")?.includes("sound:gentle-rain"),
+    );
     await p.click(".soundName");
     await p.waitForSelector(".soundDetail");
     assert.equal(await p.textContent("#progress"), progress);
@@ -619,6 +676,94 @@ try {
     await p.keyboard.press("Alt+Enter");
     await p.waitForSelector("#searchResults [data-preview][aria-pressed=true]");
     await p.keyboard.press("Escape");
+  });
+  await check("跨库对比、音量、短音重播、分享与返回筛选", async () => {
+    await go("sounds");
+    await p.fill(".soundFilters input", "窗外小雨");
+    await p.click(".soundName");
+    await p.waitForSelector(".soundSuggestions");
+    assert.equal(
+      await p.locator(".soundSuggestions [data-preview]").count(),
+      5,
+    );
+    await p.locator(".soundSuggestions .studyLink").first().click();
+    await p.waitForSelector(".abDecks");
+    assert.equal(new URL(p.url()).searchParams.get("b"), "2-50");
+    await sound(() => p.keyboard.press("a"));
+    await p.keyboard.press("b");
+    await p.keyboard.press("a");
+    assert.equal(await p.locator("[data-play][aria-pressed=true]").count(), 1);
+    await click("match");
+    const levels = () =>
+      p
+        .locator("[data-level]")
+        .evaluateAll((nodes) => nodes.map((x) => x.valueAsNumber));
+    assert.ok((await levels()).some((v) => v < 100));
+    await click("reset");
+    assert.deepEqual(await levels(), [100, 100]);
+    await p.keyboard.press("Escape");
+    assert.equal(await p.locator("[data-play][aria-pressed=true]").count(), 0);
+    await p.click("[data-pick=A]");
+    await id("query").fill("按键确认音");
+    await p.keyboard.press("Enter");
+    await p.reload();
+    await p.waitForSelector(".abDecks");
+    assert.equal(new URL(p.url()).searchParams.get("a"), "sound:button-beep");
+    await sound(() => click("sequence"));
+    await p.waitForSelector("[data-play=B][aria-pressed=true]");
+    await p.waitForSelector("[data-play=B][aria-pressed=false]");
+    await sound(() => p.click("[data-play=A]"));
+    await p.goBack();
+    await p.waitForSelector(".soundDetail");
+    await p.goBack();
+    await p.waitForSelector(".soundLibrary");
+    assert.equal(await p.inputValue(".soundFilters input"), "窗外小雨");
+  });
+  await check("灵感案例、场景播放、独听与恢复混音", async () => {
+    await go("sounds");
+    const progress = await p.textContent("#progress");
+    await p.click('.soundHeading a[href="/sounds/collections"]');
+    await p.waitForSelector(".sceneDesk");
+    assert.equal(await p.locator(".sceneList a").count(), collections.length);
+    await sound(() => click("playScene"));
+    await p.click('[data-layer="1"] [data-mute]');
+    await p.click('[data-layer="2"] [data-solo]');
+    await p.waitForSelector('[data-layer="2"].sounding');
+    assert.equal(await p.locator(".sceneLayer.sounding").count(), 1);
+    assert.ok(Number(await id("scenePosition").inputValue()) >= 5);
+    await click("playScene");
+    const position = await id("scenePosition").inputValue();
+    await p.waitForTimeout(80);
+    assert.equal(await id("scenePosition").inputValue(), position);
+    const volume = p.locator('[data-layer="2"] [data-param=volume]');
+    const pan = p.locator('[data-layer="2"] [data-param=pan]');
+    await volume.fill("73");
+    await pan.fill("-50");
+    await click("resetMix");
+    assert.equal(await volume.inputValue(), "30");
+    assert.equal(await pan.inputValue(), "41");
+    assert.equal(await p.locator(".sceneLayer [aria-pressed=true]").count(), 0);
+    await sound(() => click("playScene"));
+    await range("scenePosition", 16);
+    await p.waitForSelector('[data-layer="1"].sounding');
+    await p.keyboard.press("Escape");
+    assert.equal(await id("scenePosition").inputValue(), "0");
+    await p.click("#openSearch");
+    await p.fill("#siteSearch input", "电影预告片");
+    await p.click('#searchResults a[href="/sounds/collections/movie-trailer"]');
+    await p.waitForSelector('.sceneTitle h1:text("电影预告片")');
+    await p.reload();
+    await p.waitForSelector(".sceneDesk");
+    assert.equal(await p.textContent("#progress"), progress);
+    await p.locator(".sceneSource a").first().click();
+    await p.waitForSelector(".soundDetail");
+    assert.ok(
+      await p
+        .locator(
+          '.soundDescriptors a[href="/sounds/collections/movie-trailer"]',
+        )
+        .count(),
+    );
   });
   await check("卡片速听、筛选、音量与退出清理", async () => {
     await go("g2");
@@ -670,7 +815,9 @@ try {
     await go("7-1");
     assert.equal(await id("genre0").inputValue(), "4");
     await go("g2");
-    await p.locator('.collection [href="/instruments/erhu"]').scrollIntoViewIfNeeded();
+    await p
+      .locator('.collection [href="/instruments/erhu"]')
+      .scrollIntoViewIfNeeded();
     const top = await p.evaluate(() => scrollY);
     assert.ok(top > 800);
     await p.click('.collection [href="/instruments/erhu"]');
@@ -1263,6 +1410,19 @@ try {
       await shot(key + "-mobile");
     }
   }
+}
+try {
+  console.log("浏览器已启动", engine.name());
+  const scope=["--inspiration","--dissection","--elements","--practice","--recorder","--song","--space"].find(x=>argv.includes(x));
+  const api={p,id,click,select,range,check,sound,verify,size,go,url,download};
+  if(!scope)await checkSite();
+  if(!scope||scope==="--dissection")await checkDissection(api);
+  if(!scope||scope==="--practice")await checkPractice(api);
+  if(!scope||scope==="--recorder")await checkRecorder(api);
+  if(!scope||scope==="--song")await checkArrangement(api);
+  if(!scope||scope==="--elements")await checkElements({...api,all:argv.includes("--all-elements")});
+  if(!scope||scope==="--inspiration")await checkInspiration(api);
+  if(!scope||scope==="--space")await checkSpace(api);
 } finally {
   await browser.close();
   await server?.close();

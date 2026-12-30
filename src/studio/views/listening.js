@@ -1,3 +1,4 @@
+import { receive } from "../transfer.js";
 import { inGroup } from "../../data.js";
 import { genres } from "../../genres.js";
 import { intervals, pitch, chords, scales } from "../music.js";
@@ -214,7 +215,7 @@ const hintFor = (type, key) => {
   if (type === "chordQuiz") return chords[key][3];
   return "";
 };
-function earQuiz(s, { type }) {
+function earQuiz(s, { type, id }) {
   const [label, answers] = questionKinds[type],
     file = type === "genresQuiz" || type === "instrumentQuiz";
   const key = "musicQuiz-" + type;
@@ -412,7 +413,7 @@ function earQuiz(s, { type }) {
   s.on("level", "change", () => buildQueue());
   s.click("again", () => buildQueue());
   s.click("review", () => buildQueue(true));
-  buildQueue();
+  buildQueue(receive(id)?.type === "review" && record.wrong.length > 0);
 }
 function echo(s) {
   let pattern = [],

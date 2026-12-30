@@ -102,6 +102,19 @@ export async function copy(text, button) {
   }
 }
 const transient = new Map();
+// 备份也要包含容量不足时暂存的草稿。恢复只允许向持久存储完整写入。
+export function storageEntries(accept) {
+  const entries = new Map();
+  for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i);
+    if(accept(key))entries.set(key,localStorage.getItem(key));
+  }
+  for(const [key,value] of transient)if(accept(key))entries.set(key,value);
+  return entries;
+}
+export function clearTransient(keys){
+  for(const key of keys)transient.delete(key);
+}
 export function read(key, fallback) {
   try {
     const stored = transient.get(key) ?? localStorage.getItem(key);

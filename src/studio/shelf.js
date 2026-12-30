@@ -1,5 +1,8 @@
+import { drills, challenges } from "../practice/catalog.js";
+import { elements } from "../elements/catalog.js";
+import { pieces } from "./dissection/pieces.js";
 import { favorites, listened, mergeSounds } from "../sounds/shelf.js";
-import { sounds } from "../sounds/catalog.js";
+import { sounds, soundById } from "../sounds/catalog.js";
 import { groupPath, pathFor } from "../routes.js";
 import { byId, items, groups, inGroup } from "../data.js";
 import { read, write, saveFile, icon, link } from "./ui.js";
@@ -30,7 +33,14 @@ export function studyLink(id) {
   return item ? link(id, item.name) : "";
 }
 const curated = {
-  "0-10": ["0-0", "7-2", "10-2", "11-5"],
+  ...Object.fromEntries(drills.map((d, i) => ["12-" + (6 + i), d.links])),
+  ...Object.fromEntries(
+    challenges.map((c, i) => ["17-" + i, [...c.links, "11-1"]]),
+  ),
+  ...Object.fromEntries(
+    pieces.map((p, i) => ["16-" + i, [...p.links, "10-0", "7-2"]]),
+  ),
+  "0-10": ["16-0", "0-0", "7-2", "10-2", "11-5"],
   "1-13": ["1-0", "1-12", "11-3"],
   "1-14": ["1-10", "13-5", "3-19"],
   "3-19": ["3-15", "6-0", "13-5", "1-14"],
@@ -92,12 +102,14 @@ const curated = {
   "9-2": ["15-0", "10-0"],
   "10-0": ["10-1", "10-2"],
   "10-1": ["14-3", "14-6"],
-  "10-2": ["11-1", "11-0"],
+  "10-2": ["11-7", "11-1", "11-0"],
   "11-0": ["11-3", "1-9"],
-  "11-1": ["8-4", "10-2"],
+  "11-6": ["11-4", "11-1", "12-13", "6-8"],
+  "11-7": ["11-1", "10-2", "11-6", "11-5"],
+  "11-1": ["11-7", "11-6", "8-4", "10-2"],
   "11-2": ["1-11", "1-10"],
   "11-3": ["1-10", "11-0"],
-  "11-4": ["15-3", "1-10"],
+  "11-4": ["11-6", "15-3", "1-10"],
   "12-0": ["1-0", "3-6"],
   "12-1": ["3-18", "3-6"],
   "12-2": ["8-1", "6-11"],
@@ -152,14 +164,34 @@ export function related(item) {
 }
 export const sections = [
   ["从听到懂", [0, 1, 3, 4]],
-  ["乐器与曲风", [2, 5, 7, 14]],
+  ["乐器与曲风", [2, 5, 7, 14, 16]],
   ["写作与编曲", [8, 9, 10, 11]],
-  ["练习与工具", [6, 12, 13, 15]],
+  ["练习与工具", [6, 12, 17, 13, 15]],
 ];
 export function directory() {
-  return `<div class="directory">${sections.map(([name, numbers]) => `<div><h3>${name}</h3>${numbers.map((n) => `<a href="${groupPath(n)}">${groups[n]} <small>${inGroup(n).length}</small></a>`).join("")}${numbers.includes(2) ? `<a href="${pathFor("sounds")}">声音图鉴 <small>${sounds.length}</small></a>` : ""}</div>`).join("")}</div>`;
+  return `<div class="directory">${sections.map(([name, numbers]) => `<div><h3>${name}</h3>${numbers.map((n) => `<a href="${groupPath(n)}">${groups[n]} <small>${inGroup(n).length}</small></a>`).join("")}${numbers.includes(2) ? `<a href="${pathFor("sounds")}">声音图鉴 <small>${sounds.length}</small></a><a href="/elements">音乐元素与创作技法 <small>${elements.length}</small></a><a href="/boards">我的灵感板</a>` : ""}</div>`).join("")}</div>`;
 }
-let libraryTab;
+let libraryTab,
+  spaceMessage = "";
+function restored(data) {
+  for (const [set, values] of [
+    [done, data.musicProgress],
+    [saved, data.musicSaved],
+    [favorites, data.soundFavorites?.filter((id) => soundById.has(id))],
+  ]) {
+    set.clear();
+    for (const value of values ?? []) set.add(value);
+  }
+  recent.splice(0, recent.length, ...(data.musicRecent ?? []));
+  listened.splice(
+    0,
+    listened.length,
+    ...(data.soundHistory?.filter((id) => soundById.has(id)) ?? []),
+  );
+  libraryTab = undefined;
+  spaceMessage = "恢复完成，记录和原件已保存在这个浏览器。";
+  document.dispatchEvent(new Event("progress-merged"));
+}
 export function library(s, cards) {
   const order = recent.filter((id) => !done.has(id));
   const sources = [
@@ -169,13 +201,20 @@ export function library(s, cards) {
     ["最近浏览", recent],
   ];
   const current = sources.findIndex(([, ids]) => ids.length > 0);
-  s.html(`<div class="sectionHeading"><h1>我的学习</h1><div class="tools"><a class="studyLink" href="/sounds?tab=saved">声音收藏 · ${favorites.size}</a>${studyLink("13-1")}${studyLink("13-0")}</div></div>
+  s.html(`<div class="musicSpace workshop" data-id="musicSpace"><h1>我的音乐空间</h1></div><div class="sectionHeading"><h2>我的学习</h2><div class="tools"><a class="studyLink" href="/boards">我的灵感板</a><a class="studyLink" href="/sounds?tab=saved">声音收藏 · ${favorites.size}</a>${studyLink("13-1")}${studyLink("13-0")}</div></div>
  <p>已完成 ${done.size} / ${items.length} 项，收藏 ${saved.size} 项。学习记录保存在这个浏览器。</p>
  <div class="tools">${sources.map(([title, ids], i) => `<button data-id="tab${i}">${title} · ${ids.length}</button>`).join("")}</div>
  <div id="shelf"></div>
  <details class="storageTools"><summary>学习记录备份</summary>
- <p>导出学习进度、收藏、浏览记录、声音收藏、试听历史与通识计划。导入时合并记录，保留本机已完成的内容。作品草稿请在工作台单独导出。</p>
+ <p>导出学习进度、收藏、浏览记录、声音收藏、试听历史与通识计划。导入时合并记录，保留本机已完成的内容。需要作品、练习与录音时，请使用页首的「备份与迁移」。</p>
  <div class="tools"><button data-id="export">${icon("download")}导出 JSON</button><label class="fileButton">导入 JSON<input type="file" data-id="import" accept=".json,application/json"></label></div></details>`);
+  import("../space/view.js")
+    .then(({ mountSpace }) => {
+      if (s.signal.aborted) return;
+      mountSpace(s, restored, spaceMessage);
+      spaceMessage = "";
+    })
+    .catch(s.handle);
   function change(i) {
     const ids = sources[i][1];
     s.all("[data-id^=tab]").forEach((b, j) =>

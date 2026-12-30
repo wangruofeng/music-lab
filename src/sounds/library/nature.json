@@ -1,0 +1,772 @@
+[
+  {
+    "slug": "match-flame",
+    "name": "火柴近燃",
+    "en": "Match Igniting Up Close",
+    "mood": "温暖",
+    "form": "单次",
+    "use": "转场",
+    "texture": "颗粒",
+    "space": "近场",
+    "tags": [
+      "点火",
+      "燃烧",
+      "火焰"
+    ],
+    "listen": "听擦亮的一瞬到火苗稳定下来，小火苗和一堆木柴各需要多久？",
+    "ideas": [
+      "火柴的擦响可以代替一段黑场后突然亮起的提示。",
+      "先给火柴一个近景，再用火堆接住它的尾声。"
+    ],
+    "reference": "campfire",
+    "contrast": "bonfire-ignition",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "bonfire-ignition",
+    "name": "篝火点燃",
+    "en": "Bonfire Ignition",
+    "mood": "温暖",
+    "form": "渐强",
+    "use": "转场",
+    "texture": "低沉",
+    "space": "户外",
+    "tags": [
+      "点火",
+      "燃烧",
+      "火焰"
+    ],
+    "listen": "听擦亮的一瞬到火苗稳定下来，小火苗和一堆木柴各需要多久？",
+    "ideas": [
+      "篝火烧起来时把低频慢慢放出来，配合镜头拉远。",
+      "先给火柴一个近景，再用火堆接住它的尾声。"
+    ],
+    "reference": "campfire",
+    "contrast": "match-flame",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "dry-wood-fire",
+    "name": "干柴爆响",
+    "en": "Dry Wood Fire",
+    "mood": "温暖",
+    "form": "间歇",
+    "use": "氛围铺底",
+    "texture": "清脆",
+    "space": "近场",
+    "tags": [
+      "壁炉",
+      "木柴",
+      "火苗"
+    ],
+    "listen": "关掉底声的想象，只数能听清的爆点，哪一种燃料听起来更稳定？",
+    "ideas": [
+      "让干柴爆点落在几句对白的间隙。",
+      "用相同的画面分别配两种壁炉，比较时间和生活环境的暗示。"
+    ],
+    "reference": "campfire",
+    "contrast": "hearth-fire",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "hearth-fire",
+    "name": "燃气壁炉",
+    "en": "Gas Fireplace",
+    "mood": "温暖",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "宽厚",
+    "space": "室内",
+    "tags": [
+      "壁炉",
+      "燃气",
+      "火苗"
+    ],
+    "listen": "关掉底声的想象，只数能听清的爆点，哪一种燃料听起来更稳定？",
+    "ideas": [
+      "把燃气的持续喷声压低，给安静客厅铺一层暖底。",
+      "用相同的画面分别配两种壁炉，比较时间和生活环境的暗示。"
+    ],
+    "reference": "campfire",
+    "contrast": "dry-wood-fire",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "cave-fire",
+    "name": "洞穴火光",
+    "en": "Fire in a Cave",
+    "mood": "神秘",
+    "form": "连续",
+    "use": "空间塑造",
+    "texture": "粗糙",
+    "space": "封闭",
+    "tags": [
+      "篝火",
+      "洞穴"
+    ],
+    "listen": "找火焰的低沉部分，听它是聚在一起还是向四周散开。",
+    "ideas": [
+      "把洞中火光放在回声下方，给暗处一个固定方向。",
+      "交替露出封闭和开阔的火焰声，表现人物走进洞穴。"
+    ],
+    "reference": "campfire",
+    "contrast": "open-blaze",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "open-blaze",
+    "name": "露天火堆",
+    "en": "Open Fire Outdoors",
+    "mood": "温暖",
+    "form": "连续",
+    "use": "空间塑造",
+    "texture": "粗糙",
+    "space": "户外",
+    "tags": [
+      "篝火",
+      "野营"
+    ],
+    "listen": "找火焰的低沉部分，听它是聚在一起还是向四周散开。",
+    "ideas": [
+      "用近处的火堆把夜晚户外人物围在一处。",
+      "交替露出封闭和开阔的火焰声，表现人物走进洞穴。"
+    ],
+    "reference": "campfire",
+    "contrast": "cave-fire",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "match-sizzle",
+    "name": "火柴入水",
+    "en": "Match Sizzle",
+    "mood": "清新",
+    "form": "单次",
+    "use": "转场",
+    "texture": "尖锐",
+    "space": "近场",
+    "tags": [
+      "火柴",
+      "水",
+      "熄灭"
+    ],
+    "listen": "火柴擦过后，哪次尾音突然收住，哪次留下细碎的燃烧声？",
+    "ideas": [
+      "让火柴入水的嘶声与熄灯同时发生。",
+      "把点燃和熄灭放在同一段开头与结尾，做一个很短的时间循环。"
+    ],
+    "reference": "campfire",
+    "contrast": "candle-flame",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "candle-flame",
+    "name": "火柴点烛",
+    "en": "Lighting a Candle with a Match",
+    "mood": "温暖",
+    "form": "单次",
+    "use": "转场",
+    "texture": "清脆",
+    "space": "近场",
+    "tags": [
+      "火柴",
+      "蜡烛",
+      "点燃"
+    ],
+    "listen": "火柴擦过后，哪次尾音突然收住，哪次留下细碎的燃烧声？",
+    "ideas": [
+      "用细小的擦响提示烛火刚刚点亮。",
+      "把点燃和熄灭放在同一段开头与结尾，做一个很短的时间循环。"
+    ],
+    "reference": "campfire",
+    "contrast": "match-sizzle",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "leaf-pile",
+    "name": "踢起落叶",
+    "en": "Kicking a Pile of Leaves",
+    "mood": "怀旧",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "户外",
+    "tags": [
+      "秋天",
+      "树叶",
+      "脚步"
+    ],
+    "listen": "脚踢一次和连续踩过落叶，哪段能听清鞋底离开时的擦声？",
+    "ideas": [
+      "把踢起叶子的短响放在人物突然停步的地方。",
+      "用单次踢叶打断连续步伐，提示人物改变方向。"
+    ],
+    "reference": "dry-leaves",
+    "contrast": "leaf-steps",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "bush-rustle",
+    "name": "轻摇竹枝",
+    "en": "Bamboo Branches Rustling",
+    "mood": "空灵",
+    "form": "间歇",
+    "use": "旋律参考",
+    "texture": "空心",
+    "space": "户外",
+    "tags": [
+      "竹子",
+      "枝叶",
+      "碰撞"
+    ],
+    "listen": "听竹片之间的空腔声，分辨自然摇晃和经延迟处理的重复。",
+    "ideas": [
+      "用竹枝轻响为笛子的换气补一个动作。",
+      "选出相近的两次撞击，比较自然间隔和人工回声各自的节奏。"
+    ],
+    "reference": "bamboo-grove",
+    "contrast": "bamboo-chimes",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "frozen-puddle",
+    "name": "踏碎冰洼",
+    "en": "Frozen Puddle",
+    "mood": "寒冷",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "清脆",
+    "space": "户外",
+    "tags": [
+      "冰面",
+      "裂纹",
+      "冬天"
+    ],
+    "listen": "鞋底踩破的薄冰和拾音片传来的冰裂，哪一边更像从材料内部发声？",
+    "ideas": [
+      "用第一声碎冰给人物的犹豫加一个落点。",
+      "先听冰下的细响，再接冰面破开的重音，给开裂留出预兆。"
+    ],
+    "reference": "ice-crack",
+    "contrast": "lake-crack",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "pine-cones",
+    "name": "松果摩擦",
+    "en": "Pine Cones Rubbing Together",
+    "mood": "轻快",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "近场",
+    "tags": [
+      "松果",
+      "摩擦",
+      "颗粒感"
+    ],
+    "listen": "辨认松果扭动和石子滚动时的细小爆点，哪段听起来更干？",
+    "ideas": [
+      "取松果挤压的一小串，替代沙锤的摇回动作。",
+      "把两种颗粒分别放在强拍和弱拍，比较重心。"
+    ],
+    "reference": "dry-leaves",
+    "contrast": "loose-gravel",
+    "source": "cc0",
+    "kind": "拟音",
+    "method": "将两颗松果贴在一起扭动。鳞片先卡住再松开，能听到几串很轻的脆响。"
+  },
+  {
+    "slug": "rustling-canopy",
+    "name": "树梢沙响",
+    "en": "Rustling Canopy",
+    "mood": "舒展",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "沙哑",
+    "space": "户外",
+    "tags": [
+      "树梢",
+      "风声",
+      "叶片"
+    ],
+    "listen": "一阵风扫过，高处树冠与贴地长草的响声哪一层更密？",
+    "ideas": [
+      "用树梢沙响给仰拍镜头加一点摇晃。",
+      "用同一股风串联地面和树顶，试着调整两层的先后。"
+    ],
+    "reference": "forest-wind",
+    "contrast": "dry-grass",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "bamboo-chimes",
+    "name": "竹风铃延时",
+    "en": "Bamboo Chimes",
+    "mood": "空灵",
+    "form": "间歇",
+    "use": "旋律参考",
+    "texture": "空心",
+    "space": "户外",
+    "tags": [
+      "竹子",
+      "延迟",
+      "碰撞"
+    ],
+    "listen": "听竹片之间的空腔声，分辨自然摇晃和经延迟处理的重复。",
+    "ideas": [
+      "把风铃逐渐向远处移，只让最后一圈回声留下。",
+      "选出相近的两次撞击，比较自然间隔和人工回声各自的节奏。"
+    ],
+    "reference": "bamboo-grove",
+    "contrast": "bush-rustle",
+    "source": "cc0",
+    "kind": "设计",
+    "method": "竹风铃原声叠加了延迟，其中一层经过长时间拉伸。留意哪些声响有明确的敲击，哪些像悬在空中的长音。"
+  },
+  {
+    "slug": "leaf-steps",
+    "name": "走过枯叶",
+    "en": "Steps Through Dry Leaves",
+    "mood": "怀旧",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "户外",
+    "tags": [
+      "秋天",
+      "树叶",
+      "脚步"
+    ],
+    "listen": "脚踢一次和连续踩过落叶，哪段能听清鞋底离开时的擦声？",
+    "ideas": [
+      "沿着鞋底的落点加一串轻鼓，让行走决定律动。",
+      "用单次踢叶打断连续步伐，提示人物改变方向。"
+    ],
+    "reference": "dry-leaves",
+    "contrast": "leaf-pile",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "lake-crack",
+    "name": "融冰接触拾音",
+    "en": "Thawing Ice by Contact Mic",
+    "mood": "寒冷",
+    "form": "间歇",
+    "use": "冲击",
+    "texture": "清脆",
+    "space": "近场",
+    "tags": [
+      "冰面",
+      "裂纹",
+      "冬天"
+    ],
+    "listen": "鞋底踩破的薄冰和拾音片传来的冰裂，哪一边更像从材料内部发声？",
+    "ideas": [
+      "把接触拾到的细裂放慢，模拟冰层内部的应力。",
+      "先听冰下的细响，再接冰面破开的重音，给开裂留出预兆。"
+    ],
+    "reference": "ice-crack",
+    "contrast": "frozen-puddle",
+    "source": "cc0",
+    "kind": "录音",
+    "method": "录音者把压电拾音元件冻在冰块中，记录冰开始融化、开裂时从内部传出的振动。"
+  },
+  {
+    "slug": "ice-shards",
+    "name": "扭动冰格",
+    "en": "Twisting an Ice Tray",
+    "mood": "寒冷",
+    "form": "间歇",
+    "use": "冲击",
+    "texture": "坚硬",
+    "space": "近场",
+    "tags": [
+      "冰格",
+      "折断",
+      "冰块"
+    ],
+    "listen": "听裂响前有没有受力形变的声音，试着分辨塑料托盘和冰本身。",
+    "ideas": [
+      "把扭冰格的咯吱用在道具缓慢受力的画面。",
+      "把两者的峰值靠近，让一个动作先有阻力再突然断开。"
+    ],
+    "reference": "ice-crack",
+    "contrast": "ice-fracture",
+    "source": "cc0",
+    "kind": "拟音",
+    "method": "弯动制冰格，录下格子受力时连续的小声响。先轻弯，再略微加力，比较脆响的疏密。"
+  },
+  {
+    "slug": "ice-fracture",
+    "name": "掰冰碎响",
+    "en": "Breaking Pieces of Ice",
+    "mood": "寒冷",
+    "form": "间歇",
+    "use": "冲击",
+    "texture": "坚硬",
+    "space": "近场",
+    "tags": [
+      "碎冰",
+      "折断",
+      "冰块"
+    ],
+    "listen": "听裂响前有没有受力形变的声音，试着分辨塑料托盘和冰本身。",
+    "ideas": [
+      "让掰碎冰块的硬响给切点加一条亮边。",
+      "把两者的峰值靠近，让一个动作先有阻力再突然断开。"
+    ],
+    "reference": "ice-crack",
+    "contrast": "ice-shards",
+    "source": "cc0",
+    "kind": "拟音",
+    "method": "直接掰裂冰块做拟音。把大块断开的瞬间和细小的碎响分开剪辑，就能控制动作的力度。"
+  },
+  {
+    "slug": "woods-path",
+    "name": "林中小径",
+    "en": "Woods Path",
+    "mood": "空旷",
+    "form": "脉冲",
+    "use": "空间塑造",
+    "texture": "粗糙",
+    "space": "户外",
+    "tags": [
+      "森林",
+      "脚步",
+      "远近"
+    ],
+    "listen": "同样是脚步，注意每一步离地后，哪种环境还在回应。",
+    "ideas": [
+      "把林中脚步铺在树叶下，模拟小路上的行进。",
+      "保持相同的步速，交叉切换地面与房间的反射。"
+    ],
+    "reference": "gravel-steps",
+    "contrast": "cave-steps",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "deep-snow",
+    "name": "漫过深雪",
+    "en": "Wading Through Deep Snow",
+    "mood": "寒冷",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "松软",
+    "space": "近场",
+    "tags": [
+      "雪地",
+      "脚步",
+      "真雪"
+    ],
+    "listen": "从鞋底压下到松开，真雪与玉米粉的颗粒各在哪一瞬最清楚？",
+    "ideas": [
+      "把深雪里沉重的挤压配给缓慢负重的步态。",
+      "把拟音和实录对准同一步，改变比例找出最自然的踩雪质感。"
+    ],
+    "reference": "snow-crunch",
+    "contrast": "snow-foley",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "dry-grass",
+    "name": "秋草轻响",
+    "en": "Rustling Autumn Grass",
+    "mood": "舒展",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "沙哑",
+    "space": "户外",
+    "tags": [
+      "草原",
+      "风声",
+      "叶片"
+    ],
+    "listen": "一阵风扫过，高处树冠与贴地长草的响声哪一层更密？",
+    "ideas": [
+      "让近处草动跟镜头掠过原野的方向一致。",
+      "用同一股风串联地面和树顶，试着调整两层的先后。"
+    ],
+    "reference": "forest-wind",
+    "contrast": "rustling-canopy",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "grassland-insects",
+    "name": "草地虫群",
+    "en": "Grassland Insects",
+    "mood": "宁静",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "细密",
+    "space": "户外",
+    "tags": [
+      "草地",
+      "夏天",
+      "虫鸣"
+    ],
+    "listen": "留意长草里的高音，分辨停在原地的鸣叫和飞虫掠过的那一层。",
+    "ideas": [
+      "把午间草地的高频放在远处，烘托日晒的感觉。",
+      "交替降低左右两边的虫声，听草地的范围怎样变化。"
+    ],
+    "reference": "crickets",
+    "contrast": "meadow-insects",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "wet-grass",
+    "name": "走过湿草",
+    "en": "Walking Through Wet Grass",
+    "mood": "清新",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "水润",
+    "space": "户外",
+    "tags": [
+      "湿草",
+      "脚步"
+    ],
+    "listen": "泥水被挤出的轻响和雪被压实的摩擦，哪种更像鞋底粘住了地面？",
+    "ideas": [
+      "把湿草的短响贴着落脚点，交代清晨的露水。",
+      "同一组脚步动画先配湿草再配雪地，用听觉改变季节。"
+    ],
+    "reference": "snow-crunch",
+    "contrast": "snowy-pass",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "snow-foley",
+    "name": "玉米粉拟雪",
+    "en": "Snow Foley with Corn Flour",
+    "mood": "寒冷",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "松软",
+    "space": "近场",
+    "tags": [
+      "雪地",
+      "脚步",
+      "玉米粉"
+    ],
+    "listen": "从鞋底压下到松开，真雪与玉米粉的颗粒各在哪一瞬最清楚？",
+    "ideas": [
+      "只截一声粉末压实的吱响，给雪地特写补细节。",
+      "把拟音和实录对准同一步，改变比例找出最自然的踩雪质感。"
+    ],
+    "reference": "snow-crunch",
+    "contrast": "deep-snow",
+    "source": "cc0",
+    "kind": "拟音",
+    "method": "拟音师用玉米粉做雪地脚步。试着把粉装进布袋，交替按压和松开，分别录下陷与抬脚的声音。"
+  },
+  {
+    "slug": "snowy-pass",
+    "name": "雪中经过",
+    "en": "Footsteps Passing on Snow",
+    "mood": "寒冷",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "松软",
+    "space": "户外",
+    "tags": [
+      "雪地",
+      "脚步"
+    ],
+    "listen": "泥水被挤出的轻响和雪被压实的摩擦，哪种更像鞋底粘住了地面？",
+    "ideas": [
+      "让走过的雪响慢慢退到画外，保持镜头不动。",
+      "同一组脚步动画先配湿草再配雪地，用听觉改变季节。"
+    ],
+    "reference": "snow-crunch",
+    "contrast": "wet-grass",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "lakeside",
+    "name": "湖畔蟋蟀",
+    "en": "Crickets by a Lake",
+    "mood": "宁静",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "细密",
+    "space": "户外",
+    "tags": [
+      "夜间",
+      "湖畔",
+      "虫鸣"
+    ],
+    "listen": "从一条稳定高声部里找节拍，远处还有没有节奏更慢的应答？",
+    "ideas": [
+      "把湖边蟋蟀留给近岸，远处加一层很轻的水波。",
+      "把两段各保留一半声场，试试能否扩大水岸的宽度。"
+    ],
+    "reference": "crickets",
+    "contrast": "night-pond",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "meadow-insects",
+    "name": "田野虫声",
+    "en": "Meadow Insects",
+    "mood": "宁静",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "细密",
+    "space": "户外",
+    "tags": [
+      "草地",
+      "夏天",
+      "虫鸣"
+    ],
+    "listen": "留意长草里的高音，分辨停在原地的鸣叫和飞虫掠过的那一层。",
+    "ideas": [
+      "让嗡声从静止虫鸣里短暂浮起，给田野增加一条移动线。",
+      "交替降低左右两边的虫声，听草地的范围怎样变化。"
+    ],
+    "reference": "crickets",
+    "contrast": "grassland-insects",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "loose-gravel",
+    "name": "走过细砾",
+    "en": "Loose Gravel",
+    "mood": "轻快",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "户外",
+    "tags": [
+      "石子",
+      "摩擦",
+      "颗粒感"
+    ],
+    "listen": "辨认松果扭动和石子滚动时的细小爆点，哪段听起来更干？",
+    "ideas": [
+      "用鞋底滑过细砾的声音给脚步增加阻力。",
+      "把两种颗粒分别放在强拍和弱拍，比较重心。"
+    ],
+    "reference": "dry-leaves",
+    "contrast": "pine-cones",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "geese-splash",
+    "name": "雁群入水",
+    "en": "Geese Splash",
+    "mood": "清新",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "水润",
+    "space": "户外",
+    "tags": [
+      "水鸟",
+      "湖泊",
+      "水边"
+    ],
+    "listen": "一边是成群的动作，一边是单只的呼唤。哪一处空白最能说明水面很大？",
+    "ideas": [
+      "让拍翅溅水的一瞬把视线带到池塘另一端。",
+      "先让单只动物开口，再引入远处的群体响应。"
+    ],
+    "reference": "frog-pond",
+    "contrast": "lake-frogs",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "night-pond",
+    "name": "北美夜塘",
+    "en": "North American Pond at Night",
+    "mood": "宁静",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "细密",
+    "space": "户外",
+    "tags": [
+      "夜间",
+      "池塘",
+      "虫鸣"
+    ],
+    "listen": "从一条稳定高声部里找节拍，远处还有没有节奏更慢的应答？",
+    "ideas": [
+      "让夜塘的持续声盖住换镜头的空隙，保留夜色。",
+      "把两段各保留一半声场，试试能否扩大水岸的宽度。"
+    ],
+    "reference": "crickets",
+    "contrast": "lakeside",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "cave-steps",
+    "name": "空房足音",
+    "en": "Footsteps in an Empty Room",
+    "mood": "空旷",
+    "form": "脉冲",
+    "use": "空间塑造",
+    "texture": "空心",
+    "space": "室内",
+    "tags": [
+      "空房",
+      "脚步",
+      "远近"
+    ],
+    "listen": "同样是脚步，注意每一步离地后，哪种环境还在回应。",
+    "ideas": [
+      "用空房里的落脚余响引出下一扇门。",
+      "保持相同的步速，交叉切换地面与房间的反射。"
+    ],
+    "reference": "gravel-steps",
+    "contrast": "woods-path",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "lake-frogs",
+    "name": "湖边独蛙",
+    "en": "Single Frog by a Lake",
+    "mood": "清新",
+    "form": "间歇",
+    "use": "空间塑造",
+    "texture": "圆润",
+    "space": "户外",
+    "tags": [
+      "青蛙",
+      "湖泊",
+      "水边"
+    ],
+    "listen": "一边是成群的动作，一边是单只的呼唤。哪一处空白最能说明水面很大？",
+    "ideas": [
+      "在两声蛙叫之间留出足够安静的水面。",
+      "先让单只动物开口，再引入远处的群体响应。"
+    ],
+    "reference": "frog-pond",
+    "contrast": "geese-splash",
+    "source": "cc0",
+    "kind": "录音"
+  }
+]

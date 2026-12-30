@@ -1,0 +1,771 @@
+[
+  {
+    "slug": "washer-fill",
+    "name": "洗衣机进水",
+    "en": "Washing Machine Filling",
+    "mood": "忙碌",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "水润",
+    "space": "室内",
+    "tags": [
+      "洗衣机",
+      "滚筒",
+      "电机"
+    ],
+    "listen": "从水流切到滚筒以后，耳朵多久能跟上重复的转动？",
+    "ideas": [
+      "让阀门打开的短响带出洗衣间。",
+      "让进水逐渐让位给滚动，做一段家务过程的时间压缩。"
+    ],
+    "reference": "sewing-machine",
+    "contrast": "laundry-cycle",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "drill-switch",
+    "name": "电钻开关",
+    "en": "Drill Switch",
+    "mood": "急促",
+    "form": "起伏",
+    "use": "冲击",
+    "texture": "尖锐",
+    "space": "近场",
+    "tags": [
+      "电动工具",
+      "旋转",
+      "钻头"
+    ],
+    "listen": "转速升高时，哪一台还夹着一连串打击？",
+    "ideas": [
+      "剪下电钻开关后的升调，作为一闪而过的过门。",
+      "先让两段同速起转，再听打击成分给力度增加了什么。"
+    ],
+    "reference": "electric-drill",
+    "contrast": "impact-drill",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "laundry-cycle",
+    "name": "滚筒旋转",
+    "en": "Laundry Cycle",
+    "mood": "平静",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "低沉",
+    "space": "室内",
+    "tags": [
+      "洗衣机",
+      "滚筒",
+      "电机"
+    ],
+    "listen": "从水流切到滚筒以后，耳朵多久能跟上重复的转动？",
+    "ideas": [
+      "用滚筒每次翻动替代低音的均匀波动。",
+      "让进水逐渐让位给滚动，做一段家务过程的时间压缩。"
+    ],
+    "reference": "sewing-machine",
+    "contrast": "washer-fill",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "floor-fan",
+    "name": "落地风扇",
+    "en": "Floor Fan",
+    "mood": "平静",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "柔和",
+    "space": "室内",
+    "tags": [
+      "风扇",
+      "空调",
+      "白噪声"
+    ],
+    "listen": "稳定风声里，哪一段能找到叶片或风道周期性的低鸣？",
+    "ideas": [
+      "把落地扇放在近处，让安静卧室有一点空气流动。",
+      "交替削减高频和低频，看看两种风声靠什么区分空间。"
+    ],
+    "reference": "desk-fan",
+    "contrast": "air-conditioner",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "belt-hammer",
+    "name": "皮带动力锤",
+    "en": "Belt-Driven Power Hammer",
+    "mood": "沉重",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "坚硬",
+    "space": "近场",
+    "tags": [
+      "工业",
+      "木工",
+      "动力"
+    ],
+    "listen": "连续的锤落和机器咬住木料时，拍点的均匀程度有何区别？",
+    "ideas": [
+      "选几下间距整齐的动力锤做工业鼓组。",
+      "让规律锤击先建立节拍，再拿劈木声打破其中一拍。"
+    ],
+    "reference": "factory-press",
+    "contrast": "woodcutter",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "chainsaw-pulls",
+    "name": "链锯拉绳",
+    "en": "Chainsaw Pulls",
+    "mood": "期待",
+    "form": "间歇",
+    "use": "转场",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "拉绳",
+      "链锯",
+      "点火"
+    ],
+    "listen": "从手拉的短促摩擦到马达自己运转，哪一个瞬间最像动作成功了？",
+    "ideas": [
+      "把单次拉绳的回卷接在弱拍上。",
+      "拼出两次拉绳才点着的过程，让停顿长短控制悬念。"
+    ],
+    "reference": "car-start",
+    "contrast": "chainsaw-start",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "printer-run",
+    "name": "打印机运转",
+    "en": "Printer Running",
+    "mood": "忙碌",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "室内",
+    "tags": [
+      "打印",
+      "办公",
+      "走纸"
+    ],
+    "listen": "打印头进入稳定运动以前，能听到几次短暂的机械自检？",
+    "ideas": [
+      "用往返的打印声替代持续的十六分音符。",
+      "在同一速度下交替开机和运行，找出第一处适合落鼓的时刻。"
+    ],
+    "reference": "old-printer",
+    "contrast": "printer-start",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "woodcutter",
+    "name": "自动劈木机",
+    "en": "Automatic Log Splitter",
+    "mood": "沉重",
+    "form": "起伏",
+    "use": "节奏点缀",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "工业",
+      "木工",
+      "动力"
+    ],
+    "listen": "连续的锤落和机器咬住木料时，拍点的均匀程度有何区别？",
+    "ideas": [
+      "用劈木机负载改变时的声音强调动作阻力。",
+      "让规律锤击先建立节拍，再拿劈木声打破其中一拍。"
+    ],
+    "reference": "factory-press",
+    "contrast": "belt-hammer",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "laser-stage",
+    "name": "激光机滑台",
+    "en": "Laser Cutter Carriage",
+    "mood": "利落",
+    "form": "起伏",
+    "use": "节奏点缀",
+    "texture": "明亮",
+    "space": "近场",
+    "tags": [
+      "传动",
+      "金属",
+      "导轨"
+    ],
+    "listen": "电动滑台和手摇曲柄改变方向时，哪一个停得更干脆？",
+    "ideas": [
+      "让滑台的音高变化对应界面横向移动。",
+      "用手摇的第一下启动电动滑台，拼出半机械装置。"
+    ],
+    "reference": "gear-ratchet",
+    "contrast": "metal-crank",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "powered-saw",
+    "name": "远处圆锯",
+    "en": "Distant Circular Saw",
+    "mood": "紧张",
+    "form": "连续",
+    "use": "空间塑造",
+    "texture": "尖锐",
+    "space": "远场",
+    "tags": [
+      "圆锯",
+      "木工",
+      "距离"
+    ],
+    "listen": "尖锐锯声退到远处以后，还能听见锯齿的细碎边缘吗？",
+    "ideas": [
+      "让远处施工声从窗外漏进来，压在台词下方。",
+      "把近处的高频逐渐削掉，尝试接上远景中的同类机器。"
+    ],
+    "reference": "electric-drill",
+    "contrast": "circular-saw",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "compressor-cycle",
+    "name": "空压机启停",
+    "en": "Compressor Cycle",
+    "mood": "期待",
+    "form": "起伏",
+    "use": "转场",
+    "texture": "低沉",
+    "space": "近场",
+    "tags": [
+      "减速",
+      "停机",
+      "余转"
+    ],
+    "listen": "切断动力后，哪一段能听出越来越分开的脉冲？",
+    "ideas": [
+      "在空压机再次启动前多留半拍安静。",
+      "把停机段倒放再与启动比较，听加速是否也同样自然。"
+    ],
+    "reference": "elevator-motor",
+    "contrast": "saw-slowdown",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "printer-start",
+    "name": "打印机开机",
+    "en": "Printer Start",
+    "mood": "期待",
+    "form": "渐强",
+    "use": "节奏点缀",
+    "texture": "闷厚",
+    "space": "室内",
+    "tags": [
+      "打印",
+      "办公",
+      "走纸"
+    ],
+    "listen": "打印头进入稳定运动以前，能听到几次短暂的机械自检？",
+    "ideas": [
+      "把最初的马达声当作开机画面的引子。",
+      "在同一速度下交替开机和运行，找出第一处适合落鼓的时刻。"
+    ],
+    "reference": "old-printer",
+    "contrast": "printer-run",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "plane-cabin",
+    "name": "机舱底声",
+    "en": "Aircraft Cabin Drone",
+    "mood": "孤独",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "闷厚",
+    "space": "封闭",
+    "tags": [
+      "引擎",
+      "低频",
+      "空间"
+    ],
+    "listen": "同样是稳定马达声，隔着舱壁以后还有多少高频细节？",
+    "ideas": [
+      "以机舱低鸣贯穿旅途中的几个镜头。",
+      "把高频逐层加回机舱声，比较车外听到的振动。"
+    ],
+    "reference": "engine-idle",
+    "contrast": "exterior-idle",
+    "source": "cc0",
+    "kind": "设计",
+    "method": "这是在 FL Studio 和 Edison 中制作的机舱环境声。注意它如何借稳定低鸣维持封闭空间的感觉。"
+  },
+  {
+    "slug": "sawing-plastic",
+    "name": "锯切塑料",
+    "en": "Sawing Plastic",
+    "mood": "急促",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "尖锐",
+    "space": "近场",
+    "tags": [
+      "锯切",
+      "塑料",
+      "摩擦"
+    ],
+    "listen": "锯齿换向时，塑料和木头哪一种更容易发出尖声？",
+    "ideas": [
+      "把锯塑料的短促摩擦切成反拍。",
+      "把两段锯切的换向点对齐，听材质怎样改变同一个节奏。"
+    ],
+    "reference": "electric-drill",
+    "contrast": "hand-saw",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "impact-drill",
+    "name": "冲击钻",
+    "en": "Impact Drill",
+    "mood": "急促",
+    "form": "起伏",
+    "use": "冲击",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "电动工具",
+      "旋转",
+      "钻头"
+    ],
+    "listen": "转速升高时，哪一台还夹着一连串打击？",
+    "ideas": [
+      "把冲击钻的颤动压低音量叠进军鼓滚奏。",
+      "先让两段同速起转，再听打击成分给力度增加了什么。"
+    ],
+    "reference": "electric-drill",
+    "contrast": "drill-switch",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "air-conditioner",
+    "name": "空调风道",
+    "en": "Air Conditioner",
+    "mood": "平静",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "空心",
+    "space": "室内",
+    "tags": [
+      "风扇",
+      "空调",
+      "白噪声"
+    ],
+    "listen": "稳定风声里，哪一段能找到叶片或风道周期性的低鸣？",
+    "ideas": [
+      "让空调的低鸣保持在两段对白之间。",
+      "交替削减高频和低频，看看两种风声靠什么区分空间。"
+    ],
+    "reference": "desk-fan",
+    "contrast": "floor-fan",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "bus-stop-outside",
+    "name": "车外听熄火",
+    "en": "Bus Stop Outside",
+    "mood": "沉重",
+    "form": "渐弱",
+    "use": "转场",
+    "texture": "低沉",
+    "space": "户外",
+    "tags": [
+      "熄火",
+      "换挡",
+      "引擎"
+    ],
+    "listen": "停止前的颤动和换挡时的短停顿有何不同？",
+    "ideas": [
+      "让车外最后一次抖动接住突然撤掉的贝斯。",
+      "用打火和熄火围住很短的场景，听是否会觉得时间被压缩。"
+    ],
+    "reference": "car-start",
+    "contrast": "shift-start",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "hammer-wood",
+    "name": "锤打木料",
+    "en": "Hammering Timber",
+    "mood": "利落",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "圆润",
+    "space": "近场",
+    "tags": [
+      "锤子",
+      "木料",
+      "反射"
+    ],
+    "listen": "同样是敲锤，哪个落点附近能听出更大的空腔？",
+    "ideas": [
+      "采一声木料的闷响做鼓的主体。",
+      "重叠两次落锤，微调先后，让近处的力度和远处的反射分开。"
+    ],
+    "reference": "wood-knock",
+    "contrast": "roof-repair",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "shift-start",
+    "name": "打火换挡",
+    "en": "Ignition and Gear Shift",
+    "mood": "利落",
+    "form": "起伏",
+    "use": "转场",
+    "texture": "金属",
+    "space": "户外",
+    "tags": [
+      "启动",
+      "换挡",
+      "引擎"
+    ],
+    "listen": "停止前的颤动和换挡时的短停顿有何不同？",
+    "ideas": [
+      "在换挡的空隙加入一记干脆的打击。",
+      "用打火和熄火围住很短的场景，听是否会觉得时间被压缩。"
+    ],
+    "reference": "car-start",
+    "contrast": "bus-stop-outside",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "saw-slowdown",
+    "name": "锯机减速",
+    "en": "Saw Slowdown",
+    "mood": "沉重",
+    "form": "渐弱",
+    "use": "转场",
+    "texture": "颗粒",
+    "space": "近场",
+    "tags": [
+      "减速",
+      "停机",
+      "余转"
+    ],
+    "listen": "切断动力后，哪一段能听出越来越分开的脉冲？",
+    "ideas": [
+      "用锯机减速表现一部机器慢慢耗尽能量。",
+      "把停机段倒放再与启动比较，听加速是否也同样自然。"
+    ],
+    "reference": "elevator-motor",
+    "contrast": "compressor-cycle",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "kickstart",
+    "name": "脚踩启动",
+    "en": "Foot-Operated Starter",
+    "mood": "紧张",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "脚踩",
+      "启动",
+      "马达"
+    ],
+    "listen": "脚踩一下与大引擎升速，哪种启动更容易听出人施加的力？",
+    "ideas": [
+      "将脚踩带起的短促爆发当作第一拍。",
+      "把两段的起点对齐，逐步延后大马达，设计更费力的启动。"
+    ],
+    "reference": "car-start",
+    "contrast": "tractor-start",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "exterior-idle",
+    "name": "车外怠速",
+    "en": "Exterior Idle",
+    "mood": "忙碌",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "粗糙",
+    "space": "户外",
+    "tags": [
+      "引擎",
+      "低频",
+      "空间"
+    ],
+    "listen": "同样是稳定马达声，隔着舱壁以后还有多少高频细节？",
+    "ideas": [
+      "让车外怠速与近处脚步同时存在，交代引擎尚未关闭。",
+      "把高频逐层加回机舱声，比较车外听到的振动。"
+    ],
+    "reference": "engine-idle",
+    "contrast": "plane-cabin",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "chainsaw-start",
+    "name": "链锯点火",
+    "en": "Chainsaw Start",
+    "mood": "激昂",
+    "form": "渐强",
+    "use": "转场",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "拉绳",
+      "链锯",
+      "点火"
+    ],
+    "listen": "从手拉的短促摩擦到马达自己运转，哪一个瞬间最像动作成功了？",
+    "ideas": [
+      "将点火后的高鸣接到上升的合成噪声。",
+      "拼出两次拉绳才点着的过程，让停顿长短控制悬念。"
+    ],
+    "reference": "car-start",
+    "contrast": "chainsaw-pulls",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "metal-crank",
+    "name": "铁曲柄转动",
+    "en": "Turning an Iron Crank",
+    "mood": "怀旧",
+    "form": "起伏",
+    "use": "节奏点缀",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "传动",
+      "金属",
+      "曲柄"
+    ],
+    "listen": "电动滑台和手摇曲柄改变方向时，哪一个停得更干脆？",
+    "ideas": [
+      "留出曲柄接头的松动声，设计老式机关。",
+      "用手摇的第一下启动电动滑台，拼出半机械装置。"
+    ],
+    "reference": "gear-ratchet",
+    "contrast": "laser-stage",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "packaging-line",
+    "name": "纸箱生产线",
+    "en": "Packaging Line",
+    "mood": "忙碌",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "细密",
+    "space": "室内",
+    "tags": [
+      "输送",
+      "纸张",
+      "出纸"
+    ],
+    "listen": "纸箱和票据在机器中移动时，哪一段的停顿更明显？",
+    "ideas": [
+      "让包装线的重复运动保持一整小节。",
+      "每轮长输送后接一次短出纸，写出机器之间的问答。"
+    ],
+    "reference": "old-printer",
+    "contrast": "receipt-feed",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "receipt-feed",
+    "name": "收银机出纸",
+    "en": "Receipt Feed",
+    "mood": "忙碌",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "沙哑",
+    "space": "室内",
+    "tags": [
+      "输送",
+      "纸张",
+      "出纸"
+    ],
+    "listen": "纸箱和票据在机器中移动时，哪一段的停顿更明显？",
+    "ideas": [
+      "取收银机吐纸的两三个小脉冲做句尾。",
+      "每轮长输送后接一次短出纸，写出机器之间的问答。"
+    ],
+    "reference": "old-printer",
+    "contrast": "packaging-line",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "roof-repair",
+    "name": "屋顶敲锤",
+    "en": "Hammering on a Roof",
+    "mood": "忙碌",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "空心",
+    "space": "远场",
+    "tags": [
+      "锤子",
+      "屋顶",
+      "反射"
+    ],
+    "listen": "同样是敲锤，哪个落点附近能听出更大的空腔？",
+    "ideas": [
+      "把屋顶锤声放到左侧远处，衬出楼下的安静。",
+      "重叠两次落锤，微调先后，让近处的力度和远处的反射分开。"
+    ],
+    "reference": "wood-knock",
+    "contrast": "hammer-wood",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "circular-saw",
+    "name": "圆锯转动",
+    "en": "Circular Saw",
+    "mood": "紧张",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "尖锐",
+    "space": "近场",
+    "tags": [
+      "圆锯",
+      "木工",
+      "距离"
+    ],
+    "listen": "尖锐锯声退到远处以后，还能听见锯齿的细碎边缘吗？",
+    "ideas": [
+      "只截近处圆锯加速的短段作为危险提示。",
+      "把近处的高频逐渐削掉，尝试接上远景中的同类机器。"
+    ],
+    "reference": "electric-drill",
+    "contrast": "powered-saw",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "hand-saw",
+    "name": "手锯拉木",
+    "en": "Sawing Wood by Hand",
+    "mood": "忙碌",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "锯切",
+      "木头",
+      "摩擦"
+    ],
+    "listen": "锯齿换向时，塑料和木头哪一种更容易发出尖声？",
+    "ideas": [
+      "用手锯的推拉替代一组沙锤。",
+      "把两段锯切的换向点对齐，听材质怎样改变同一个节奏。"
+    ],
+    "reference": "electric-drill",
+    "contrast": "sawing-plastic",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "spin-cycle",
+    "name": "洗衣机脱水",
+    "en": "Washing Machine Spin Cycle",
+    "mood": "急促",
+    "form": "脉冲",
+    "use": "氛围铺底",
+    "texture": "低沉",
+    "space": "室内",
+    "tags": [
+      "家电",
+      "旋转",
+      "转速"
+    ],
+    "listen": "把注意力放在每次抖动上，哪一条更容易跟着打拍子？",
+    "ideas": [
+      "让脱水滚筒在低音区渐渐加速。",
+      "一个放低音一个放高音，把两台家电叠成双层节奏。"
+    ],
+    "reference": "sewing-machine",
+    "contrast": "stitch-motor",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "tractor-start",
+    "name": "拖拉机启动",
+    "en": "Tractor Start",
+    "mood": "沉重",
+    "form": "渐强",
+    "use": "冲击",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "拖拉机",
+      "启动",
+      "马达"
+    ],
+    "listen": "脚踩一下与大引擎升速，哪种启动更容易听出人施加的力？",
+    "ideas": [
+      "用拖拉机的慢起步为乡间画面建立低频。",
+      "把两段的起点对齐，逐步延后大马达，设计更费力的启动。"
+    ],
+    "reference": "car-start",
+    "contrast": "kickstart",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "stitch-motor",
+    "name": "缝纫机马达",
+    "en": "Stitch Motor",
+    "mood": "急促",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "坚硬",
+    "space": "室内",
+    "tags": [
+      "家电",
+      "旋转",
+      "转速"
+    ],
+    "listen": "把注意力放在每次抖动上，哪一条更容易跟着打拍子？",
+    "ideas": [
+      "挑一小段缝纫机马达当作快速的节拍器。",
+      "一个放低音一个放高音，把两台家电叠成双层节奏。"
+    ],
+    "reference": "sewing-machine",
+    "contrast": "spin-cycle",
+    "source": "cc0",
+    "kind": "录音"
+  }
+]

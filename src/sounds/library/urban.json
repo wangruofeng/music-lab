@@ -1,0 +1,772 @@
+[
+  {
+    "slug": "balcony-chime",
+    "name": "阳台风铃",
+    "en": "Balcony Chime",
+    "mood": "宁静",
+    "form": "间歇",
+    "use": "空间塑造",
+    "texture": "清脆",
+    "space": "户外",
+    "tags": [
+      "钟声",
+      "高处",
+      "远近"
+    ],
+    "listen": "两种金属声敲响以后，哪一条的余音更容易和下一声叠起来？",
+    "ideas": [
+      "用一声风铃把场景从屋内带到阳台。",
+      "截下两段尾声交替播放，尝试只用余响区分近处和远处。"
+    ],
+    "reference": "tram-bell",
+    "contrast": "old-church-bell",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "model-helicopter",
+    "name": "城市上空的航模",
+    "en": "Model Helicopter",
+    "mood": "忙碌",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "尖锐",
+    "space": "户外",
+    "tags": [
+      "航模",
+      "住宅区",
+      "远近"
+    ],
+    "listen": "抬高音量时，连续的嗡声和忽然传来的几声犬吠分别把注意力引向哪里？",
+    "ideas": [
+      "让航模的嗡鸣从一侧进入，暗示画面外有人在玩。",
+      "在同一片街道底声上轮换两条，比较一串叫声和一条长音占用的空间。"
+    ],
+    "reference": "street-traffic",
+    "contrast": "chile-street",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "indoor-applause",
+    "name": "室内掌声渐起",
+    "en": "Indoor Applause",
+    "mood": "期待",
+    "form": "渐强",
+    "use": "氛围铺底",
+    "texture": "细密",
+    "space": "室内",
+    "tags": [
+      "群众",
+      "拍手",
+      "密度"
+    ],
+    "listen": "从哪一刻开始，你听不清单独一双手的落点？",
+    "ideas": [
+      "跟着掌声变密的速度让弦乐进入。",
+      "用同一段舞台画面试两种掌声，听观众态度如何改变。"
+    ],
+    "reference": "sports-crowd",
+    "contrast": "sparse-applause",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "echo-clap",
+    "name": "回声里的拍掌",
+    "en": "Hand Clap with Echo",
+    "mood": "空旷",
+    "form": "单次",
+    "use": "空间塑造",
+    "texture": "空心",
+    "space": "封闭",
+    "tags": [
+      "混响",
+      "通道",
+      "回声"
+    ],
+    "listen": "一声拍掌和一辆车穿过时，哪一个更容易暴露墙面的距离？",
+    "ideas": [
+      "把掌声的第一道回音当作短促的反拍。",
+      "把两个声源各自停下后的部分接在一起，比较反射声消退的速度。"
+    ],
+    "reference": "hallway",
+    "contrast": "rail-underpass",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "metro-platform",
+    "name": "地铁站的回响",
+    "en": "Metro Platform",
+    "mood": "忙碌",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "宽厚",
+    "space": "封闭",
+    "tags": [
+      "地下",
+      "铁路",
+      "站台"
+    ],
+    "listen": "列车和环境声之间的空隙里，能听出哪一座站台比较深吗？",
+    "ideas": [
+      "用低频先交代地下空间，再让报站般的节拍进入。",
+      "在同一句旁白下轮换两条，找出最需要削减的共鸣频段。"
+    ],
+    "reference": "subway-platform",
+    "contrast": "moscow-metro",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "victoria-station",
+    "name": "维多利亚车站",
+    "en": "Victoria Station",
+    "mood": "忙碌",
+    "form": "连续",
+    "use": "空间塑造",
+    "texture": "细密",
+    "space": "室内",
+    "tags": [
+      "车站",
+      "通勤",
+      "远近"
+    ],
+    "listen": "先忽略车轮，哪段背景里还能听到更多互相覆盖的小动作？",
+    "ideas": [
+      "以站内人声的密度确定钢琴伴奏的疏密。",
+      "让站内底声在列车经过时淡出，做一次从站台到窗外的转场。"
+    ],
+    "reference": "subway-platform",
+    "contrast": "suburban-train",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "traffic-bed",
+    "name": "街头汽车驶过",
+    "en": "Passing Cars on a Street",
+    "mood": "忙碌",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "柔和",
+    "space": "户外",
+    "tags": [
+      "路边",
+      "过车",
+      "距离"
+    ],
+    "listen": "跟着一辆车由近到远，轮胎的沙声和发动机的低鸣哪个先消失？",
+    "ideas": [
+      "用两车之间的空隙安排台词起点。",
+      "把两条错开半次过车的时间，拼出密度更高的路口。"
+    ],
+    "reference": "street-traffic",
+    "contrast": "passing-traffic",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "diesel-street",
+    "name": "街边柴油车",
+    "en": "Diesel Street",
+    "mood": "沉重",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "低沉",
+    "space": "户外",
+    "tags": [
+      "发动机",
+      "卡车",
+      "怠速"
+    ],
+    "listen": "听低频的抖动，哪一台发动机更像在原地等候？",
+    "ideas": [
+      "让柴油机的脉动替代低音的连续重复音。",
+      "削去两条的高频再切换，判断能否仅凭振动辨认车型。"
+    ],
+    "reference": "engine-idle",
+    "contrast": "parked-truck",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "old-church-bell",
+    "name": "古教堂钟响",
+    "en": "Old Church Bell",
+    "mood": "空旷",
+    "form": "间歇",
+    "use": "空间塑造",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "教堂",
+      "高处",
+      "远近"
+    ],
+    "listen": "两种金属声敲响以后，哪一条的余音更容易和下一声叠起来？",
+    "ideas": [
+      "等钟声衰减后再进低音乐器，留住建筑的体量。",
+      "截下两段尾声交替播放，尝试只用余响区分近处和远处。"
+    ],
+    "reference": "tram-bell",
+    "contrast": "balcony-chime",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "parking-alarm",
+    "name": "停车楼警报",
+    "en": "Parking Alarm",
+    "mood": "警觉",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "尖锐",
+    "space": "封闭",
+    "tags": [
+      "警报",
+      "警示",
+      "重复"
+    ],
+    "listen": "两次警报之间，哪一段留给其他声音的时间更短？",
+    "ideas": [
+      "用停车楼里警报的停顿放入一次关门声。",
+      "只取一个周期，轮流放在偶数拍，比较对旋律的遮挡。"
+    ],
+    "reference": "error-buzz",
+    "contrast": "facility-siren",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "street-to-room",
+    "name": "从街上关门进屋",
+    "en": "Closing the Door on Street Noise",
+    "mood": "孤独",
+    "form": "起伏",
+    "use": "转场",
+    "texture": "闷厚",
+    "space": "室内",
+    "tags": [
+      "隔音",
+      "街道",
+      "路面"
+    ],
+    "listen": "门合上和湿路上的车驶远，哪种变化更快地带走高频？",
+    "ideas": [
+      "在关门瞬间切去整条街道底声。",
+      "从湿路过车接到关门进屋，把响度下降和高频消失分两步完成。"
+    ],
+    "reference": "street-traffic",
+    "contrast": "wet-road",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "crowd-cheers",
+    "name": "人群喝彩鼓掌",
+    "en": "Crowd Cheers",
+    "mood": "热闹",
+    "form": "起伏",
+    "use": "冲击",
+    "texture": "宽厚",
+    "space": "室内",
+    "tags": [
+      "欢呼",
+      "运动",
+      "落点"
+    ],
+    "listen": "掌声欢呼和滑板触地，听感上的最强拍分别落在哪里？",
+    "ideas": [
+      "让喝彩稍晚于动作顶点，交代观众的反应。",
+      "移动欢呼的起点，试出落地与观众反应间最自然的间隔。"
+    ],
+    "reference": "sports-crowd",
+    "contrast": "street-skater",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "passing-traffic",
+    "name": "街道过车",
+    "en": "Passing Traffic",
+    "mood": "忙碌",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "粗糙",
+    "space": "户外",
+    "tags": [
+      "路边",
+      "过车",
+      "距离"
+    ],
+    "listen": "跟着一辆车由近到远，轮胎的沙声和发动机的低鸣哪个先消失？",
+    "ideas": [
+      "让最近的一次经过遮住画面剪切。",
+      "把两条错开半次过车的时间，拼出密度更高的路口。"
+    ],
+    "reference": "street-traffic",
+    "contrast": "traffic-bed",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "emergency-siren",
+    "name": "模拟警笛",
+    "en": "Emergency Siren",
+    "mood": "警觉",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "尖锐",
+    "space": "远场",
+    "tags": [
+      "警笛",
+      "警示",
+      "交通"
+    ],
+    "listen": "一段音高在变，一段在重复，哪段让你觉得声源正在靠近？",
+    "ideas": [
+      "用小音量的警笛让安静街景产生悬念。",
+      "在没有车辆画面的情况下轮换两条，判断运动感来自音高还是频率。"
+    ],
+    "reference": "street-traffic",
+    "contrast": "crossing-signal",
+    "source": "cc0",
+    "kind": "合成",
+    "method": "这段警笛用 Pure Data 程序生成。只靠上扬与下降的音高，就能在没有车辆的情况下暗示移动。"
+  },
+  {
+    "slug": "sparse-applause",
+    "name": "稀落掌声",
+    "en": "Sparse Applause",
+    "mood": "诙谐",
+    "form": "间歇",
+    "use": "氛围铺底",
+    "texture": "清脆",
+    "space": "室内",
+    "tags": [
+      "群众",
+      "拍手",
+      "密度"
+    ],
+    "listen": "从哪一刻开始，你听不清单独一双手的落点？",
+    "ideas": [
+      "在发言结束后留半拍，接稀疏掌声制造迟疑。",
+      "用同一段舞台画面试两种掌声，听观众态度如何改变。"
+    ],
+    "reference": "sports-crowd",
+    "contrast": "indoor-applause",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "traffic-bus",
+    "name": "车流里的巴士",
+    "en": "Bus in Traffic",
+    "mood": "忙碌",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "低沉",
+    "space": "户外",
+    "tags": [
+      "公交",
+      "车流",
+      "前景"
+    ],
+    "listen": "在哪个瞬间，你能从连续的车流里单独认出一种交通工具？",
+    "ideas": [
+      "把巴士经过的低频隆起当作四小节的换气。",
+      "把不同车辆最清楚的瞬间对齐，试听哪一个更能穿过伴奏。"
+    ],
+    "reference": "street-traffic",
+    "contrast": "city-bike",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "three-oclock",
+    "name": "三点报时",
+    "en": "Clock Striking Three",
+    "mood": "怀旧",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "圆润",
+    "space": "户外",
+    "tags": [
+      "报时",
+      "城市",
+      "信号"
+    ],
+    "listen": "有规律的报时和堵车中的鸣笛怎样改变你对时间的感受？",
+    "ideas": [
+      "用最后一下钟声划开午后的新章节。",
+      "分别保留三次发声，尝试把城市信号排成一问一答。"
+    ],
+    "reference": "tram-bell",
+    "contrast": "jammed-horn",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "chile-street",
+    "name": "智利街巷犬吠",
+    "en": "Dogs Barking on a Chilean Street",
+    "mood": "警觉",
+    "form": "间歇",
+    "use": "空间塑造",
+    "texture": "沙哑",
+    "space": "户外",
+    "tags": [
+      "巷子",
+      "住宅区",
+      "远近"
+    ],
+    "listen": "抬高音量时，连续的嗡声和忽然传来的几声犬吠分别把注意力引向哪里？",
+    "ideas": [
+      "把犬吠留在段落之间，让夜色里还有远处的生活。",
+      "在同一片街道底声上轮换两条，比较一串叫声和一条长音占用的空间。"
+    ],
+    "reference": "street-traffic",
+    "contrast": "model-helicopter",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "suburban-train",
+    "name": "市郊列车",
+    "en": "Suburban Train",
+    "mood": "怀旧",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "低沉",
+    "space": "户外",
+    "tags": [
+      "车站",
+      "通勤",
+      "远近"
+    ],
+    "listen": "先忽略车轮，哪段背景里还能听到更多互相覆盖的小动作？",
+    "ideas": [
+      "把列车降到很远，让郊外画面和车站形成距离。",
+      "让站内底声在列车经过时淡出，做一次从站台到窗外的转场。"
+    ],
+    "reference": "subway-platform",
+    "contrast": "victoria-station",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "highway",
+    "name": "高速路车流",
+    "en": "Highway Traffic",
+    "mood": "忙碌",
+    "form": "连续",
+    "use": "转场",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "高速",
+      "公路",
+      "风声"
+    ],
+    "listen": "哪一段能听出连续车流，哪一段有单个明确的最高点？",
+    "ideas": [
+      "让高速路持续的噪声托住夜间远景。",
+      "先铺车流，再推高列车经过的一次起伏，做由远景到近景的切换。"
+    ],
+    "reference": "train-wheels",
+    "contrast": "platform-express",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "jammed-horn",
+    "name": "堵车鸣笛",
+    "en": "Horn in a Traffic Jam",
+    "mood": "急促",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "尖锐",
+    "space": "户外",
+    "tags": [
+      "喇叭",
+      "城市",
+      "信号"
+    ],
+    "listen": "有规律的报时和堵车中的鸣笛怎样改变你对时间的感受？",
+    "ideas": [
+      "在鼓点之间插一声短笛，打断匀速的步行节奏。",
+      "分别保留三次发声，尝试把城市信号排成一问一答。"
+    ],
+    "reference": "tram-bell",
+    "contrast": "three-oclock",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "parked-truck",
+    "name": "路边卡车",
+    "en": "Parked Truck",
+    "mood": "沉重",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "低沉",
+    "space": "户外",
+    "tags": [
+      "发动机",
+      "卡车",
+      "怠速"
+    ],
+    "listen": "听低频的抖动，哪一台发动机更像在原地等候？",
+    "ideas": [
+      "以路边卡车做固定参照，衬出另外一辆车经过的速度。",
+      "削去两条的高频再切换，判断能否仅凭振动辨认车型。"
+    ],
+    "reference": "engine-idle",
+    "contrast": "diesel-street",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "facility-siren",
+    "name": "厂区警铃",
+    "en": "Facility Siren",
+    "mood": "警觉",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "尖锐",
+    "space": "户外",
+    "tags": [
+      "警报",
+      "警示",
+      "重复"
+    ],
+    "listen": "两次警报之间，哪一段留给其他声音的时间更短？",
+    "ideas": [
+      "把厂区警铃压到远处，让节奏带一点紧迫感。",
+      "只取一个周期，轮流放在偶数拍，比较对旋律的遮挡。"
+    ],
+    "reference": "error-buzz",
+    "contrast": "parking-alarm",
+    "source": "cc0",
+    "kind": "设计",
+    "method": "从机械声中截一小段，做镶边处理，升高音高再重复并加入混响。听原本的机械脉动怎样变成警铃。"
+  },
+  {
+    "slug": "street-skater",
+    "name": "街头滑板落地",
+    "en": "Street Skater",
+    "mood": "利落",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "坚硬",
+    "space": "户外",
+    "tags": [
+      "滑板",
+      "运动",
+      "落点"
+    ],
+    "listen": "掌声欢呼和滑板触地，听感上的最强拍分别落在哪里？",
+    "ideas": [
+      "把板尾触地对齐画面中的落脚。",
+      "移动欢呼的起点，试出落地与观众反应间最自然的间隔。"
+    ],
+    "reference": "sports-crowd",
+    "contrast": "crowd-cheers",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "wet-road",
+    "name": "雨后路面过车",
+    "en": "Cars Passing on Wet Asphalt",
+    "mood": "孤独",
+    "form": "起伏",
+    "use": "转场",
+    "texture": "水润",
+    "space": "户外",
+    "tags": [
+      "湿地",
+      "街道",
+      "路面"
+    ],
+    "listen": "门合上和湿路上的车驶远，哪种变化更快地带走高频？",
+    "ideas": [
+      "用湿地轮胎的尾音引向下一幕的雨声。",
+      "从湿路过车接到关门进屋，把响度下降和高频消失分两步完成。"
+    ],
+    "reference": "street-traffic",
+    "contrast": "street-to-room",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "city-bike",
+    "name": "车流中的单车",
+    "en": "Bicycle in City Traffic",
+    "mood": "轻快",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "清脆",
+    "space": "户外",
+    "tags": [
+      "自行车",
+      "车流",
+      "前景"
+    ],
+    "listen": "在哪个瞬间，你能从连续的车流里单独认出一种交通工具？",
+    "ideas": [
+      "在密集街声上保留单车最清楚的一小段。",
+      "把不同车辆最清楚的瞬间对齐，试听哪一个更能穿过伴奏。"
+    ],
+    "reference": "street-traffic",
+    "contrast": "traffic-bus",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "barcelona-traffic",
+    "name": "巴塞罗那街声",
+    "en": "Barcelona Street Traffic",
+    "mood": "热闹",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "粗糙",
+    "space": "户外",
+    "tags": [
+      "巴塞罗那",
+      "地点",
+      "街景"
+    ],
+    "listen": "任选五秒，试着分别数清远处的车声和近处的信号声。",
+    "ideas": [
+      "把街声中比较平稳的部分放在旅行开场。",
+      "给两段街景配上同样的步行速度，比较拥挤感来自哪些声部。"
+    ],
+    "reference": "market-hall",
+    "contrast": "mumbai-traffic",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "moscow-metro",
+    "name": "莫斯科站台",
+    "en": "Moscow Metro Platform",
+    "mood": "忙碌",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "金属",
+    "space": "封闭",
+    "tags": [
+      "地下",
+      "铁路",
+      "站台"
+    ],
+    "listen": "列车和环境声之间的空隙里，能听出哪一座站台比较深吗？",
+    "ideas": [
+      "保留站台金属反射，作为换乘段落的背景。",
+      "在同一句旁白下轮换两条，找出最需要削减的共鸣频段。"
+    ],
+    "reference": "subway-platform",
+    "contrast": "metro-platform",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "platform-express",
+    "name": "站台旁飞驰的列车",
+    "en": "Platform Express",
+    "mood": "震撼",
+    "form": "起伏",
+    "use": "转场",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "高速",
+      "列车",
+      "风声"
+    ],
+    "listen": "哪一段能听出连续车流，哪一段有单个明确的最高点？",
+    "ideas": [
+      "用列车越过站台最响的一瞬盖住切点。",
+      "先铺车流，再推高列车经过的一次起伏，做由远景到近景的切换。"
+    ],
+    "reference": "train-wheels",
+    "contrast": "highway",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "rail-underpass",
+    "name": "铁路下穿通道",
+    "en": "Rail Underpass",
+    "mood": "空旷",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "空心",
+    "space": "封闭",
+    "tags": [
+      "混响",
+      "通道",
+      "回声"
+    ],
+    "listen": "一声拍掌和一辆车穿过时，哪一个更容易暴露墙面的距离？",
+    "ideas": [
+      "将通道共鸣接到列车底声，提示镜头来到桥下。",
+      "把两个声源各自停下后的部分接在一起，比较反射声消退的速度。"
+    ],
+    "reference": "hallway",
+    "contrast": "echo-clap",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "mumbai-traffic",
+    "name": "孟买街头",
+    "en": "Mumbai Street Traffic",
+    "mood": "热闹",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "细密",
+    "space": "户外",
+    "tags": [
+      "孟买",
+      "地点",
+      "街景"
+    ],
+    "listen": "任选五秒，试着分别数清远处的车声和近处的信号声。",
+    "ideas": [
+      "保留几次有辨识度的鸣响作为街角记号。",
+      "给两段街景配上同样的步行速度，比较拥挤感来自哪些声部。"
+    ],
+    "reference": "market-hall",
+    "contrast": "barcelona-traffic",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "crossing-signal",
+    "name": "道口警铃",
+    "en": "Crossing Signal",
+    "mood": "警觉",
+    "form": "脉冲",
+    "use": "空间塑造",
+    "texture": "金属",
+    "space": "远场",
+    "tags": [
+      "道口",
+      "警示",
+      "交通"
+    ],
+    "listen": "一段音高在变，一段在重复，哪段让你觉得声源正在靠近？",
+    "ideas": [
+      "让道口的警铃先响两次，再引出车轮。",
+      "在没有车辆画面的情况下轮换两条，判断运动感来自音高还是频率。"
+    ],
+    "reference": "street-traffic",
+    "contrast": "emergency-siren",
+    "source": "cc0",
+    "kind": "录音"
+  }
+]

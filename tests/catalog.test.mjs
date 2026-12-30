@@ -1,3 +1,14 @@
+import { dirname, join } from "node:path";
+import { readdirSync } from "node:fs";
+import { drills } from "../src/practice/catalog.js";
+import { questions } from "../src/practice/questions.js";
+import { elements, families } from "../src/elements/catalog.js";
+import { sounds, canUse } from "../src/sounds/catalog.js";
+import { collections } from "../src/sounds/collections.js";
+import { pieces } from "../src/studio/dissection/pieces.js";
+import { maxBars, maxSections } from "../src/song/model.js";
+import { goals } from "../src/space/paths.js";
+import { topicBySlug } from "../src/sounds/topics.js";
 import { readFileSync, existsSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -35,16 +46,6 @@ test("README 栏目名、数量和文档链接跟随目录", () => {
     rows.map((row) => [row[1], Number(row[2])]),
     groups.map((g, i) => [g, inGroup(i).length]),
   );
-  for (const [, path] of readme.matchAll(/\]\(\.\/([^)]+)\)/g))
-    assert.ok(existsSync(path), path);
-  const checklist = read("docs/验收.md");
-  const links = [...checklist.matchAll(/5186(\/[^)\s]*)\)/g)].map((m) => m[1]);
-  assert.ok(links.includes("/studio/sequencer"));
-  assert.ok(links.includes("/genre-lab/arrangements"));
-  assert.ok(links.includes("/library"));
-  for (const [, path] of readme.matchAll(/music-lab\.wangruofeng007\.com(\/[^"]*)"/g))
-    links.push(path);
-  for (const path of links) assert.notEqual(idForPath(path), undefined, path);
   const ledger = read("docs/素材与谱例.md");
   assert.ok(ledger.includes(`${Object.keys(compass).length} 件具有参考音域`));
   for (const [i, row] of classical.entries()) {
@@ -55,6 +56,89 @@ test("README 栏目名、数量和文档链接跟随目录", () => {
     assert.ok(row[1].match(/\b1[789]\d{2}\b/), "应标明早期版本");
   }
 });
+test("六期入口、素材与配方统计跟随实际目录", () => {
+  const readme = read("README.md");
+  const questionsCount = drills.flatMap((d) =>
+    [0, 1, 2].flatMap((level) => questions(d.slug, level)),
+  ).length;
+  const categories = new Set(sounds.map((s) => s.category));
+  for (const phrase of [
+    `${pieces.length} 首原创教学小曲`,
+    `${families.length} 类、${elements.length} 条配方`,
+    `${drills.length} 项听写、听辨与视唱练习共有 ${questionsCount} 个题位`,
+    `${goals.length} 条路径各有 5 步`,
+    `${categories.size} 类、${sounds.length} 条声音`,
+    `每类 ${sounds.length / categories.size} 条`,
+    `可创作的 ${sounds.filter((s) => canUse(s, "project")).length} 条声音`,
+    `${collections.length} 个场景`,
+    `最多 ${maxSections} 段、${maxBars} 小节`,
+  ])
+    assert.ok(readme.includes(phrase), phrase);
+  assert.ok(goals.every(([, steps]) => steps.length === 5));
+  for (const pattern of [
+    "/studio/sequencer",
+    "/genre-lab/arrangements",
+    "/dissection",
+    "/elements",
+    "/ear-training",
+    "/challenges",
+    "/studio/recorder",
+    "/studio/arranger",
+    "/library",
+  ]) {
+    assert.ok(
+      readme.includes("https://music-lab.wangruofeng007.com" + pattern),
+      pattern,
+    );
+  }
+});
+
+test("README、项目指引和所有中文文档的本地资源、站内路径与章节锚点有效", () => {
+  const files = [
+    "README.md",
+    "AGENTS.md",
+    ...readdirSync("docs")
+      .filter((n) => n.endsWith(".md"))
+      .map((n) => "docs/" + n),
+  ];
+  for (const file of files) {
+    const source = read(file);
+    const links = [
+      ...source.matchAll(
+        /\]\(([^)\s]+)\)|(?:href|src)="([^"]+)"|<(https?:\/\/[^> ]+)>/g,
+      ),
+    ];
+    for (const match of links) {
+      const raw = match[1] ?? match[2] ?? match[3];
+      const context = file + " → " + raw;
+      if (/^https?:/.test(raw)) {
+        const link = new URL(raw);
+        if (
+          !["127.0.0.1", "music-lab.wangruofeng007.com"].includes(link.hostname)
+        )
+          continue;
+        assert.notEqual(idForPath(link.pathname), undefined, context);
+        if (link.searchParams.has("topic"))
+          assert.ok(topicBySlug.has(link.searchParams.get("topic")), context);
+        if (file === "README.md" && link.hostname === "127.0.0.1")
+          assert.equal(link.pathname, "/", context);
+      } else if (raw.startsWith(".") || raw.startsWith("#")) {
+        const [part, fragment] = raw.split("#");
+        const dest = part
+          ? join(dirname(file), decodeURIComponent(part))
+          : file;
+        assert.ok(existsSync(dest), context);
+        if (fragment) {
+          const headings = [...read(dest).matchAll(/^#{1,6} (.+)$/gm)].map(
+            ([, heading]) => heading.trim().toLowerCase().replaceAll(" ", "-"),
+          );
+          assert.ok(headings.includes(decodeURIComponent(fragment)), context);
+        }
+      }
+    }
+  }
+});
+
 test("15 张基础图、中央 C 的位置和高八度记号", () => {
   assert.deepEqual(diagramNotes(1), [57, 59, 60, 62, 64]);
   assert.deepEqual(diagramNotes(5), [60, 61, 62]);

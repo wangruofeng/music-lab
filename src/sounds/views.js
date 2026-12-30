@@ -1,3 +1,12 @@
+import {addPin,pin} from "../elements/boards.js";
+import { topics, topicBySlug } from "./topics.js";
+import { makeClip } from "./clips.js";
+import { carry } from "../studio/transfer.js";
+import { bindMaterial, materialActions } from "./actions.js";
+import notes from "./notes.json" with { type: "json" };
+import { collections } from "./collections.js";
+import { waveform, waveformBars } from "./waveform.js";
+import { comparePath, suggestions, alternative } from "./explore.js";
 import waves from "./waves.json" with { type: "json" };
 import { pathFor } from "../routes.js";
 import { keywords, searchSounds } from "../search.js";
@@ -5,31 +14,22 @@ import { selectControl, escapeHtml as esc } from "../select-control.js";
 import { previewButton } from "../studio/card-audio.js";
 import { icon, time, pick } from "../studio/ui.js";
 import { categories } from "./categories.js";
-import { sounds, sources, soundIcon } from "./catalog.js";
+import { sounds, sources, soundIcon, canUse, soundById } from "./catalog.js";
 import { favorites, listened, toggleFavorite } from "./shelf.js";
 import "./sounds.css";
 
 function favorite(s) {
   return `<button data-save="${s.id}" aria-label="收藏${s.name}" title="收藏${s.name}" aria-pressed="${favorites.has(s.id)}">${icon("bookmark")}</button>`;
 }
-function waveform(s) {
-  const bars = waves[s.slug].wave
-    .map((v, i) => {
-      const h = Math.max(4, v);
-      return `M${i * 3 + 1} ${50 - h / 2}v${h}`;
-    })
-    .join("");
-  const svg = `<svg viewBox="0 0 384 100" preserveAspectRatio="none" aria-hidden="true"><path d="${bars}" stroke="currentColor" stroke-width="2" /></svg>`;
-  return `<div class="soundWave">${svg}${svg}<input data-seek type="range" aria-label="${s.name}播放位置（秒）" value="0" min="0" max="${waves[s.slug].duration}" step="0.01"></div>`;
-}
-function row(s, detail = false) {
+function row(s, detail = false, defer = false) {
   const { name, color } = categories[s.category];
-  const title = `<strong>${s.name}</strong><small lang="en">${s.en}</small>`;
+  const title = `<strong>${s.name}</strong><small lang="en">${s.en}</small><small class="soundKind">${s.kind} · ${sources[s.source].usage}</small>`;
+  const length = waves[s.slug].duration;
   return `<div class="soundRow" data-sound="${s.id}" style="--tone:${color}">
     ${previewButton(s)}
     ${detail ? "" : `<a class="soundName" title="查看${s.name}的听辨提示与用法" href="${pathFor(s.id)}">${title}</a>`}
-    ${waveform(s)}
-    <span class="soundTime">${time(Math.round(waves[s.slug].duration))}</span>
+    ${waveform(s, waves[s.slug], s.name, defer)}
+    <span class="soundTime">${length < 1 ? length.toFixed(2) + "s" : time(Math.round(length))}</span>
     ${detail ? "" : `<div class="soundType">${soundIcon(s.category)}${name}</div><div class="soundTags">${s.mood} · ${s.form}<small>${s.use}</small></div>`}
     <div class="soundActions"><button data-loop aria-label="循环${s.name}" title="循环试听" aria-pressed="false">${icon("repeat")}</button>${favorite(s)}</div>
   </div>`;
@@ -39,7 +39,27 @@ const sortTabs = [
   ["saved", "我的收藏"],
   ["recent", "最近试听"],
 ];
-const filters = { mood: "情绪", form: "形态", use: "用途" };
+const filters = {
+  mood: "情绪",
+  form: "形态",
+  use: "用途",
+  kind: "制作方式",
+  texture: "质感",
+  space: "空间",
+};
+const access = [
+  ["", "全部使用范围"],
+  ["create", "可创作"],
+  ["by", "需署名 CC BY"],
+  ["original", "可下载原件"],
+  ["reference", "仅供试听"],
+];
+const eligible = {
+  create: (s) => canUse(s, "edit"),
+  by: (s) => s.source === "by",
+  original: (s) => canUse(s, "original"),
+  reference: (s) => !canUse(s, "edit"),
+};
 const lengths = [
   ["", "全部时长"],
   ["short", "5 秒以内"],
@@ -57,6 +77,14 @@ function query() {
         sortTabs.map(([key]) => key),
       ) || "all",
     q: (params.get("q") || "").slice(0, 100),
+    topic: choices(
+      "topic",
+      topics.map((t) => t.slug),
+    ),
+    access: choices(
+      "access",
+      access.map(([v]) => v),
+    ),
     category: choices("category", Object.keys(categories)),
     length: choices(
       "length",
@@ -80,10 +108,13 @@ function matching(state) {
       : state.tab === "recent"
         ? listened
         : null;
+  const topic = topicBySlug.get(state.topic);
   const results = searchSounds(keywords(state.q))
     .map((r) => r.item)
     .filter((s) => {
       if (order && !order.includes(s.id)) return false;
+      if (topic && !topic.ids.includes(s.id)) return false;
+      if (state.access && !eligible[state.access](s)) return false;
       if (state.category && s.category !== state.category) return false;
       if (Object.keys(filters).some((k) => state[k] && s[k] !== state[k]))
         return false;
@@ -95,17 +126,59 @@ function matching(state) {
             : "long";
       return !state.length || state.length === length;
     });
+  if (topic && !order && !state.q)
+    results.sort((a, b) => topic.ids.indexOf(a.id) - topic.ids.indexOf(b.id));
   if (order && !state.q)
     results.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   return results;
 }
+function topicGuide(topic) {
+  if (!topic) return "";
+  const [a, b] = topic.ids;
+  return `<p>${topic.task}</p><div class="topicActions">
+    <a class="studyLink" href="${comparePath(a, b)}">对照试听 ${icon("next")}</a>
+    ${topic.effect ? "<button data-demo>试试酒杯混响</button>" : `<a class="studyLink" href="${pathFor(topic.next[0])}">${topic.next[1]}</a>`}
+  </div>`;
+}
+
 function browse(page, stop) {
   let state = query();
+  // 只在波形接近可视区时生成 SVG。整张列表仍可被查找、键盘和历史滚动定位。
+  const observer =
+    typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver(
+          (entries) => {
+            for (const { target, isIntersecting } of entries)
+              if (isIntersecting && target.dataset.bars && target.isConnected) {
+                target.insertAdjacentHTML(
+                  "afterbegin",
+                  waveformBars(waves[target.dataset.bars]),
+                );
+                delete target.dataset.bars;
+                observer.unobserve(target);
+              }
+          },
+          { rootMargin: "500px 0px" },
+        )
+      : null;
   const select = (key, choices, label) =>
     selectControl(choices, { value: state[key], name: key, label });
+  const filter = (k) =>
+    select(
+      k,
+      [
+        ["", "全部" + filters[k]],
+        ...[...new Set(sounds.map((s) => s[k]))].map((v) => [v, v]),
+      ],
+      filters[k],
+    );
   page.innerHTML = `<div class="soundLibrary">
-   <div class="soundHeading"><h1>声音图鉴</h1><button data-random><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>随机试听</button></div>
-   <div class="soundTabs">${sortTabs.map(([key, title]) => `<button data-tab="${key}">${title}</button>`).join("")}</div>
+   <div class="soundHeading"><h1>声音图鉴</h1><a class="studyLink compareLink" href="${pathFor("collections")}">灵感案例</a><a class="studyLink" href="${pathFor("sound-compare")}">声音对比</a><button data-random><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>随机试听</button></div>
+   <div class="soundTabs">${sortTabs.map(([key, title]) => `<button data-tab="${key}">${title}</button>`).join("")}<button data-topics aria-controls="sound-topics" aria-expanded="false">${icon("grid")} 灵感专题</button></div>
+   <div class="topicShelf" id="sound-topics" hidden>
+    <div class="topicChoices">${topics.map((t) => `<button data-topic="${t.slug}">${t.name}</button>`).join("")}</div>
+    <div class="topicGuide"></div>
+   </div>
    <div class="soundCategories">${Object.entries(categories)
      .map(
        ([key, c]) =>
@@ -114,28 +187,37 @@ function browse(page, stop) {
      .join("")}</div>
    <div class="soundFilters">
     <label>${icon("search")}<input aria-label="搜索声音" type="search" maxlength="100" placeholder="搜索声音、场景、质感…" value="${esc(state.q)}"></label>
-    ${Object.entries(filters)
-      .map(([k, label]) =>
-        select(
-          k,
-          [
-            ["", "全部" + label],
-            ...[...new Set(sounds.map((s) => s[k]))].map((v) => [v, v]),
-          ],
-          label,
-        ),
-      )
-      .join("")}
-    ${select("length", lengths, "时长")}
+    ${select("access", access, "使用范围")}${filter("kind")}${filter("mood")}${filter("use")}
+    <details class="soundMore"${state.form || state.texture || state.space || state.length ? " open" : ""}>
+      <summary>更多筛选<span></span></summary>
+      <div>${filter("texture")}${filter("space")}${filter("form")}${select("length", lengths, "时长")}</div>
+    </details>
    </div>
    <div class="soundSummary"><span role="status"></span><small>点名称看用法，点波形试听</small><button data-clear>清除筛选</button></div>
    <div class="soundResults"></div></div>`;
   const list = page.querySelector(".soundResults");
   const input = page.querySelector("input");
   const random = page.querySelector("[data-random]");
+  const topicToggle = page.querySelector("[data-topics]");
+  let expanded = !!state.topic;
+  function drawTopic() {
+    const topic = topicBySlug.get(state.topic);
+    topicToggle.ariaExpanded = String(expanded);
+    topicToggle.ariaPressed = String(!!topic);
+    const shelf = page.querySelector(".topicShelf");
+    shelf.hidden = !expanded;
+    shelf.querySelector(".topicGuide").innerHTML = topicGuide(topic);
+    shelf
+      .querySelectorAll("[data-topic]")
+      .forEach(
+        (b) => (b.ariaPressed = String(b.dataset.topic === state.topic)),
+      );
+    topicToggle.innerHTML = icon("grid") + " " + (topic?.name ?? "灵感专题");
+  }
   function draw() {
     stop();
     const rows = matching(state);
+    drawTopic();
     const params = new URLSearchParams();
     for (const [k, v] of Object.entries(state))
       if (v && !(k === "tab" && v === "all")) params.set(k, v);
@@ -152,11 +234,28 @@ function browse(page, stop) {
     page.querySelector("[data-clear]").hidden = !filtered;
     page.querySelector("[role=status]").textContent = rows.length + " 条声音";
     random.disabled = !rows.length;
+    const extra = ["texture", "space", "form", "length"]
+      .map((k) =>
+        state[k]
+          ? page.querySelector('select[name="' + k + '"] option:checked')
+              ?.textContent
+          : "",
+      )
+      .filter(Boolean);
+    page.querySelector(".soundMore summary span").textContent = extra.length
+      ? " · " + extra.join("、")
+      : " · 质感、空间、形态、时长";
+    observer?.disconnect();
     list.innerHTML = rows.length
-      ? rows.map((s) => row(s)).join("")
+      ? rows.map((s, i) => row(s, false, !!observer && i >= 12)).join("")
       : `<p>${filtered ? "没找到匹配的声音，试试减少筛选条件。" : state.tab === "saved" ? "还没有收藏，点声音右侧的书签即可收藏。" : "试听后，最近听过的声音会出现在这里。"}</p><button data-all>浏览全部声音</button>`;
+    if (observer)
+      list
+        .querySelectorAll("[data-bars]")
+        .forEach((node) => observer.observe(node));
   }
   function reset(tab) {
+    expanded = false;
     state = { tab, q: "", category: "" };
     input.value = "";
     for (const el of page.querySelectorAll("select")) el.value = "";
@@ -181,7 +280,23 @@ function browse(page, stop) {
   page.querySelector(".soundLibrary").onclick = (e) => {
     const button = e.target.closest("button");
     if (!button) return;
-    const { tab, category, save } = button.dataset;
+    const { tab, category, save, topic } = button.dataset;
+    if (button === topicToggle) {
+      expanded = !expanded;
+      drawTopic();
+      return;
+    }
+    if (topic) {
+      state.topic = state.topic === topic ? "" : topic;
+      draw();
+      return;
+    }
+    if (button.hasAttribute("data-demo")) {
+      const t = topicBySlug.get(state.topic);
+      if (t?.effect)
+        carry("11-3", makeClip(soundById.get(t.ids[0]), { effect: t.effect }));
+      return;
+    }
     if (tab) reset(tab);
     if (category) {
       state.category = state.category === category ? "" : category;
@@ -200,22 +315,44 @@ function browse(page, stop) {
     }
   };
   draw();
+  return () => observer?.disconnect();
+}
+function recommendations(s) {
+  const { similar, pairings } = suggestions(s);
+  const list = (title, rows) =>
+    `<h2>${title}</h2><div class="soundSuggestions">${rows
+      .map(
+        ({ item, reason }) =>
+          `<div>${previewButton(item)}<div><a href="${pathFor(item.id)}">${item.name}</a><small>${reason}</small></div>
+      ${item.g === 5 ? `<a class="studyLink" href="${pathFor(item.id)}">看曲风</a>` : `<a class="studyLink" href="${comparePath(s.id, item.id)}">对比</a>`}</div>`,
+      )
+      .join("")}</div>`;
+  return list("相似声音", similar) + list("适合搭配的曲风", pairings);
 }
 function detail(page, s) {
   const i = sounds.indexOf(s),
     prev = sounds.at(i - 1),
     next = sounds[(i + 1) % sounds.length];
   const category = categories[s.category].name;
+  const { listen, ideas, method } = notes[s.slug];
+  const other = canUse(s, "edit") ? null : alternative(s);
+  const scenes = collections.filter((c) => c.layers.some((l) => l.id === s.id));
   page.innerHTML = `<div class="soundDetail">
-   <div class="soundCrumbs"><a href="/sounds">声音图鉴</a> / <a href="/sounds?category=${s.category}">${category}</a></div>
+   <div class="soundCrumbs"><a href="/sounds">声音图鉴</a> / <a href="/sounds?category=${s.category}">${category}</a><a class="studyLink compareLink" href="${comparePath(s.id)}">加入对比</a></div>
    <h1>${s.name}</h1><small lang="en">${s.en}</small>
    ${row(s, true)}
-   <div class="soundDescriptors">${[s.mood, s.form, s.use, ...s.tags].map((t) => `<a href="/sounds?q=${encodeURIComponent(t)}">${t}</a>`).join("")}</div>
-   <h2>听什么</h2><p>${s.listen}</p>
-   <h2>试着这样用</h2><ul>${s.ideas.map((v) => `<li>${v}</li>`).join("")}</ul>
-   <details><summary>素材来源</summary><p>${sources[s.source]}</p></details>
+   <div class="soundDescriptors">${[...new Set([s.mood, s.form, s.use, s.texture, s.space, ...s.tags])].map((t) => `<a href="/sounds?q=${encodeURIComponent(t)}">${t}</a>`).join("")}</div>
+   ${materialActions(s, other)}
+   <div class="tools"><button data-pin>加入灵感板</button><a class="studyLink" href="/boards">查看灵感板</a></div>
+   <h2>听什么</h2><p>${listen}${s.contrast ? ` <a class="soundPair" href="${comparePath(s.id, "sound:" + s.contrast)}">对照试听${icon("next")}</a>` : ""}</p>
+   ${method ? `<h2>声音怎么做出来的</h2><p>${esc(method)}</p>` : ""}
+   <h2>试着这样用</h2><ul>${ideas.map((v) => `<li>${v}</li>`).join("")}</ul>
+   ${scenes.length ? `<h2>在哪些场景里能听到</h2><div class="soundDescriptors">${scenes.map((c) => `<a href="${pathFor(c.id)}">${c.name} ${icon("next")}</a>`).join("")}</div>` : ""}
+   ${recommendations(s)}
    <footer><a rel="prev" href="${pathFor(prev.id)}">${icon("back")} ${prev.name}</a><a rel="next" href="${pathFor(next.id)}">${next.name} ${icon("next")}</a></footer>
   </div>`;
+  page.querySelector("[data-pin]").onclick=e=>addPin(pin(s.id),e.currentTarget);
+  bindMaterial(page, s);
 }
 export function renderSounds(page, sound, stop) {
   let lastPreview;
@@ -231,8 +368,7 @@ export function renderSounds(page, sound, stop) {
     },
     true,
   );
-  if (sound) detail(page, sound);
-  else browse(page, stop);
+  const dispose = sound ? detail(page, sound) : browse(page, stop);
   function shortcut(e) {
     if (
       e.defaultPrevented ||
@@ -269,5 +405,8 @@ export function renderSounds(page, sound, stop) {
     b.scrollIntoView({ block: "nearest" });
   }
   document.addEventListener("keydown", shortcut);
-  return () => document.removeEventListener("keydown", shortcut);
+  return () => {
+    dispose?.();
+    document.removeEventListener("keydown", shortcut);
+  };
 }

@@ -30,7 +30,7 @@ import {
 } from "../src/studio/dsp.js";
 import { staffNote } from "../src/studio/keys.js";
 test("目录、链接、旧编号和课程引用", () => {
-  assert.equal(groups.length, 16);
+  assert.equal(groups.length, 18);
   assert.equal(items.length, byId.size);
   assert.equal(inGroup(5).length, 80);
   for (const item of items) {

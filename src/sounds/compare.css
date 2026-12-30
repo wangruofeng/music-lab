@@ -1,0 +1,327 @@
+.abCompare {
+  max-width: 1000px;
+  margin: auto;
+}
+.abBack,
+.abTitle,
+.abMeta,
+.abTransport,
+.abPanel label,
+.abPresets,
+.abControls,
+.abPanel h2 a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.abBack {
+  width: fit-content;
+  color: var(--sub);
+  font-size: 14px;
+}
+.abBack:hover,
+.abPanel h2 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.abTitle {
+  justify-content: space-between;
+  margin: 14px 0 18px;
+}
+.abTitle h1,
+.abTitle h2,
+.abPanel h2 {
+  margin: 0;
+}
+.abTitle h1 {
+  font-size: 30px;
+}
+.abPresets,
+.abControls {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.abPresets button {
+  border-color: transparent;
+  background: var(--mist);
+  height: auto;
+  padding: 7px 13px;
+}
+.abPresets button:hover,
+.abCompare button[aria-pressed="true"]:not([data-play]) {
+  color: var(--leaf);
+  background: var(--soft);
+}
+.abPresets button[aria-pressed="true"],
+.abExamples button[aria-pressed="true"] {
+  border-color: #99b9ab;
+}
+.abQuestion {
+  font-size: 19px;
+  font-weight: 550;
+  color: var(--ink);
+  margin: 28px 0 16px;
+  scroll-margin-top: 24px;
+}
+.abDecks,
+.abExamples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.abPanel {
+  --tone: #346a99;
+  --range-fill: var(--tone);
+  --wash: color-mix(in srgb, var(--tone) 6%, white);
+  border: 1px solid color-mix(in srgb, var(--tone) 20%, white);
+  background: var(--wash);
+  border-radius: 16px;
+  padding: 22px 24px;
+}
+.abPanel[data-side="B"] {
+  --tone: #996027;
+}
+.abPanel:has([data-play][aria-pressed="true"]) {
+  border-color: var(--tone);
+  box-shadow: inset 0 0 0 1px var(--tone);
+}
+.abMeta {
+  color: var(--tone);
+  font-size: 14px;
+}
+.abMeta b {
+  display: grid;
+  place-items: center;
+  color: white;
+  background: var(--tone);
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 17px;
+}
+.abMeta button {
+  margin-left: auto;
+  border-color: transparent;
+  background: transparent;
+  font-weight: 550;
+}
+.abMeta button:hover {
+  background: white;
+}
+.abPanel h2 {
+  font-size: 25px;
+  margin: 16px 0 2px;
+}
+.abPanel h2 a {
+  color: var(--ink);
+  font: inherit;
+  gap: 6px;
+}
+.abPanel h2 svg {
+  color: var(--tone);
+}
+.abTransport {
+  margin: 20px 0 14px;
+  gap: 16px;
+}
+.abTransport button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: white;
+  background: var(--tone);
+  border: none;
+  flex: none;
+}
+.abTransport button:hover {
+  filter: brightness(0.88);
+}
+.abTransport button .ui-icon {
+  width: 21px;
+  height: 21px;
+}
+.abTransport .soundWave {
+  flex: 1;
+  height: 76px;
+  color: color-mix(in srgb, var(--tone) 42%, white);
+}
+.abTransport span,
+.abPanel output {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.abPanel label {
+  color: var(--tone);
+}
+.abPanel label input {
+  flex: 1;
+  min-width: 0;
+  --range-rail: color-mix(in srgb, var(--tone) 17%, white);
+}
+.abPanel output {
+  width: 42px;
+  text-align: right;
+}
+.abError {
+  display: block;
+  color: #9b3324;
+  margin-top: 10px;
+}
+.abControls {
+  margin: 20px 0 10px;
+}
+.abControls button:first-child {
+  background: var(--leaf);
+  color: white;
+  border-color: transparent;
+}
+.abControls button:first-child:hover {
+  background: #19453b;
+}
+.abHint {
+  display: block;
+  line-height: 1.6;
+}
+.abCompare > h2 {
+  margin: 36px 0 14px;
+  font-size: 19px;
+}
+.abExamples {
+  gap: 12px;
+}
+.abExamples button {
+  height: auto;
+  display: grid;
+  justify-content: start;
+  text-align: left;
+  gap: 4px;
+  padding: 13px 16px;
+  border-color: var(--line);
+}
+.abExamples span {
+  font-size: 13px;
+  color: var(--sub);
+}
+.abCompare dialog {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  width: min(560px, 94vw);
+  padding: 20px;
+  max-height: 90dvh;
+}
+.abCompare dialog::backdrop {
+  background: #101e1a66;
+}
+.abCompare dialog .abTitle {
+  margin: 0 0 14px;
+}
+.abCompare dialog input {
+  width: 100%;
+  height: 42px;
+  margin-bottom: 12px;
+}
+.abCompare [data-id="choices"] {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 14px;
+  height: min(43dvh, 380px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+.abCompare [data-choice] {
+  height: auto;
+  text-align: left;
+  flex: none;
+  justify-content: space-between;
+  border: none;
+  padding: 9px 10px;
+}
+.abCompare [data-choice] > small {
+  flex: none;
+}
+.abCompare [data-choice] span small {
+  display: block;
+  font-size: 12px;
+}
+.abCompare :focus-visible {
+  outline: 2px solid var(--tone, var(--leaf));
+  outline-offset: 3px;
+}
+@media (max-width: 740px) {
+  .abDecks,
+  .abExamples {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .abPanel {
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 10px;
+  }
+  .abMeta {
+    grid-column: 1/-1;
+  }
+  .abMeta button {
+    height: 32px;
+  }
+  .abPanel h2 {
+    font-size: 19px;
+    margin: 0;
+  }
+  .abPanel > small:not(.abError) {
+    max-width: 110px;
+    text-align: right;
+    font-size: 12px;
+  }
+  .abPanel label,
+  .abTransport,
+  .abError {
+    grid-column: 1/-1;
+  }
+  .abTransport {
+    margin: 4px 0;
+    gap: 12px;
+  }
+  .abTransport .soundWave {
+    height: 48px;
+  }
+  .abTransport button {
+    width: 42px;
+    height: 42px;
+  }
+  .abQuestion {
+    font-size: 16px;
+    margin: 16px 0 12px;
+    line-height: 1.6;
+  }
+  .abTitle {
+    margin: 8px 0 12px;
+  }
+  .abTitle h1 {
+    font-size: 25px;
+  }
+  .abCompare > .abPresets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .abCompare > .abPresets button {
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+  .abControls button {
+    padding: 0 9px;
+    font-size: 13px;
+  }
+  .abControls {
+    margin-top: 14px;
+  }
+  .abCompare dialog {
+    padding: 14px;
+  }
+}

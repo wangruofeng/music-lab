@@ -1,3 +1,6 @@
+import {elements,elementById} from "./elements/catalog.js";
+import { pieces } from "./studio/dissection/pieces.js";
+import { collections,sceneById } from "./sounds/collections.js";
 import { sounds, soundFields, soundById } from "./sounds/catalog.js";
 import { items, groups } from "./data.js";
 import { genres } from "./genres.js";
@@ -88,11 +91,17 @@ export function searchIndex(list, fields) {
 }
 
 export const searchSounds = searchIndex(sounds, soundFields);
-export const searchCatalog = searchIndex([...items, ...sounds], (item) => {
+export const searchCatalog = searchIndex([...items, ...sounds, ...collections,...elements], (item) => {
+  if(elementById.has(item.id))return [item.name,item.en,"音乐元素与创作技法",item.category,item.genre,item.tip,item.pattern];
+  if (sceneById.has(item.id)) return [item.name,item.en,"灵感案例",item.group,...item.layers.map(l=>soundById.get(l.id).name)];
   if (soundById.has(item.id)) return soundFields(item);
   const { name, en, g, i, id, tip } = item;
   const fields = [name, en, groups[g]];
   if (g === 2) fields.push(familyOf(i));
+  if (g === 16) {
+    for (const part of pieces[i].sections)
+      fields.push(part.name, part.mood, part.cue);
+  }
   if (g === 5) {
     const d = genres[i];
     fields.push(

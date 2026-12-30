@@ -1,0 +1,224 @@
+.elementLab .sectionHeading {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.elementLab .sectionHeading h1 {
+  margin: 0;
+}
+.elementLab .sectionHeading a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.elementLab button {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.elementLab [data-id="list"],
+.elementLab [data-id="rows"],
+.elementLab [data-id="results"] {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+.elementLab .elRow,
+.boardRow,
+.boardResult {
+  display: grid;
+  gap: 14px;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.elRow {
+  grid-template-columns: auto minmax(152px, 1fr) 26% 1.8fr;
+}
+.elRow a:hover,
+.boardRow a:hover,
+.boardResult a:hover {
+  text-decoration: underline;
+}
+.elRow button {
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--tone);
+}
+.elRow span {
+  font-size: 14px;
+  color: #495550;
+}
+.elementLab .elRow small,
+.elementLab .boardRow small {
+  display: block;
+  margin: 4px 0 0;
+  color: var(--sub);
+  font-size: 13px;
+}
+.elScore {
+  display: grid;
+  gap: 9px;
+  margin: 18px 0;
+}
+.elLine {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: center;
+  color: var(--tone);
+}
+.elLine.dimmed {
+  opacity: 0.33;
+}
+.elRoll {
+  position: relative;
+  border-radius: 7px;
+  overflow: hidden;
+  background: white
+    repeating-linear-gradient(to right, #dce4df 0 1px, transparent 1px 25%);
+}
+.elLine .elRoll:after {
+  content: "";
+  position: absolute;
+  left: var(--at);
+  inset-block: 0;
+  width: 2px;
+  background: var(--ink);
+}
+.workshop .elRoll svg {
+  display: block;
+  width: 100%;
+  height: 44px;
+  color: var(--tone);
+}
+.elementLab [data-id="query"] {
+  width: min(100%, 340px);
+}
+.elementLab [data-id="readout"] {
+  overflow-wrap: anywhere;
+}
+.elementLab footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.boardRow {
+  grid-template-columns: minmax(165px, 1fr) minmax(145px, 1.2fr) auto;
+}
+.boardRow input {
+  min-width: 0;
+  width: 100%;
+}
+.boardTools,
+.boardResult {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.boardTools button {
+  padding-inline: 10px;
+}
+.boardResult {
+  padding: 8px 12px;
+  background: white;
+  justify-content: space-between;
+}
+.boardResult a {
+  flex: 1;
+  min-width: 100px;
+}
+.elementLab textarea {
+  width: 100%;
+  resize: vertical;
+}
+@media (max-width: 810px) {
+  .elRow {
+    grid-template-columns: auto 1fr minmax(90px, 24%);
+  }
+  .elRow > span {
+    grid-column: 2/-1;
+  }
+  .boardRow {
+    grid-template-columns: 1fr auto;
+  }
+  .boardRow input {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 560px) {
+  .elementLab .elRow,
+  .boardRow {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 12px;
+    gap: 10px;
+  }
+  .elRow .elRoll,
+  .elRow > span,
+  .boardRow > div {
+    grid-column: 1/-1;
+  }
+  .elRow .elRoll svg {
+    height: 32px;
+  }
+  .elementLab .boardRow input {
+    grid-row: 2;
+  }
+  .elementLab .field {
+    max-width: 100%;
+  }
+}
+.workshop #lab .elRow small,
+.workshop #lab .boardRow small {
+  display: block;
+  margin-top: 4px;
+}
+.workshop #lab .elRow small {
+  line-height: 1.45;
+}
+.elementLab .elRow a {
+  display: block;
+}
+.elementLab .elRow .elRoll svg {
+  height: 41px;
+}
+.elementLab [data-id="list"] {
+  margin-top: 22px;
+}
+.elementLab .boardTools .cardListen {
+  position: relative;
+}
+.elementLab [data-id="notes"] {
+  min-height: 72px;
+}
+.elementLab [data-id="score"] + .explain {
+  margin-bottom: 14px;
+}
+.elementLab .filterSet {
+  gap: 8px;
+}
+.elementLab .filterSet button {
+  padding-inline: 10px;
+}
+.elementLab [data-id="pin"],
+.tools [data-pin],
+.sectionHeading [data-pin],
+.abCompare [data-id="pinPair"] {
+  max-width: 100%;
+  white-space: normal;
+  height: auto;
+  min-height: 36px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .elementLab .filterSet {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .elementLab .filterSet button {
+    font-size: 13px;
+    padding-inline: 2px;
+  }
+}

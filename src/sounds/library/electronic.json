@@ -1,0 +1,793 @@
+[
+  {
+    "slug": "flash-crackle",
+    "name": "闪光灯噼啪声",
+    "en": "Flash Crackle",
+    "mood": "利落",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "近场",
+    "tags": [
+      "摄影",
+      "闪光",
+      "瞬态"
+    ],
+    "listen": "拆开最初的一声，哪一条后面还跟着细碎的电流或机械响动？",
+    "ideas": [
+      "把闪光灯的脆响贴在白色闪帧上。",
+      "先试完全对齐，再把闪光推后一瞬，听机械动作能否分开。"
+    ],
+    "reference": "camera-shutter",
+    "contrast": "film-shutter",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "answering-beep",
+    "name": "留言机提示音",
+    "en": "Answering Beep",
+    "mood": "平静",
+    "form": "单次",
+    "use": "旋律参考",
+    "texture": "圆润",
+    "space": "近场",
+    "tags": [
+      "设备",
+      "提示",
+      "蜂鸣器"
+    ],
+    "listen": "长提示和短促重复相比，哪一种更像在邀请你开始说话？",
+    "ideas": [
+      "用一声留言提示隔开环境声和说话声。",
+      "保持相近响度，分别只留一次提示，比较时长怎样改变语气。"
+    ],
+    "reference": "button-beep",
+    "contrast": "buzzer",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "buzzer",
+    "name": "电子蜂鸣",
+    "en": "Electronic Buzzer",
+    "mood": "警觉",
+    "form": "脉冲",
+    "use": "旋律参考",
+    "texture": "尖锐",
+    "space": "近场",
+    "tags": [
+      "设备",
+      "提示",
+      "蜂鸣器"
+    ],
+    "listen": "长提示和短促重复相比，哪一种更像在邀请你开始说话？",
+    "ideas": [
+      "把短蜂鸣作为操作超时前的倒数。",
+      "保持相近响度，分别只留一次提示，比较时长怎样改变语气。"
+    ],
+    "reference": "button-beep",
+    "contrast": "answering-beep",
+    "source": "cc0",
+    "kind": "合成"
+  },
+  {
+    "slug": "autofocus",
+    "name": "相机对焦拍摄",
+    "en": "Camera Autofocus and Shutter",
+    "mood": "期待",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "细密",
+    "space": "近场",
+    "tags": [
+      "摄影",
+      "对焦",
+      "快门"
+    ],
+    "listen": "正式曝光之前，还有哪些小声响会让你提前准备好？",
+    "ideas": [
+      "保留对焦到拍下的停顿，配合画面由模糊转清晰。",
+      "比较只放快门和加入对焦过程的两个版本，听拍摄者的存在感。"
+    ],
+    "reference": "camera-shutter",
+    "contrast": "analog-shutters",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "dial-tone",
+    "name": "美国拨号音",
+    "en": "US Dial Tone",
+    "mood": "怀旧",
+    "form": "连续",
+    "use": "旋律参考",
+    "texture": "圆润",
+    "space": "近场",
+    "tags": [
+      "拨号",
+      "电话",
+      "美国",
+      "通信"
+    ],
+    "listen": "两种稳定的拨号音交替出现时，哪一条能听到更明显的缓慢起伏？",
+    "ideas": [
+      "在听筒场景里用持续音撑住等待的几秒。",
+      "剪出相同长度并来回切换，仅凭拍频和音色辨认两条线路。"
+    ],
+    "reference": "modem-connect",
+    "contrast": "thai-dial-tone",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "rotary-phone",
+    "name": "放下转盘电话",
+    "en": "Rotary Phone",
+    "mood": "怀旧",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "电话",
+      "座机",
+      "挂断"
+    ],
+    "listen": "听筒放下后，哪一台机身里还能听见短暂的振铃？",
+    "ideas": [
+      "用老电话的金属余振强调突然中断的对话。",
+      "交换两种座机的挂机声，听重量和年代感怎么变。"
+    ],
+    "reference": "light-switch",
+    "contrast": "phone-cradle",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "film-shutter",
+    "name": "胶片快门",
+    "en": "Film Camera Shutter",
+    "mood": "利落",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "清脆",
+    "space": "近场",
+    "tags": [
+      "摄影",
+      "快门",
+      "瞬态"
+    ],
+    "listen": "拆开最初的一声，哪一条后面还跟着细碎的电流或机械响动？",
+    "ideas": [
+      "让胶片快门的两次动作界定一帧静止。",
+      "先试完全对齐，再把闪光推后一瞬，听机械动作能否分开。"
+    ],
+    "reference": "camera-shutter",
+    "contrast": "flash-crackle",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "keypad-tones",
+    "name": "电话键盘按号",
+    "en": "Keypad Tones",
+    "mood": "忙碌",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "明亮",
+    "space": "近场",
+    "tags": [
+      "按键",
+      "数字",
+      "信号"
+    ],
+    "listen": "主动输入的间隔和电子表的重复有什么区别？",
+    "ideas": [
+      "剪出一个按键音作为输入反馈，避开完整号码。",
+      "让按键插在闹铃的空隙内，模拟人和设备之间的应答。"
+    ],
+    "reference": "alarm-clock",
+    "contrast": "digital-watch",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "analog-shutters",
+    "name": "三种机械快门",
+    "en": "Three Mechanical Shutters",
+    "mood": "利落",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "坚硬",
+    "space": "近场",
+    "tags": [
+      "摄影",
+      "机械",
+      "快门"
+    ],
+    "listen": "正式曝光之前，还有哪些小声响会让你提前准备好？",
+    "ideas": [
+      "从不同快门里挑一轻一重，给连续照片做节奏。",
+      "比较只放快门和加入对焦过程的两个版本，听拍摄者的存在感。"
+    ],
+    "reference": "camera-shutter",
+    "contrast": "autofocus",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "thai-dial-tone",
+    "name": "泰国拨号音",
+    "en": "Thai Dial Tone",
+    "mood": "怀旧",
+    "form": "连续",
+    "use": "旋律参考",
+    "texture": "圆润",
+    "space": "近场",
+    "tags": [
+      "拨号",
+      "电话",
+      "泰国",
+      "通信"
+    ],
+    "listen": "两种稳定的拨号音交替出现时，哪一条能听到更明显的缓慢起伏？",
+    "ideas": [
+      "保留通话前独特的底音，衬托异地联络。",
+      "剪出相同长度并来回切换，仅凭拍频和音色辨认两条线路。"
+    ],
+    "reference": "modem-connect",
+    "contrast": "dial-tone",
+    "source": "cc0",
+    "kind": "合成",
+    "method": "录音者用程序合成拨号音，写成 16 位波形文件。与电话设备的实录对比，留意底噪和颤动。"
+  },
+  {
+    "slug": "printer-power",
+    "name": "打印机电源",
+    "en": "Printer Power",
+    "mood": "忙碌",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "低沉",
+    "space": "室内",
+    "tags": [
+      "办公设备",
+      "马达",
+      "供电"
+    ],
+    "listen": "稳定的通电声上再出现滑动马达，最先发生变化的是哪个频段？",
+    "ideas": [
+      "把打印机的低鸣留在夜间办公室里。",
+      "先铺通电噪声，再引入预扫，调节两层在启动点的衔接。"
+    ],
+    "reference": "power-hum",
+    "contrast": "scanner-sweep",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "digital-watch",
+    "name": "电子表闹铃",
+    "en": "Digital Watch",
+    "mood": "急促",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "尖锐",
+    "space": "近场",
+    "tags": [
+      "闹铃",
+      "数字",
+      "信号"
+    ],
+    "listen": "主动输入的间隔和电子表的重复有什么区别？",
+    "ideas": [
+      "让电子表的短鸣在静音前最后响一次。",
+      "让按键插在闹铃的空隙内，模拟人和设备之间的应答。"
+    ],
+    "reference": "alarm-clock",
+    "contrast": "keypad-tones",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "vibrating-on-desk",
+    "name": "桌面来电振动",
+    "en": "Phone Vibrating on a Desk",
+    "mood": "警觉",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "手机",
+      "振动",
+      "硬面"
+    ],
+    "listen": "手机放在桌面和海绵上，哪一个能听到更多表面跟着振动的声音？",
+    "ideas": [
+      "用桌面多出来的共鸣吸引镜头里的注意力。",
+      "对齐第一阵振动，来回切换两种支撑面，比较触感。"
+    ],
+    "reference": "phone-vibrate",
+    "contrast": "foam-vibration",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "phone-cradle",
+    "name": "摘机与挂机",
+    "en": "Phone Cradle",
+    "mood": "利落",
+    "form": "间歇",
+    "use": "冲击",
+    "texture": "闷厚",
+    "space": "近场",
+    "tags": [
+      "电话",
+      "座机",
+      "挂断"
+    ],
+    "listen": "听筒放下后，哪一台机身里还能听见短暂的振铃？",
+    "ideas": [
+      "把摘机和挂机剪开，给一句话做起止标记。",
+      "交换两种座机的挂机声，听重量和年代感怎么变。"
+    ],
+    "reference": "light-switch",
+    "contrast": "rotary-phone",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "foam-vibration",
+    "name": "海绵上的手机振动",
+    "en": "Phone Vibrating on Foam",
+    "mood": "平静",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "柔和",
+    "space": "近场",
+    "tags": [
+      "手机",
+      "振动",
+      "软面"
+    ],
+    "listen": "手机放在桌面和海绵上，哪一个能听到更多表面跟着振动的声音？",
+    "ideas": [
+      "把柔和振动藏在口袋或坐垫的画面下。",
+      "对齐第一阵振动，来回切换两种支撑面，比较触感。"
+    ],
+    "reference": "phone-vibrate",
+    "contrast": "vibrating-on-desk",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "scanner-sweep",
+    "name": "扫描仪预扫",
+    "en": "Scanner Sweep",
+    "mood": "忙碌",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "金属",
+    "space": "室内",
+    "tags": [
+      "办公设备",
+      "马达",
+      "扫描"
+    ],
+    "listen": "稳定的通电声上再出现滑动马达，最先发生变化的是哪个频段？",
+    "ideas": [
+      "用预扫时的音高变化对应一道移动的光。",
+      "先铺通电噪声，再引入预扫，调节两层在启动点的衔接。"
+    ],
+    "reference": "power-hum",
+    "contrast": "printer-power",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "soft-toggle",
+    "name": "软键回弹",
+    "en": "Soft Switch Release",
+    "mood": "轻快",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "柔和",
+    "space": "近场",
+    "tags": [
+      "按钮",
+      "开关",
+      "反馈",
+      "UI"
+    ],
+    "listen": "柔和回弹和清脆扣合，哪一种让你更确信开关已经锁定？",
+    "ideas": [
+      "让软键回弹对应可以轻松撤销的选中。",
+      "同一开关分别给开启和关闭配音，交换方向再试听。"
+    ],
+    "reference": "light-switch",
+    "contrast": "hard-toggle",
+    "source": "program",
+    "kind": "合成",
+    "method": "第一声从高到低滑落，75 毫秒后补一声较低的回弹。降低回弹的音量，按钮会显得更软。"
+  },
+  {
+    "slug": "hard-toggle",
+    "name": "硬键扣合",
+    "en": "Hard Switch Click",
+    "mood": "利落",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "坚硬",
+    "space": "近场",
+    "tags": [
+      "按钮",
+      "开关",
+      "反馈",
+      "UI"
+    ],
+    "listen": "柔和回弹和清脆扣合，哪一种让你更确信开关已经锁定？",
+    "ideas": [
+      "把较硬的扣合留给明确的状态切换。",
+      "同一开关分别给开启和关闭配音，交换方向再试听。"
+    ],
+    "reference": "light-switch",
+    "contrast": "soft-toggle",
+    "source": "program",
+    "kind": "合成",
+    "method": "先让尖亮的噪声和高频共振同时出现，36 毫秒后接一声更低的碰撞，模拟锁扣闭合。"
+  },
+  {
+    "slug": "soft-notice",
+    "name": "柔和提醒",
+    "en": "Gentle Notification",
+    "mood": "平静",
+    "form": "单次",
+    "use": "旋律参考",
+    "texture": "柔和",
+    "space": "近场",
+    "tags": [
+      "提醒",
+      "通知",
+      "UI"
+    ],
+    "listen": "只听尾音，哪一种提示更容易越过背景声？",
+    "ideas": [
+      "给次要提醒留一个短而柔软的起音。",
+      "在同一层雨声上匹配两种提示音量，听哪个仍然清楚。"
+    ],
+    "reference": "button-beep",
+    "contrast": "glass-notice",
+    "source": "program",
+    "kind": "合成",
+    "method": "叠加 805 Hz 与 810 Hz 的正弦波，让音量轻微起伏。再用很少的高频成分勾勒起音。"
+  },
+  {
+    "slug": "glass-notice",
+    "name": "玻璃质感提醒",
+    "en": "Glassy Notification",
+    "mood": "明快",
+    "form": "单次",
+    "use": "旋律参考",
+    "texture": "明亮",
+    "space": "近场",
+    "tags": [
+      "提醒",
+      "通知",
+      "UI"
+    ],
+    "listen": "只听尾音，哪一种提示更容易越过背景声？",
+    "ideas": [
+      "让玻璃质感的亮点出现在需要注意的新消息旁。",
+      "在同一层雨声上匹配两种提示音量，听哪个仍然清楚。"
+    ],
+    "reference": "button-beep",
+    "contrast": "soft-notice",
+    "source": "program",
+    "kind": "合成",
+    "method": "在短促的高频噪声后叠加三个不同频率的振动，其中一个更快衰减，让尾音逐渐变薄。"
+  },
+  {
+    "slug": "touch-pop",
+    "name": "触摸气泡",
+    "en": "Bubble Pop on Touch",
+    "mood": "诙谐",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "圆润",
+    "space": "近场",
+    "tags": [
+      "气泡",
+      "弹出",
+      "UI"
+    ],
+    "listen": "音高的弧线会让你觉得气泡是出现还是消失？",
+    "ideas": [
+      "把触摸声最清楚的一瞬对准指尖按下。",
+      "把两段连续播放，逐渐缩短中间的停顿，试出双击反馈。"
+    ],
+    "reference": "button-beep",
+    "contrast": "dismiss-pop",
+    "source": "program",
+    "kind": "合成",
+    "method": "让音高从 240 Hz 快速上滑，叠加一小段低频噪声，表现按下去又弹起的动作。"
+  },
+  {
+    "slug": "dismiss-pop",
+    "name": "收起气泡",
+    "en": "Dismissing a Bubble",
+    "mood": "诙谐",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "圆润",
+    "space": "近场",
+    "tags": [
+      "气泡",
+      "收起",
+      "UI"
+    ],
+    "listen": "音高的弧线会让你觉得气泡是出现还是消失？",
+    "ideas": [
+      "在小窗口缩回的一刻加入短小的下落。",
+      "把两段连续播放，逐渐缩短中间的停顿，试出双击反馈。"
+    ],
+    "reference": "button-beep",
+    "contrast": "touch-pop",
+    "source": "program",
+    "kind": "合成",
+    "method": "把音高从 735 Hz 向下滑到低处，同时迅速收小音量，给气泡一个向内缩的结尾。"
+  },
+  {
+    "slug": "scanner-unlock",
+    "name": "扫描通过",
+    "en": "Scanner Access Granted",
+    "mood": "明快",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "明亮",
+    "space": "近场",
+    "tags": [
+      "扫描",
+      "识别",
+      "成功",
+      "UI"
+    ],
+    "listen": "同样是扫描结果，哪种音色的摩擦更像在阻止继续？",
+    "ideas": [
+      "让透明的通过声落在解锁完成的一刻。",
+      "隐藏画面随机轮换两条，听能否只靠声音判断结果。"
+    ],
+    "reference": "error-buzz",
+    "contrast": "scanner-denied",
+    "source": "program",
+    "kind": "合成",
+    "method": "扫描声先响，稍后接一小段快速上滑的反馈。两声之间的停顿把读取和确认分开。"
+  },
+  {
+    "slug": "scanner-denied",
+    "name": "扫描拒绝",
+    "en": "Scanner Access Denied",
+    "mood": "警觉",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "扫描",
+      "识别",
+      "失败",
+      "UI"
+    ],
+    "listen": "同样是扫描结果，哪种音色的摩擦更像在阻止继续？",
+    "ideas": [
+      "只在需要重试时放一次拒绝声，保留后面的安静。",
+      "隐藏画面随机轮换两条，听能否只靠声音判断结果。"
+    ],
+    "reference": "error-buzz",
+    "contrast": "scanner-unlock",
+    "source": "program",
+    "kind": "合成",
+    "method": "将低音及其倍频送入柔和的削波，再把这个短音重复两次，保留明显的间隔。"
+  },
+  {
+    "slug": "data-packets",
+    "name": "数据包跳动",
+    "en": "Data Packets",
+    "mood": "轻快",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "近场",
+    "tags": [
+      "数字",
+      "数据",
+      "故障"
+    ],
+    "listen": "连续的数据脉冲在哪里失去规律，哪一种停顿最像被卡住？",
+    "ideas": [
+      "把数据颗粒撒在高频打击乐的空隙。",
+      "从流动切换到停顿，在恢复之前故意空出一拍。"
+    ],
+    "reference": "digital-glitch",
+    "contrast": "buffer-stall",
+    "source": "program",
+    "kind": "合成",
+    "method": "每 55 毫秒触发一次短噪声，缓慢改变整串脉冲的音量，让一群颗粒听起来有前后层次。"
+  },
+  {
+    "slug": "buffer-stall",
+    "name": "缓冲卡顿",
+    "en": "Buffer Stall",
+    "mood": "紧张",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "近场",
+    "tags": [
+      "数字",
+      "缓冲",
+      "故障"
+    ],
+    "listen": "连续的数据脉冲在哪里失去规律，哪一种停顿最像被卡住？",
+    "ideas": [
+      "用卡顿片段配合画面的短暂冻结。",
+      "从流动切换到停顿，在恢复之前故意空出一拍。"
+    ],
+    "reference": "digital-glitch",
+    "contrast": "data-packets",
+    "source": "program",
+    "kind": "合成",
+    "method": "把同一小段噪声反复读出，再用更慢的间隔控制响与停，产生局部卡住的错觉。"
+  },
+  {
+    "slug": "analog-scan",
+    "name": "模拟调台",
+    "en": "Analog Radio Tuning",
+    "mood": "怀旧",
+    "form": "起伏",
+    "use": "转场",
+    "texture": "沙哑",
+    "space": "近场",
+    "tags": [
+      "扫描",
+      "调频",
+      "电子"
+    ],
+    "listen": "连续扫动和逐格跳动分别更像旋钮还是电子屏幕？",
+    "ideas": [
+      "用调台噪声从一段对白滑到另一段。",
+      "把两种扫描对齐末尾，比较平滑和阶梯两类移动轨迹。"
+    ],
+    "reference": "radio-static",
+    "contrast": "pixel-scan",
+    "source": "program",
+    "kind": "合成",
+    "method": "在持续的带状噪声里扫过一个不断升高的窄音，让最清楚的信号只在中段短暂浮现。"
+  },
+  {
+    "slug": "pixel-scan",
+    "name": "像素扫描",
+    "en": "Pixel Scan",
+    "mood": "忙碌",
+    "form": "脉冲",
+    "use": "转场",
+    "texture": "细密",
+    "space": "近场",
+    "tags": [
+      "扫描",
+      "像素",
+      "电子"
+    ],
+    "listen": "连续扫动和逐格跳动分别更像旋钮还是电子屏幕？",
+    "ideas": [
+      "让像素脉冲跟随图像逐行出现。",
+      "把两种扫描对齐末尾，比较平滑和阶梯两类移动轨迹。"
+    ],
+    "reference": "radio-static",
+    "contrast": "analog-scan",
+    "source": "program",
+    "kind": "合成",
+    "method": "高频扫动中，每秒改变 52 次音量。连续的音高就有了逐格跳动的边缘。"
+  },
+  {
+    "slug": "charge-pulse",
+    "name": "蓄能脉动",
+    "en": "Charge Pulse",
+    "mood": "期待",
+    "form": "渐强",
+    "use": "转场",
+    "texture": "低沉",
+    "space": "近场",
+    "tags": [
+      "电路",
+      "充能",
+      "设备"
+    ],
+    "listen": "能量增加和设备休眠，音高与音量分别怎样提示状态？",
+    "ideas": [
+      "让蓄能声在主节拍落下前达到最密处。",
+      "先休眠再唤醒，尝试用两条不同的音量曲线表现同一个设备。"
+    ],
+    "reference": "power-hum",
+    "contrast": "sleep-circuit",
+    "source": "program",
+    "kind": "合成",
+    "method": "让脉冲速率和音高一起升高，尾部再收小音量。试听时可以分别跟踪这两条变化。"
+  },
+  {
+    "slug": "sleep-circuit",
+    "name": "电路休眠",
+    "en": "Sleep Circuit",
+    "mood": "平静",
+    "form": "渐弱",
+    "use": "转场",
+    "texture": "柔和",
+    "space": "近场",
+    "tags": [
+      "电路",
+      "休眠",
+      "设备"
+    ],
+    "listen": "能量增加和设备休眠，音高与音量分别怎样提示状态？",
+    "ideas": [
+      "把电路渐弱的尾部留在画面完全黑下之后。",
+      "先休眠再唤醒，尝试用两条不同的音量曲线表现同一个设备。"
+    ],
+    "reference": "power-hum",
+    "contrast": "charge-pulse",
+    "source": "program",
+    "kind": "合成",
+    "method": "音高从接近 1 kHz 滑向低频，叠加快速颤动和轻微气声，再逐渐衰减。"
+  },
+  {
+    "slug": "tuning-drift",
+    "name": "失谐拍频",
+    "en": "Beating Tones Drifting Apart",
+    "mood": "神秘",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "飘忽",
+    "space": "近场",
+    "tags": [
+      "失谐",
+      "电流",
+      "不稳定"
+    ],
+    "listen": "缓慢的拍频和断续电弧中，哪一种能预判下一次响动？",
+    "ideas": [
+      "拿失谐起伏给稳定延音加一点摇摆。",
+      "先用拍频建立预期，再让短放电打断其中一次起伏。"
+    ],
+    "reference": "digital-glitch",
+    "contrast": "electric-arcs",
+    "source": "program",
+    "kind": "合成",
+    "method": "一路固定在 230 Hz，另一路从 231 Hz 开始缓慢升高。两路相加产生拍频，起伏会越来越快。"
+  },
+  {
+    "slug": "electric-arcs",
+    "name": "电弧断续",
+    "en": "Electric Arcs",
+    "mood": "警觉",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "尖锐",
+    "space": "近场",
+    "tags": [
+      "放电",
+      "电流",
+      "不稳定"
+    ],
+    "listen": "缓慢的拍频和断续电弧中，哪一种能预判下一次响动？",
+    "ideas": [
+      "把电弧断裂的一瞬对应到灯光闪烁。",
+      "先用拍频建立预期，再让短放电打断其中一次起伏。"
+    ],
+    "reference": "digital-glitch",
+    "contrast": "tuning-drift",
+    "source": "program",
+    "kind": "合成",
+    "method": "在微弱低鸣上叠加短而尖的噪声，只让一部分随机脉冲通过，打破固定节奏。"
+  }
+]

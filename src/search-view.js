@@ -1,8 +1,10 @@
+import {elementById} from "./elements/catalog.js";
 import { pathFor } from "./routes.js";
 import { art, colors } from "./art.js";
 import { byId, groups } from "./data.js";
 import { done, recent } from "./studio/shelf.js";
 import { icon, btn, note } from "./studio/ui.js";
+import { sceneById } from "./sounds/collections.js";
 import { soundIcon, soundById } from "./sounds/catalog.js";
 import { previewButton, previewUrl } from "./studio/card-audio.js";
 import { highlight, keywords, searchCatalog } from "./search.js";
@@ -14,18 +16,20 @@ const ideas = [
   ["拉丁", 16],
   ["摇滚", 47],
 ];
-const scopes = ["全部", "乐器", "声音", "曲风", "工具", "其他"];
-const scopeOf = ({ g, id }) => soundById.has(id) ? "声音" : ({ 2: "乐器", 5: "曲风", 6: "工具" })[g] || "其他";
+const scopes = ["全部", "乐器", "声音", "案例", "曲风", "工具", "元素", "其他"];
+const scopeOf = ({ g, id }) => elementById.has(id)?"元素":sceneById.has(id) ? "案例" : soundById.has(id) ? "声音" : ({ 2: "乐器", 5: "曲风", 6: "工具" })[g] || "其他";
 
 function result({ item, detail }, words) {
   const { id, name, en, g, i } = item;
   const preview = previewUrl(item);
   const sound = soundById.has(id);
-  const group = sound ? "声音图鉴" : groups[g];
+  const scene=sceneById.has(id);
+  const element=elementById.has(id);
+  const group = element?item.category:scene ? "灵感案例" : sound ? "声音图鉴" : groups[g];
   const sub = detail === group ? en : detail || en;
   return `<div class="searchRow">
     <a href="${pathFor(id)}">
-      <span class="searchArt" style="--bg:${sound ? "#f3f6f4" : colors[(i + g) % colors.length]}">${sound ? soundIcon(item.category) : art(item)}</span>
+      <span class="searchArt" style="--bg:${element || scene || sound ? "#f3f6f4" : colors[(i + g) % colors.length]}">${element || scene ? icon("grid") : sound ? soundIcon(item.category) : art(item)}</span>
       <span class="searchText">
         <strong>${highlight(name, words)}${done.has(id) ? icon("check") + '<span class="sr">已学完</span>' : ""}</strong>
         <small>${highlight(sub, words)}</small>

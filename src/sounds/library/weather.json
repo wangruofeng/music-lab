@@ -1,0 +1,781 @@
+[
+  {
+    "slug": "rain-by-window",
+    "name": "窗内听细雨",
+    "en": "Light Rain Through a Window",
+    "mood": "平静",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "细密",
+    "space": "室内",
+    "tags": [
+      "雨声",
+      "雷雨",
+      "远近"
+    ],
+    "listen": "听雨点之间的空隙，哪段还能听到更远的低鸣？",
+    "ideas": [
+      "把隔窗的雨点放到安静独奏的两句之间。",
+      "在同一段室内画面里交替使用两条，试着用低频改变窗外的距离。"
+    ],
+    "reference": "gentle-rain",
+    "contrast": "distant-storm",
+    "source": "cc0",
+    "kind": "录音",
+    "method": "录音者在打开的窗边录下一场小风雨。试试在相同位置将窗户从全开收到小缝，比较高频的变化。"
+  },
+  {
+    "slug": "distant-storm",
+    "name": "薄雨里的远雷",
+    "en": "Distant Storm",
+    "mood": "孤独",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "细密",
+    "space": "户外",
+    "tags": [
+      "雨声",
+      "雷雨",
+      "远近"
+    ],
+    "listen": "听雨点之间的空隙，哪段还能听到更远的低鸣？",
+    "ideas": [
+      "让远雷先于镜头出现，替天空交代天气。",
+      "在同一段室内画面里交替使用两条，试着用低频改变窗外的距离。"
+    ],
+    "reference": "gentle-rain",
+    "contrast": "rain-by-window",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "tropical-shower",
+    "name": "热带阵雨",
+    "en": "Tropical Shower",
+    "mood": "清新",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "柔和",
+    "space": "户外",
+    "tags": [
+      "春天",
+      "雨声",
+      "花园"
+    ],
+    "listen": "从较细的一滴开始数，哪一阵雨更快连成一片？",
+    "ideas": [
+      "让低频最厚的雨幕盖住场景切换。",
+      "调整两段的交接长度，模拟一阵雨由稀变密的过程。"
+    ],
+    "reference": "gentle-rain",
+    "contrast": "garden-drizzle",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "garage-rain",
+    "name": "车库后门的雨",
+    "en": "Rain Behind a Garage",
+    "mood": "宁静",
+    "form": "连续",
+    "use": "空间塑造",
+    "texture": "闷厚",
+    "space": "室内",
+    "tags": [
+      "屋檐",
+      "避雨",
+      "门外",
+      "雨声"
+    ],
+    "listen": "背对着门听，雨落在草地和落在屋顶的声音分别来自哪个方向？",
+    "ideas": [
+      "车库里只保留近处的零星撞击，门外加一层微风。",
+      "把两个空间接在一次开门声前后，让听者猜门开向哪里。"
+    ],
+    "reference": "roof-downpour",
+    "contrast": "cabin-rain",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "rooftop-hail",
+    "name": "冰雹砸屋顶",
+    "en": "Rooftop Hail",
+    "mood": "紧张",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "坚硬",
+    "space": "户外",
+    "tags": [
+      "冰粒",
+      "冰雹",
+      "撞击"
+    ],
+    "listen": "把冰粒的第一下和回弹分开听。哪一段还有持续的雨幕？",
+    "ideas": [
+      "截下连着弹开的几颗冰粒，代替鼓花。",
+      "先听硬颗粒，再添连续的水声，比较紧迫感如何变化。"
+    ],
+    "reference": "hailstones",
+    "contrast": "rain-and-hail",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "rain-and-birds",
+    "name": "雨中鸟声",
+    "en": "Birds in the Rain",
+    "mood": "清新",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "细密",
+    "space": "户外",
+    "tags": [
+      "森林",
+      "雨声",
+      "树叶",
+      "鸟鸣"
+    ],
+    "listen": "把注意力放在高处，能分出鸟的叫声和叶片接住水滴的声音吗？",
+    "ideas": [
+      "在前奏结束时短暂抬起鸟声，让清晨有明确的时间感。",
+      "把两段的高频轮流压低，听树下的位置怎样变化。"
+    ],
+    "reference": "gentle-rain",
+    "contrast": "canopy-rain",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "freezing-rain",
+    "name": "树下冻雨",
+    "en": "Freezing Rain",
+    "mood": "寒冷",
+    "form": "连续",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "户外",
+    "tags": [
+      "降水",
+      "雨滴",
+      "雪地"
+    ],
+    "listen": "冻雨和积水中的雨点，哪一种有更清楚的硬边？",
+    "ideas": [
+      "把轻脆的冰雨放在雪地脚步后面，像碎冰被踢开。",
+      "两条各取一小截，交替排出干湿不同的节拍。"
+    ],
+    "reference": "rain-puddle",
+    "contrast": "street-puddle",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "tin-roof-rain",
+    "name": "雨敲铁皮",
+    "en": "Tin Roof Rain",
+    "mood": "忙碌",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "雨声",
+      "铁皮",
+      "屋顶"
+    ],
+    "listen": "关注每次撞击后的振动，哪一块金属更像鼓皮？",
+    "ideas": [
+      "把铁皮的小振动配给军鼓滚奏的尾端。",
+      "把两种金属雨调到相同响度，试着只靠共鸣辨别表面。"
+    ],
+    "reference": "roof-downpour",
+    "contrast": "rain-on-car",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "cabin-rain",
+    "name": "木屋听雨",
+    "en": "Rain on a Wooden Cabin",
+    "mood": "宁静",
+    "form": "连续",
+    "use": "空间塑造",
+    "texture": "闷厚",
+    "space": "室内",
+    "tags": [
+      "屋檐",
+      "避雨",
+      "门外",
+      "雨声"
+    ],
+    "listen": "背对着门听，雨落在草地和落在屋顶的声音分别来自哪个方向？",
+    "ideas": [
+      "给木屋的雨声留出中频，把室内对白放近。",
+      "把两个空间接在一次开门声前后，让听者猜门开向哪里。"
+    ],
+    "reference": "roof-downpour",
+    "contrast": "garage-rain",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "car-interior-rain",
+    "name": "倒水拟车内雨",
+    "en": "Car Rain Foley with Poured Water",
+    "mood": "孤独",
+    "form": "连续",
+    "use": "空间塑造",
+    "texture": "沙哑",
+    "space": "室内",
+    "tags": [
+      "车内",
+      "挡风玻璃",
+      "雨声"
+    ],
+    "listen": "闭眼换听倒水拟出的车内雨和挡风玻璃实录。哪段更容易定位到一颗水滴？",
+    "ideas": [
+      "压低倒水声的高频，把它用在隔着车顶的主观镜头里。",
+      "将拟音放远，实录留近，让前挡与车顶各占一层。"
+    ],
+    "reference": "gentle-rain",
+    "contrast": "windshield-rain",
+    "source": "cc0",
+    "kind": "拟音",
+    "method": "把倒水的录音剪成短片段，模拟雨落在车身上的密度。试着改变每次倒水的高度，比较水柱打散后的颗粒。"
+  },
+  {
+    "slug": "street-puddle",
+    "name": "浅水洼积雨",
+    "en": "Street Puddle",
+    "mood": "清新",
+    "form": "连续",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "户外",
+    "tags": [
+      "降水",
+      "雨滴",
+      "积水"
+    ],
+    "listen": "冻雨和积水中的雨点，哪一种有更清楚的硬边？",
+    "ideas": [
+      "把最大的一朵水花落在低鼓后的半拍。",
+      "两条各取一小截，交替排出干湿不同的节拍。"
+    ],
+    "reference": "rain-puddle",
+    "contrast": "freezing-rain",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "rain-on-car",
+    "name": "车顶雨鼓",
+    "en": "Raindrops on a Car Roof",
+    "mood": "忙碌",
+    "form": "连续",
+    "use": "节奏点缀",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "雨声",
+      "汽车",
+      "屋顶"
+    ],
+    "listen": "关注每次撞击后的振动，哪一块金属更像鼓皮？",
+    "ideas": [
+      "跟着车顶密集的敲击，给车内镜头安排短切。",
+      "把两种金属雨调到相同响度，试着只靠共鸣辨别表面。"
+    ],
+    "reference": "roof-downpour",
+    "contrast": "tin-roof-rain",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "contact-drainpipe",
+    "name": "排水管的振动",
+    "en": "Drainpipe Vibrations by Contact Mic",
+    "mood": "神秘",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "雨水",
+      "管道",
+      "传导"
+    ],
+    "listen": "同样在排水，管壁传来的声音和空气里听到的水声差在哪？",
+    "ideas": [
+      "把管壁振动降调，做一层像机械运转的低响。",
+      "把接触拾音和普通水声左右分开，模拟管道穿过墙壁。"
+    ],
+    "reference": "rain-puddle",
+    "contrast": "rain-spout",
+    "source": "cc0",
+    "kind": "录音",
+    "method": "录音者把接触式麦克风放在排水管上。拾取的是管壁振动，试着与空气中录下的水声对照。"
+  },
+  {
+    "slug": "rain-spout",
+    "name": "水槽落雨",
+    "en": "Rain in a Gutter",
+    "mood": "平静",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "空心",
+    "space": "近场",
+    "tags": [
+      "雨水",
+      "管道",
+      "传导"
+    ],
+    "listen": "同样在排水，管壁传来的声音和空气里听到的水声差在哪？",
+    "ideas": [
+      "挑水出口最大的几串落滴，做短促应答。",
+      "把接触拾音和普通水声左右分开，模拟管道穿过墙壁。"
+    ],
+    "reference": "rain-puddle",
+    "contrast": "contact-drainpipe",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "canvas-rain",
+    "name": "帐篷里的雨",
+    "en": "Rain Inside a Tent",
+    "mood": "温暖",
+    "form": "连续",
+    "use": "空间塑造",
+    "texture": "柔和",
+    "space": "近场",
+    "tags": [
+      "伞布",
+      "帆布",
+      "雨滴",
+      "雨声"
+    ],
+    "listen": "哪一块布面听起来更贴近头顶，哪一段像在一个小房间里？",
+    "ideas": [
+      "用帆布顶的雨声建立露营夜晚，脚步移到远处。",
+      "用相同的风声衬托两种布面，比较空间大小。"
+    ],
+    "reference": "umbrella-rain",
+    "contrast": "umbrella-outdoors",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "rain-and-hail",
+    "name": "大雨夹冰雹",
+    "en": "Rain and Hail",
+    "mood": "紧张",
+    "form": "起伏",
+    "use": "节奏点缀",
+    "texture": "坚硬",
+    "space": "户外",
+    "tags": [
+      "冰粒",
+      "冰雹",
+      "撞击"
+    ],
+    "listen": "把冰粒的第一下和回弹分开听。哪一段还有持续的雨幕？",
+    "ideas": [
+      "在大雨中挑一段颗粒最密的部分，给风暴镜头加速。",
+      "先听硬颗粒，再添连续的水声，比较紧迫感如何变化。"
+    ],
+    "reference": "hailstones",
+    "contrast": "rooftop-hail",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "garden-drizzle",
+    "name": "花园春雨",
+    "en": "Garden Drizzle",
+    "mood": "清新",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "柔和",
+    "space": "户外",
+    "tags": [
+      "庭院",
+      "雨声",
+      "花园"
+    ],
+    "listen": "从较细的一滴开始数，哪一阵雨更快连成一片？",
+    "ideas": [
+      "留出鸟虫声可能出现的高频空间，给春日庭院铺底。",
+      "调整两段的交接长度，模拟一阵雨由稀变密的过程。"
+    ],
+    "reference": "gentle-rain",
+    "contrast": "tropical-shower",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "gutter-drops",
+    "name": "檐槽滴水",
+    "en": "Gutter Drops",
+    "mood": "轻快",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "近场",
+    "tags": [
+      "雨声",
+      "水滴",
+      "拟音对照"
+    ],
+    "listen": "听金属质地的滴答和锡纸摩擦，哪一种能听到单次水滴的重量？",
+    "ideas": [
+      "把檐槽的滴水当成不等距的钟摆，配在空镜里。",
+      "真实水滴只点几下，试着让锡纸填补剩下的雨幕。"
+    ],
+    "reference": "rain-puddle",
+    "contrast": "foil-rain",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "windshield-rain",
+    "name": "前挡风玻璃雨声",
+    "en": "Windshield Rain",
+    "mood": "孤独",
+    "form": "连续",
+    "use": "空间塑造",
+    "texture": "细密",
+    "space": "室内",
+    "tags": [
+      "车内",
+      "挡风玻璃",
+      "雨声"
+    ],
+    "listen": "闭眼换听倒水拟出的车内雨和挡风玻璃实录。哪段更容易定位到一颗水滴？",
+    "ideas": [
+      "用玻璃上的真实雨点配合雨刷滑过的瞬间。",
+      "将拟音放远，实录留近，让前挡与车顶各占一层。"
+    ],
+    "reference": "gentle-rain",
+    "contrast": "car-interior-rain",
+    "source": "by",
+    "kind": "录音",
+    "method": "原声录下雨点落在汽车挡风玻璃上的声音。与「倒水拟车内雨」对照，听玻璃上的小颗粒能否用近处倒水模拟。"
+  },
+  {
+    "slug": "canopy-rain",
+    "name": "树冠落雨",
+    "en": "Light Rain on the Forest Canopy",
+    "mood": "清新",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "细密",
+    "space": "户外",
+    "tags": [
+      "森林",
+      "雨声",
+      "树叶",
+      "树冠"
+    ],
+    "listen": "把注意力放在高处，能分出鸟的叫声和叶片接住水滴的声音吗？",
+    "ideas": [
+      "用穿过叶层的雨点给空拍加细节。",
+      "把两段的高频轮流压低，听树下的位置怎样变化。"
+    ],
+    "reference": "gentle-rain",
+    "contrast": "rain-and-birds",
+    "source": "by",
+    "kind": "录音"
+  },
+  {
+    "slug": "umbrella-outdoors",
+    "name": "雨落伞布实录",
+    "en": "Rain on an Umbrella Outdoors",
+    "mood": "温暖",
+    "form": "连续",
+    "use": "空间塑造",
+    "texture": "柔和",
+    "space": "近场",
+    "tags": [
+      "伞布",
+      "帆布",
+      "雨滴",
+      "雨声"
+    ],
+    "listen": "哪一块布面听起来更贴近头顶，哪一段像在一个小房间里？",
+    "ideas": [
+      "人物撑伞时换进近处的雨点，伞一收就切走。",
+      "用相同的风声衬托两种布面，比较空间大小。"
+    ],
+    "reference": "umbrella-rain",
+    "contrast": "canvas-rain",
+    "source": "by",
+    "kind": "录音"
+  },
+  {
+    "slug": "thunder-indoors",
+    "name": "屋内听雷",
+    "en": "Thunder Indoors",
+    "mood": "空旷",
+    "form": "渐弱",
+    "use": "空间塑造",
+    "texture": "低沉",
+    "space": "室内",
+    "tags": [
+      "雷声",
+      "低频",
+      "混响"
+    ],
+    "listen": "比较雷声传入房间和从远处滚来的尾音，哪里先失去高频？",
+    "ideas": [
+      "用屋里听到的雷声衬托人物的停顿。",
+      "把两次雷响对齐，听房间与距离各自留下了什么。"
+    ],
+    "reference": "rolling-thunder",
+    "contrast": "distant-thunder",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "distant-thunder",
+    "name": "低沉远雷",
+    "en": "Distant Thunder",
+    "mood": "空旷",
+    "form": "渐弱",
+    "use": "空间塑造",
+    "texture": "低沉",
+    "space": "远场",
+    "tags": [
+      "雷声",
+      "低频",
+      "混响"
+    ],
+    "listen": "比较雷声传入房间和从远处滚来的尾音，哪里先失去高频？",
+    "ideas": [
+      "让低沉的尾音在景别拉远时继续留着。",
+      "把两次雷响对齐，听房间与距离各自留下了什么。"
+    ],
+    "reference": "rolling-thunder",
+    "contrast": "thunder-indoors",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "split-thunder",
+    "name": "劈裂雷响",
+    "en": "Split Thunder",
+    "mood": "紧张",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "尖锐",
+    "space": "户外",
+    "tags": [
+      "雷暴",
+      "瞬态",
+      "天气"
+    ],
+    "listen": "一道裂响和风撞树枝哪一边起得更快？注意峰值前的预兆。",
+    "ideas": [
+      "把雷声的尖锐起点与画面中的闪光错开。",
+      "先铺短风再放雷响，交换次序听事件的因果感。"
+    ],
+    "reference": "thunder-crack",
+    "contrast": "gust-pulse",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "wind-on-window",
+    "name": "风撞双层窗",
+    "en": "Wind Against Double Glazing",
+    "mood": "孤独",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "闷厚",
+    "space": "室内",
+    "tags": [
+      "气流",
+      "窗框",
+      "风声"
+    ],
+    "listen": "风拍在窗框上与从缝隙挤进来时，哪一段更容易哼出音高？",
+    "ideas": [
+      "让双层窗的振动贴着低频弦乐，提示风在屋外。",
+      "开窗镜头前后切换两层，比较风压和音高的变化。"
+    ],
+    "reference": "window-draft",
+    "contrast": "indoor-whistle",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "indoor-whistle",
+    "name": "室内穿堂风",
+    "en": "Indoor Whistle",
+    "mood": "孤独",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "尖锐",
+    "space": "室内",
+    "tags": [
+      "气流",
+      "窗框",
+      "风声"
+    ],
+    "listen": "风拍在窗框上与从缝隙挤进来时，哪一段更容易哼出音高？",
+    "ideas": [
+      "把风哨放在声场一侧，为空房间定一个漏风点。",
+      "开窗镜头前后切换两层，比较风压和音高的变化。"
+    ],
+    "reference": "window-draft",
+    "contrast": "wind-on-window",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "howling-squall",
+    "name": "风的呜咽",
+    "en": "Howling Squall",
+    "mood": "寒冷",
+    "form": "起伏",
+    "use": "旋律参考",
+    "texture": "飘忽",
+    "space": "户外",
+    "tags": [
+      "风哨",
+      "长音",
+      "寒风"
+    ],
+    "listen": "跟着风的长音划一条曲线。自然的风啸和设计出的寒风，哪条曲线更平滑？",
+    "ideas": [
+      "把呜咽声最弯曲的一段交给弓弦模仿。",
+      "试着把一段风声接到另一段同音高的位置。"
+    ],
+    "reference": "window-draft",
+    "contrast": "icy-wind",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "gust-pulse",
+    "name": "短促阵风",
+    "en": "A Brief Gust of Wind",
+    "mood": "紧张",
+    "form": "起伏",
+    "use": "冲击",
+    "texture": "粗糙",
+    "space": "户外",
+    "tags": [
+      "棕榈树",
+      "瞬态",
+      "天气"
+    ],
+    "listen": "一道裂响和风撞树枝哪一边起得更快？注意峰值前的预兆。",
+    "ideas": [
+      "用风突然压过枝条的一下，给镜头加一次推力。",
+      "先铺短风再放雷响，交换次序听事件的因果感。"
+    ],
+    "reference": "thunder-crack",
+    "contrast": "split-thunder",
+    "source": "by",
+    "kind": "录音"
+  },
+  {
+    "slug": "icy-wind",
+    "name": "冰原风啸",
+    "en": "Icy Wind",
+    "mood": "寒冷",
+    "form": "起伏",
+    "use": "旋律参考",
+    "texture": "飘忽",
+    "space": "户外",
+    "tags": [
+      "风哨",
+      "长音",
+      "寒风"
+    ],
+    "listen": "跟着风的长音划一条曲线。自然的风啸和设计出的寒风，哪条曲线更平滑？",
+    "ideas": [
+      "在冰原远景上慢慢引入稳定的风哨，避开人声频段。",
+      "试着把一段风声接到另一段同音高的位置。"
+    ],
+    "reference": "window-draft",
+    "contrast": "howling-squall",
+    "source": "cc0",
+    "kind": "设计"
+  },
+  {
+    "slug": "beach-gale",
+    "name": "夜滩强风",
+    "en": "Night Gale on a Beach",
+    "mood": "空旷",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "海风",
+      "风声",
+      "空间"
+    ],
+    "listen": "风掠过沙滩和枝叶时，哪一层摩擦更容易让你认出环境？",
+    "ideas": [
+      "用带浪声的强风衔接岸上和海面的远景。",
+      "把两条各削去低频再听，观察环境线索还剩多少。"
+    ],
+    "reference": "forest-wind",
+    "contrast": "wind-in-leaves",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "wind-in-leaves",
+    "name": "树叶过风",
+    "en": "Gusts Rustling Tree Leaves",
+    "mood": "空旷",
+    "form": "起伏",
+    "use": "氛围铺底",
+    "texture": "沙哑",
+    "space": "户外",
+    "tags": [
+      "树叶",
+      "风声",
+      "空间"
+    ],
+    "listen": "风掠过沙滩和枝叶时，哪一层摩擦更容易让你认出环境？",
+    "ideas": [
+      "把干叶的抖动放到麦克风附近，突出人物停在树下。",
+      "把两条各削去低频再听，观察环境线索还剩多少。"
+    ],
+    "reference": "forest-wind",
+    "contrast": "beach-gale",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "foil-rain",
+    "name": "锡纸拟雨",
+    "en": "Rain Foley with Foil",
+    "mood": "轻快",
+    "form": "连续",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "近场",
+    "tags": [
+      "雨声",
+      "铝箔",
+      "拟音对照"
+    ],
+    "listen": "听金属质地的滴答和锡纸摩擦，哪一种能听到单次水滴的重量？",
+    "ideas": [
+      "用轻揉锡纸的碎响模拟细小雨点，逐渐推高高频。",
+      "真实水滴只点几下，试着让锡纸填补剩下的雨幕。"
+    ],
+    "reference": "rain-puddle",
+    "contrast": "gutter-drops",
+    "source": "cc0",
+    "kind": "拟音",
+    "method": "轻揉锡纸制造细碎响声。放慢手势，让部分响声连成一片，可以模拟雨势的起伏。"
+  }
+]

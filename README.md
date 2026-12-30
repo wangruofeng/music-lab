@@ -1,11 +1,49 @@
 <div align="center">
   <img src="./public/favicon.svg" width="64" alt="">
   <h1>Music Lab · 音乐实验室</h1>
-  <p>在浏览器里边听边学音乐。换一组鼓点、关掉贝斯，或改动一个音符，马上听见区别。</p>
-  <p><a href="https://music-lab.wangruofeng007.com/"><strong>在线体验</strong></a> · <a href="#本地运行">本地运行</a> · <a href="./docs/验收.md">交互验收</a> · <a href="./docs/素材与谱例.md">素材与谱例</a> · <a href="./LICENSE">MIT 许可</a></p>
+  <p>在浏览器里拆听一首歌，写下四小节旋律，再把它编成自己的作品。</p>
+  <p><a href="https://music-lab.wangruofeng007.com/"><strong>在线体验</strong></a> · <a href="./docs/产品规划与开发路线.md">产品路线</a> · <a href="#本地运行">本地运行</a> · <a href="./docs/验收.md">交互验收</a> · <a href="./docs/素材与谱例.md">素材与谱例</a> · <a href="./LICENSE">MIT 许可</a></p>
 </div>
 
-## 从一段旋律开始
+## 从听懂一首歌到完成自己的作品
+
+第一次来，可以从[《逆风的纸鸢》](https://music-lab.wangruofeng007.com/dissection/kite)的副歌开始。听听贝斯和鼓在哪一拍同时响起，再去[工作台](https://music-lab.wangruofeng007.com/studio/sequencer)试着改写一小节。点「加入作品编排」，就能把片段接成整曲。
+
+<table>
+<tr>
+  <td width="50%" align="center" valign="top">
+    <a href="https://music-lab.wangruofeng007.com/dissection/kite"><img src="./docs/images/dissection.jpg" alt="《逆风的纸鸢》分段与五条声部时间线" width="100%"></a><br>
+    <strong>音乐解剖室</strong><br>在副歌里单独听贝斯，再把鼓加回来。
+  </td>
+  <td width="50%" align="center" valign="top">
+    <a href="https://music-lab.wangruofeng007.com/elements/chords-evening-cycle"><img src="./docs/images/elements.jpg" alt="《晚风回环》四小节和声独听" width="100%"></a><br>
+    <strong>音乐元素与灵感板</strong><br>单听和弦进行，再放回合奏里比较。
+  </td>
+</tr>
+<tr>
+  <td width="50%" align="center" valign="top">
+    <a href="https://music-lab.wangruofeng007.com/ear-training/melody"><img src="./docs/images/practice.jpg" alt="旋律听写的键盘与逐音反馈" width="100%"></a><br>
+    <strong>听写与创作挑战</strong><br>用琴键还原听到的短句，找出错音。
+  </td>
+  <td width="50%" align="center" valign="top">
+    <a href="https://music-lab.wangruofeng007.com/studio/recorder"><img src="./docs/images/recorder.jpg" alt="导入《纸飞机》MIDI 后的音符编辑器" width="100%"></a><br>
+    <strong>灵感速记</strong><br>录下单音哼唱或导入 MIDI，校对音高和节奏。
+  </td>
+</tr>
+<tr>
+  <td width="50%" align="center" valign="top">
+    <a href="https://music-lab.wangruofeng007.com/studio/arranger"><img src="./docs/images/arranger.jpg" alt="《纸飞机》的前奏、主歌、副歌和尾奏" width="100%"></a><br>
+    <strong>作品编排</strong><br>移动段落，控制鼓组入场，导出整曲。
+  </td>
+  <td width="50%" align="center" valign="top">
+    <a href="https://music-lab.wangruofeng007.com/library"><img src="./docs/images/space.jpg" alt="个人空间的学习路径、练习记录与创作经历" width="100%"></a><br>
+    <strong>我的音乐空间</strong><br>按目标选下一步，管理练习、作品和备份。
+  </td>
+</tr>
+</table>
+
+<details>
+<summary>更多实验 · 同曲换风格、四小节工作台、乐器与曲风图鉴</summary>
 
 试试把《纸飞机》从流行切到爵士。锁定速度，只换节奏，再听一次。你能听出是哪一拍变了吗？
 
@@ -32,41 +70,92 @@
 </tr>
 </table>
 
-## 第一次打开
-
-- **听一首音乐如何诞生**。从首页进入「一首音乐是怎样诞生的」，先跟着底鼓打拍子，再依次加入贝斯、和弦、主旋律、弦乐和音效。完整小曲有 12 小节。
-- **试试曲风实验室**。在「一段旋律，十种曲风」中锁定速度，在流行、爵士和摇滚之间切换。选择只换节奏，听同一条旋律怎样改变律动。
-- **动手写一段音乐**。打开「旋律与鼓点工作台」，选择空白工程，在网格中写几个音，再加底鼓和军鼓。也可以从鼓机、曲风节奏实验、旋律轮廓或和弦进行带入内容。导出 WAV 试听，保留工程 JSON 以便下次继续修改。
-- **每天学一点**。跟着「30 天音乐通识」完成每天约 10～15 分钟的任务。「我的学习」汇总收藏、最近浏览、未完成和已学完的内容。
+</details>
 
 ## 全站内容
 
-学习区共有 **16 个栏目、287 个条目**。另有独立的[声音图鉴](https://music-lab.wangruofeng007.com/sounds)，收录 **12 类、120 条声音**，每类 10 条，不计入学习进度。数量按独立条目计算，跨栏目快捷入口、词典释义和实验预设不重复计数。
+学习区共有 **18 个栏目、310 个条目**。另有独立的[声音图鉴](https://music-lab.wangruofeng007.com/sounds)，收录 **12 类、504 条声音**，每类 42 条，不计入学习进度。[音乐元素与创作技法](https://music-lab.wangruofeng007.com/elements)另有 **8 类、190 条配方**，也不计入学习进度。数量按独立条目计算，跨栏目快捷入口、词典释义和实验预设不重复计数。
 
-| 栏目       | 条目数 | 可以做什么                                                              |
-| ---------- | -----: | ----------------------------------------------------------------------- |
-| 音乐入门   |     11 | 从节拍和旋律出发，把六个声部叠成一首小曲                                |
-| 声音的秘密 |     15 | 对照波形和频谱，改变琴弦、共振、频率、声像与回声                        |
-| 乐器图鉴   |     80 | 按家族找乐器，放大实物照片，听真实采样和适用乐器的变调短句              |
-| 基础乐理   |     20 | 在 88 键上定位，练习读谱，对照音名、简谱、唱名与频率                    |
-| 节奏实验室 |     14 | 调整拍号、细分和摇摆，体验交错节拍与架子鼓                              |
-| 曲风百科   |     80 | 按分类、情绪、速度、年代、地区、场景筛选并试听                          |
-| 音乐工具箱 |     14 | 使用钢琴、节拍器、鼓机、调音器、指板、和弦反查、移调等工具              |
-| 曲风实验室 |      5 | 同曲换风格、A/B 对比、分轨、曲风关系图谱、盲听                          |
-| 旋律与和声 |      5 | 改变旋律轮廓，比较 14 类和弦和 13 种音阶，使用五度圈与和弦进行编辑器    |
-| 音乐情绪   |      3 | 在情绪地图上找音乐，逐一改变条件，为 15 种场景选择方案                  |
-| 音乐结构   |      3 | 读段落时间轴，对照 9 套曲式示例，自由编排段落                           |
-| 音乐制作   |      6 | 混音、写旋律、调合成器、比较 9 种效果、剪采样、记录制作过程             |
-| 听觉训练   |      6 | 练音高、音程、和弦、乐器、节奏与调式                                    |
-| 学习地图   |      7 | 浏览知识图谱、30 天路线、中英词典、历史与地域、乐团座位、音域、乐器结构 |
-| 作品赏析   |     13 | 读 12 首古典作品的导听与谱例，认识 10 位作曲家                          |
-| 创作助手   |      5 | 组合双语提示词、试听混合编曲、练习描述、分析本地音频、查制作词汇        |
+| 栏目 | 条目数 | 可以做什么 |
+| ---------- | -----: | --- |
+| 音乐入门 | 11 | 从节拍和旋律出发，把六个声部叠成一首小曲 |
+| 声音的秘密 | 15 | 对照波形和频谱，改变琴弦、共振、频率、声像与回声 |
+| 乐器图鉴 | 80 | 按家族找乐器，放大实物照片，听真实采样和适用乐器的变调短句 |
+| 基础乐理 | 20 | 在 88 键上定位，练习读谱，对照音名、简谱、唱名与频率 |
+| 节奏实验室 | 14 | 调整拍号、细分和摇摆，体验交错节拍与架子鼓 |
+| 曲风百科 | 80 | 按分类、情绪、速度、年代、地区、场景筛选并试听 |
+| 音乐工具箱 | 14 | 使用钢琴、节拍器、鼓机、调音器、指板、和弦反查、移调等工具 |
+| 曲风实验室 | 5 | 同曲换风格、A/B 对比、分轨、曲风关系图谱、盲听 |
+| 旋律与和声 | 5 | 改变旋律轮廓，比较 14 类和弦和 13 种音阶，使用五度圈与和弦进行编辑器 |
+| 音乐情绪 | 3 | 在情绪地图上找音乐，逐一改变条件，为 15 种场景选择方案 |
+| 音乐结构 | 3 | 读段落时间轴，对照 9 套曲式示例，自由编排段落 |
+| 音乐制作 | 8 | 混音、写旋律、调合成器、比较 9 种效果、剪采样、记录制作过程、录音与 MIDI 导入、整曲编排 |
+| 听觉训练 | 14 | 练音高、音程、和弦、乐器、节奏、调式、听写、混音与视唱 |
+| 学习地图 | 7 | 浏览知识图谱、30 天路线、中英词典、历史与地域、乐团座位、音域、乐器结构 |
+| 作品赏析 | 13 | 读 12 首古典作品的导听与谱例，认识 10 位作曲家 |
+| 创作助手 | 5 | 组合双语提示词、试听混合编曲、练习描述、分析本地音频、查制作词汇 |
+| 音乐解剖室 | 10 | 在同一张谱上拆听五个声部，按段落定位，换和弦与主奏作对比 |
+| 创作挑战 | 3 | 用三个音写旋律、用生活声音做鼓组、给雨天配乐 |
+
+## 六个创作与学习入口
+
+### 音乐解剖室
+
+从[10 首原创教学小曲](https://music-lab.wangruofeng007.com/dissection)中任选一首。试试[逆风的纸鸢](https://music-lab.wangruofeng007.com/dissection/kite)，点「副歌」，听前两个小节开头的旋律怎样重复。再打开[换轨](https://music-lab.wangruofeng007.com/dissection/switchyard)，从蓄力段听到 Drop，关掉低音或节拍比较。
+
+### 音乐元素与灵感板
+
+从[元素库](https://music-lab.wangruofeng007.com/elements)找节奏型、和弦进行、旋律动机各 30 条，贝斯线、伴奏织体、鼓组过门、编曲手法和转场手法各 20 条。打开[晚风回环](https://music-lab.wangruofeng007.com/elements/chords-evening-cycle)，独听和声，放回合奏，再改变速度、移调或换音色。确认后能带到工作台继续编辑。
+
+在[我的灵感板](https://music-lab.wangruofeng007.com/boards)点「试试雨夜城市」，组合雨声、电钢琴、节奏与和声。还可以加入曲风和 A/B 对比，调整顺序、记录备注、提交到工作台或追加到双语提示词。详见[音乐元素与灵感板](./docs/音乐元素与灵感板.md)。换浏览器时用个人空间的完整备份迁移。
+
+### 听写与创作挑战
+
+[听觉训练](https://music-lab.wangruofeng007.com/ear-training)中的 8 项听写、听辨与视唱练习共有 128 个题位。试试[旋律听写](https://music-lab.wangruofeng007.com/ear-training/melody)或[鼓点听写](https://music-lab.wangruofeng007.com/ear-training/drums)，听题后填入答案，重听并提交，按提示重练。也可以[看谱视唱](https://music-lab.wangruofeng007.com/ear-training/sing)，用麦克风检查单音与拍点。
+
+[创作挑战](https://music-lab.wangruofeng007.com/challenges)提供三份可拆听的参考和独立工作台。用三个音写旋律、用生活声音做鼓组，或为雨天配乐。挑战草稿与普通工作台分开保存。详见[听写与创作挑战](./docs/听写与创作挑战.md)。
+
+### 记录自己的音乐
+
+打开[灵感速记](https://music-lab.wangruofeng007.com/studio/recorder)，哼一段单音旋律，在原声和乐器之间对照试听。校对橙色音符，调整音高与节奏，导出 MIDI 或选取四小节带入工作台。选择「只采样」可录制环境声并送到采样器。也支持导入自己的音频和多轨 MIDI，详见[灵感速记与个人采样](./docs/灵感速记与个人采样.md)。
+
+### 完成自己的作品
+
+打开[作品编排](https://music-lab.wangruofeng007.com/studio/arranger)试听 16 小节的《纸飞机》，把主歌的鼓组提前两小节，再复制副歌做一次变奏。也可以从工作台带入自己的片段，调整段落顺序、声部进出和淡入淡出，保存版本，导出整曲 WAV、MIDI、工程与署名。每首作品最多 32 段、128 小节，本机保留最近 10 个版本。详见[作品编排](./docs/作品编排.md)。
+
+### 我的音乐空间
+
+打开[我的音乐空间](https://music-lab.wangruofeng007.com/library)，按听懂音乐、系统学乐理、练听音、学习编曲、AI 创作辅助或寻找灵感选择下一步。6 条路径各有 5 步。学习进度与答题表现分开统计，少于 5 题时显示「尚未评估」。在「练习表现」中重练错题，在「创作经历」中打开灵感板、速记和作品。换浏览器前可把个人记录和速记原件一起下载，恢复前逐项处理冲突。详见[个人音乐空间与迁移](./docs/个人音乐空间.md)。
+
+## 灵感素材与常用工具
 
 ### 声音图鉴
 
-在声音图鉴按分类、情绪、形态、用途和时长筛选，也可以试搜「机械 低频」或「雨声 Lo-Fi」。点波形从指定位置试听，点名称查看听辨提示和两种创作用法。列表中按左右方向键切换试听，详情页按左右方向键翻页。筛选条件随网址保存，按浏览器后退能恢复列表。
+在[声音图鉴](https://music-lab.wangruofeng007.com/sounds)按分类、制作方式、使用范围、情绪、形态、质感、空间、用途和时长筛选。试搜「机械 低频」或「雨声 Lo-Fi」。点波形从指定位置试听，点名称查看听辨提示和两种创作用法。列表中按左右方向键切换试听，详情页按左右方向键翻页。筛选条件随网址保存，按浏览器后退能恢复列表。
 
-书签按钮将声音加入「我的收藏」，也可以从「我的学习」进入声音收藏。最近试听单独保留 60 条记录，与声音收藏一起纳入学习备份。这 120 条声音由 OpenAI Sound 生成，制作说明见[素材与谱例](./docs/素材与谱例.md)。
+书签按钮将声音加入「我的收藏」，也可以从「我的音乐空间」进入声音收藏。最近试听单独保留 60 条记录，与声音收藏一起纳入学习备份。
+
+图鉴中 120 条由 OpenAI Sound 生成，供试听和提示词参考。另有 352 条取自有逐条许可记录的 FSD50K 音效，32 条由项目内的合成配方生成。具体来源、处理和使用范围见[素材与谱例](./docs/素材与谱例.md)。
+
+打开[声音对比](https://music-lab.wangruofeng007.com/sounds/compare)，从 504 条声音和 80 件乐器中任选两项。除 12 组预设外，新增素材还有 192 组双向对照，可从详情的「对照试听」进入。按 A、B 从头试听，按 Esc 停止，也可以点波形定位。两侧音量独立，可匹配响度或恢复原始比例。复制链接可以分享当前组合，链接不包含音量设置。点「保存对比到灵感板」可在本机保留两侧音量。
+
+没有明确目标时，从[灵感专题](https://music-lab.wangruofeng007.com/sounds?topic=foley)开始。日常鼓组、合成音色、噪声纹理、空间声学、拟音过程、处理前后、听觉错觉和声景漫游各有一组听辨任务。有 60 条声音还介绍了具体制作过程，例如怎样用风扇拟出海浪。
+
+声音详情里的「相似声音」提供听辨线索和对比入口。「适合搭配的曲风」提供编曲建议，两处都可直接试听。
+
+[灵感案例](https://music-lab.wangruofeng007.com/sounds/collections)把已有素材编排成 **30 个场景**。日常、自然、城市、影视、创作各 6 个，每个场景有 4 个声层。试试「雨夜咖啡馆」，先听完整场景，再关掉人声，听听杯子和书页离自己有多近。
+
+点波形从该层入场处开始听，点「独听」只保留这一层。滑杆分别控制音量和左右位置。点声音名称回到原始素材，或从全站搜索按场景名、所用声音找案例。复制链接分享的是场景的默认编排，现场调节只在当前页面生效。场景单独计数，不增加声音数和学习进度。
+
+想把灵感做成片段，可以用以下三条路径。
+
+- [可创作的 384 条声音](https://music-lab.wangruofeng007.com/sounds?access=create)里，试试[前挡风玻璃雨声](https://music-lab.wangruofeng007.com/sounds/windshield-rain)。在采样器截取一段，反向或变速，送到效果器试听，再确认加入工作台。每次进入新工具都可先试听或取消。选「可下载原件」能找到 32 条可直接生成无损 WAV 的合成音效。
+- 在[雨中停车](https://music-lab.wangruofeng007.com/sounds/collections/parked-in-rain)里独听车窗雨点，调节位置。可导出场景 WAV，或把启用的声层按相对入场时间排进四小节。工作台最多容纳 8 条声音轨。已有旋律、鼓点、和声与速度都能保留。
+- 在任意声音或场景点「写双语提示词」，预览后把名称、质感、空间和用法追加到中英文草稿。
+
+工程 JSON 保存声音 ID、版本、选区与参数。原版本缺失时可替换音轨。MIDI 仅包含音符与鼓点，声音轨混入 WAV。含声音素材的导出 WAV 内嵌来源注释，也可以下载独立的「采样署名 TXT」。对外使用前请核对各条许可并保留必要署名。
+
+继续开发时，从[音乐素材架构与实施路线](./docs/音乐素材架构与实施路线.md)查看当前进度、跨库对比的首批用例、声音场景设计和扩库验收清单。
 
 ### 搜索
 
@@ -82,19 +171,15 @@
 - 《纸飞机》是为实验编写的四小节主题。十套编曲共享主旋律的音高和落点，使用本地采样分别渲染旋律、和声、贝斯、节奏、点缀。混音台支持声像、混响和两版设置切换。百科的成品试听与这些分轨示例各自独立。
 - 古典作品以公版乐谱的教学缩编配合导听。播放器展示的是选段，说明文字也会介绍选段以外的内容。版本、图片和音频来源见 [素材与谱例](./docs/素材与谱例.md)。
 
-### 数据与隐私
+## 保存、导出与隐私
 
 - 进度、收藏、错题、练习笔记、节奏和草稿保存在当前站点的 `localStorage`。本机开发地址、不同端口和线上域名各有自己的存储空间。清除站点数据会移除相应记录。
-- 在「我的学习」导出或合并进度、收藏、浏览历史与 30 天计划。作品草稿和笔记需在各自的工具中另存。工程 JSON 保留速度、音色、四小节旋律、和弦、鼓点及轨道开关。WAV 用于试听，MIDI 带有音符、速度和声部控制数据，回放音色取决于接收软件。导出区的「采样署名 TXT」记录当前各轨使用的乐器和来源。
-- 调音器和声音显微镜只在主动选择麦克风时请求权限，需使用 localhost、回环地址或 HTTPS。离开页面、切入搜索、停止或隐藏页面时会释放输入。音频文件在浏览器内处理，单文件上限 100 MB，解码能力受浏览器与内存限制。
+- 灵感速记的原件和编辑结果保存在当前浏览器的 IndexedDB 中，不上传。工程 JSON 仅引用本机录音，清理数据或换浏览器前请下载个人空间完整备份，也可在速记中单独下载原件和 MIDI。
+- 在「我的音乐空间」下载或恢复 `.musiclab` 完整备份。文件**未加密**，含个人音频、MIDI 原件和笔记，请妥善保管。恢复前可以预览冲突并选择保留哪一侧。页尾的旧版学习记录 JSON 只合并学习进度、收藏、历史与通识计划。
+- 灵感速记、视唱、调音器和声音显微镜只在主动选择麦克风时请求权限，需使用 localhost、回环地址或 HTTPS。离开页面、切入搜索、停止或隐藏页面时会释放输入。音频文件在浏览器内处理，单文件上限 100 MB。灵感速记单次录音最多 60 秒，导入音频最多 3 分钟，MIDI 文件最大 8 MB。
 - 本地作品分析给出波形、电平、频段能量和估算拍速，可以写时间点笔记，也可以按声音特征查找 3 段相近的站内示例。结果只适合听感对照，拍速可能出现一倍或半倍误差。
 - 提示词在本机按选项生成，可以带入场景、曲风组合、选中的制作词组和分析结果中的参考配器。手改文本自动保存在本机。无需账号、模型密钥或远程推理服务。
 
-## 自动部署
-
-首次接入时，先在 GitHub 的 Cloudflare Workers and Pages 应用中授权该仓库，再到 Worker 的「设置 → 构建」连接源码。仓库能被搜索到并不代表应用已有权限。
-
-Cloudflare Workers Builds 已连接 GitHub 仓库 `wangruofeng/music-lab`。推送到 `main` 后，Cloudflare 在仓库根目录运行 `npm run build`，再通过 `npx wrangler deploy` 发布到[正式站](https://music-lab.wangruofeng007.com/)。其他分支使用预览构建。
 ## 本地运行
 
 使用 Node.js 20.19+（20.x）或 22.12 及以上版本，在项目根目录运行以下命令。
@@ -112,41 +197,66 @@ npm start
 npm test
 npm run check:assets
 npm run build
-npm run test:browser -- --all-widths
+npm run test:browser -- --all-widths --all-elements
 ```
 
 - `npm test` 使用 Node.js 内置测试运行器，覆盖栏目、页面路径、旧书签、课程引用、图鉴素材、乐理、声部编排、工程、文件格式与信号分析。
 - `npm run check:assets` 需要 FFmpeg 和 ffprobe。检查声音、乐器与曲风素材的编码、尺寸、时长、解码、重复文件和元数据引用。
 - `npm run build` 生成 `dist/`，静态资源配置见 [wrangler.jsonc](./wrangler.jsonc)。
-- 浏览器测试使用本机构建，自动启动独立的本地预览，默认使用已安装的 Chrome。可通过 `MUSIC_BROWSER` 指定浏览器可执行文件。首次使用 WebKit 时运行 `npx playwright install webkit`，之后用 `npm run test:browser -- --webkit` 测试。`--fast` 跳过逐页巡检。测试用合成信号模拟麦克风，不读取硬件。更多细节见 [验收清单](./docs/验收.md)。
+浏览器测试在独立会话中打开本机构建，默认使用 Chrome。可用 `MUSIC_BROWSER` 指定可执行文件。首次测试 WebKit 先运行 `npx playwright install webkit`，再运行 `npm run test:browser -- --webkit --fast`。录音测试使用模拟输入，不访问真实麦克风。
+
+按需选择专项参数，例如 `npm run test:browser -- --song`。操作步骤、测试边界和本轮结果见[验收清单](./docs/验收.md)。
+
+| 参数 | 验证内容 |
+| --- | --- |
+| `--dissection` | 分段、独听、循环、换和弦与失败重试 |
+| `--elements --all-elements` | 灵感板、工作台联动及全部 190 条配方的播放信号 |
+| `--practice` | 听写、错题重练、视唱与创作挑战 |
+| `--recorder` | 音频和 MIDI 录入、编辑、个人采样与原件删除 |
+| `--song` | 整曲时序、版本、素材修复和实际导出 |
+| `--space` | 路径、备份恢复、冲突处理和写入失败回滚 |
+| `--inspiration` | 声音图鉴、场景、筛选、剪辑和授权范围 |
+
+## 自动部署
+
+首次接入时，先在 GitHub 的 Cloudflare Workers and Pages 应用中授权该仓库，再到 Worker 的「设置 → 构建」连接源码。仓库能被搜索到并不代表应用已有权限。
+
+Cloudflare Workers Builds 已连接 GitHub 仓库 `wangruofeng/music-lab`。推送到 `main` 后，Cloudflare 在仓库根目录运行 `npm run build`，再通过 `npx wrangler deploy` 发布到[正式站](https://music-lab.wangruofeng007.com/)。其他分支使用预览构建。
 
 ## 项目结构
 
-| 路径                                                                                                                                                                                             | 职责                                     |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
-| [src/data.js](./src/data.js)、[src/studio/catalog.js](./src/studio/catalog.js)                                                                                                                   | 汇总栏目、条目、固定编号和工具入口       |
-| [src/main.js](./src/main.js)、[src/studio/shelf.js](./src/studio/shelf.js)                                                                                                                       | 路由、收藏、学习记录和关联推荐           |
-| [src/search.js](./src/search.js)、[src/search-view.js](./src/search-view.js)                                                                                                                     | 搜索匹配、结果面板和词典筛选             |
-| [src/art.js](./src/art.js)、[src/theory.js](./src/theory.js)                                                                                                                                     | 卡片插图和可试听的基础乐理图             |
-| [src/lab.js](./src/lab.js)、[src/studio/foundations.js](./src/studio/foundations.js)                                                                                                             | 基础实验、乐器、钢琴、鼓机与节拍器       |
-| [src/studio/views/](./src/studio/views/)                                                                                                                                                         | 各实验页面，按交互类型注册               |
-| [src/studio/audio.js](./src/studio/audio.js)、[src/studio/transport.js](./src/studio/transport.js)                                                                                               | Web Audio 采样、调度、独立轨渲染和混音   |
-| [src/studio/score.js](./src/studio/score.js)、[src/studio/forms.js](./src/studio/forms.js)                                                                                                       | 四小节主题、配器和段落编排               |
+| 路径 | 职责 |
+| --- | --- |
+| [src/data.js](./src/data.js)、[src/studio/catalog.js](./src/studio/catalog.js) | 汇总栏目、条目、固定编号和工具入口 |
+| [src/main.js](./src/main.js)、[src/studio/shelf.js](./src/studio/shelf.js) | 路由、收藏、学习记录和关联推荐 |
+| [src/search.js](./src/search.js)、[src/search-view.js](./src/search-view.js) | 搜索匹配、结果面板和词典筛选 |
+| [src/art.js](./src/art.js)、[src/theory.js](./src/theory.js) | 卡片插图和可试听的基础乐理图 |
+| [src/lab.js](./src/lab.js)、[src/studio/foundations.js](./src/studio/foundations.js) | 基础实验、乐器、钢琴、鼓机与节拍器 |
+| [src/studio/views/](./src/studio/views/) | 各实验页面，按交互类型注册 |
+| [src/studio/audio.js](./src/studio/audio.js)、[src/studio/transport.js](./src/studio/transport.js) | Web Audio 采样、调度、独立轨渲染和混音 |
+| [src/studio/dissection/](./src/studio/dissection/)、[拆听界面](./src/studio/views/dissection.js) | 教学曲谱、段落与五声部渲染 |
+| [src/sounds/](./src/sounds/)、[src/elements/](./src/elements/) | 声音与许可、场景、音乐元素、灵感板 |
+| [src/practice/](./src/practice/)、[src/capture/](./src/capture/) | 题库与评分、录音分析、MIDI 和本机原件 |
+| [src/space/](./src/space/) | 目标路径、个人记录、备份预览与冲突合并 |
+| [src/song/](./src/song/)、[src/studio/views/arranger.js](./src/studio/views/arranger.js) | 整曲时间线、版本管理、分段渲染与导出 |
+| [src/studio/score.js](./src/studio/score.js)、[src/studio/forms.js](./src/studio/forms.js) | 四小节主题、配器和段落编排 |
 | [src/studio/music.js](./src/studio/music.js)、[src/studio/project.js](./src/studio/project.js)、[src/studio/dsp.js](./src/studio/dsp.js)、[src/studio/similarity.js](./src/studio/similarity.js) | 乐理计算、MIDI / WAV、工程校验与信号分析 |
-| [src/studio/classics.js](./src/studio/classics.js)、[src/studio/guide.js](./src/studio/guide.js)                                                                                                 | 公版谱例、导听、课程和词典               |
-| [scripts/](./scripts/)、[tests/](./tests/)                                                                                                                                                       | 素材检查、浏览器巡检和单元测试           |
+| [src/studio/classics.js](./src/studio/classics.js)、[src/studio/guide.js](./src/studio/guide.js) | 公版谱例、导听、课程和词典 |
+| [scripts/](./scripts/)、[tests/](./tests/) | 素材检查、浏览器巡检和单元测试 |
 
 ### 页面路径
 
-首页使用 `/`，「我的学习」使用 `/library`。栏目和条目采用小写英文路径，单词用短横线分隔。例如曲风实验室是 `/genre-lab`，曲风对比器是 `/genre-lab/compare`，虚拟钢琴是 `/tools/virtual-piano`。打开旧版数字书签时，地址栏会自动换成对应的新路径。
+首页使用 `/`，「我的音乐空间」沿用 `/library`。栏目和条目采用小写英文路径，单词用短横线分隔。例如曲风实验室是 `/genre-lab`，曲风对比器是 `/genre-lab/compare`，虚拟钢琴是 `/tools/virtual-piano`。打开旧版数字书签时，地址栏会自动换成对应的新路径。
 
 开发和预览由 Vite 处理深层路径。Cloudflare Workers 的静态资源配置已启用单页应用回退。使用其他托管服务时，保留静态资源请求，将页面导航回退到 `/index.html`，确保直接打开和刷新都能加载页面。
 
 ### 维护内容
 
+[全站产品路线](./docs/产品规划与开发路线.md)汇总六期功能与数据流。[声音素材路线](./docs/音乐素材架构与实施路线.md)单独记录图鉴、对比、案例与创作联动的扩库流程。
+
 栏目和条目仍用从零开始的固定编号关联素材、学习进度和旧书签。新增内容时，在数据列表和 [src/routes.js](./src/routes.js) 的对应栏目末尾同步追加条目与路径名。修改展示名称时保留已有路径。站内链接使用 `groupPath(g)` 和 `pathFor(id)` 生成。
 
-- 声音图鉴使用独立的 `sound:<slug>` 标识。在 [entries.json](./src/sounds/entries.json) 中添加档案，在 `public/sounds/` 放入同名 MP3，然后运行 `npm run index:sounds` 更新波形。保留已发布的 slug，路由和搜索随目录自动更新。
+- 声音图鉴使用独立的 `sound:<slug>` 标识。初始版本见 [entries.json](./src/sounds/entries.json)，新增档案按分类放在 [library](./src/sounds/library/)，在 `public/sounds/` 放入同名 MP3。更换声音或乐器的试听文件后，运行 `npm run index:sounds` 更新波形、响度和听感特征。保留已发布的 slug，路由和搜索随目录自动更新。
 - 新增互动实验时，在 `src/studio/catalog.js` 追加定义，在 `src/studio/views/` 导出对应的 `views` 映射，同时补齐卡片插图、相关链接和测试。
 - 乐器的说明、家族与音域位于 [src/studio/instruments.js](./src/studio/instruments.js)。图片、音源和署名按 [素材说明](./docs/素材与谱例.md) 维护。变调试听前需核对采样的实际基音。
 - 曲风的前 20 条档案见 [src/genres.js](./src/genres.js)，后续条目见 [src/genre-expansion.js](./src/genre-expansion.js)。新曲风追加到最后，配套高清图 `N.webp`、缩略图 `N-sm.webp` 和 15～30 秒的试听 `N.mp3`。修改试听后运行 `npm run index:audio` 重建 [声音特征索引](./src/studio/listening-index.json)。详情逻辑见 [src/genre-view.js](./src/genre-view.js)。

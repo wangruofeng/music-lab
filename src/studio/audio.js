@@ -157,7 +157,9 @@ function evict() {
     decodedBytes -= entry.size;
   }
 }
-export async function loadBuffer(url) {
+class AudioVersionError extends Error {}
+export async function loadBuffer(url, version) {
+  if (version) url += "?v=" + encodeURIComponent(version);
   const hit = cache.get(url);
   if (hit) {
     cache.delete(url);
@@ -171,7 +173,19 @@ export async function loadBuffer(url) {
       if (!r.ok) throw new Error("找不到音源");
       return r.arrayBuffer();
     })
-    .then((bytes) => ctx.decodeAudioData(bytes))
+    .then(async (bytes) => {
+      if (version && globalThis.crypto?.subtle) {
+        const digest = new Uint8Array(
+          await crypto.subtle.digest("SHA-256", bytes),
+        );
+        const hash = [...digest.slice(0, 8)]
+          .map((v) => v.toString(16).padStart(2, "0"))
+          .join("");
+        if (hash !== version)
+          throw new AudioVersionError("音频与清单版本不符，请刷新后重试。");
+      }
+      return ctx.decodeAudioData(bytes);
+    })
     .then((buf) => {
       entry.size =
         buf.numberOfChannels * buf.length * Float32Array.BYTES_PER_ELEMENT;
@@ -179,8 +193,9 @@ export async function loadBuffer(url) {
       evict();
       return buf;
     })
-    .catch(() => {
+    .catch((error) => {
       cache.delete(url);
+      if (error instanceof AudioVersionError) throw error;
       throw new Error("音源加载失败，请检查网络后重试。");
     });
   cache.set(url, entry);

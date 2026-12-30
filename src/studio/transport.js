@@ -1,7 +1,10 @@
+import { isLocal } from "../capture/store.js";
+import { renderClipTrack, silentTrack } from "../sounds/clip-audio.js";
+import { issueFor } from "../sounds/clips.js";
 import { samples, sampleEvent, context, routed, stopSource } from "./audio.js";
 import { gainFor } from "./score.js";
 import { wav, midi } from "./music.js";
-import { saveAttribution } from "./credits.js";
+import { saveAttribution, attributionText } from "./credits.js";
 import {
   clamp,
   icon,
@@ -15,28 +18,8 @@ import {
   saveFile,
 } from "./ui.js";
 
-export function driveCurve(amount) {
-  return Float32Array.from(
-    { length: 2049 },
-    (_, i) => Math.tanh((i / 1024 - 1) * amount) / Math.tanh(amount),
-  );
-}
-export function roomIR(ctx, seconds) {
-  const buffer = ctx.createBuffer(
-    2,
-    Math.max(1, Math.floor(ctx.sampleRate * seconds)),
-    ctx.sampleRate,
-  );
-  let seed = 11;
-  for (let ch = 0; ch < 2; ch++) {
-    const data = buffer.getChannelData(ch);
-    for (let n = 0; n < data.length; n++) {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      data[n] = (seed / 2147483648 - 1) * (1 - n / data.length) ** 2;
-    }
-  }
-  return buffer;
-}
+import { driveCurve } from "./effects.js";
+export { roomIR, driveCurve } from "./effects.js";
 const cache = new Map();
 async function renderTrack(track, bpm, beats, bank) {
   const rate = 44100,
@@ -88,50 +71,96 @@ async function renderTrack(track, bpm, beats, bank) {
   const a = full.getChannelData(0),
     b = output.getChannelData(0);
   b.set(a.subarray(0, b.length));
-  for (let j = b.length; j < a.length; j++)
-    b[j - b.length] += a[j] * Math.min(1, (a.length - j) / 512);
+  if (track.linear) {
+    const end = Math.round(track.cutoff * step * rate);
+    b.fill(0, end);
+    for (let j = 1; j <= 128; j++) b[end - j] *= j / 128;
+  } else
+    for (let j = b.length; j < a.length; j++)
+      b[j - b.length] += a[j] * Math.min(1, (a.length - j) / 512);
   const trim = 10 ** ((track.trim ?? 0) / 20);
   for (let j = 0; j < b.length; j++) b[j] *= trim;
   return output;
 }
-export async function renderParts(parts, bpm, beats = 16) {
+// 编辑的是节拍区间，渲染后再映射为采样点。只处理新生成的轨道缓冲区。
+async function renderBed(track, bpm, beats) {
+  const audio = await renderClipTrack(track.clip, bpm, beats);
+  if (!track.regions) return audio;
+  const gains = new Float32Array(audio.length);
+  for (const { at, len, gain } of track.regions) {
+    const from = Math.round((audio.length * at) / beats),
+      to = Math.round((audio.length * (at + len)) / beats);
+    const prev = gains[from - 1] || 0;
+    gains.fill(gain, from, to);
+    const fade = Math.min(512, Math.floor((to - from) / 2));
+    const continuing = track.regions.some((r) => r.at === at + len);
+    for (let k = 0; k < fade; k++) {
+      if (!prev) gains[from + k] *= k / fade;
+      if (!continuing) gains[to - 1 - k] *= k / fade;
+    }
+  }
+  for (let i = 0; i < audio.numberOfChannels; i++) {
+    const samples = audio.getChannelData(i);
+    for (let j = 0; j < samples.length; j++) samples[j] *= gains[j];
+  }
+  return audio;
+}
+export async function renderParts(parts, bpm, beats = 16, onUnavailable) {
   const bank = await samples(parts.flatMap((p) => p.events));
   return Promise.all(
-    parts.map((track) => {
-      const key = JSON.stringify([bpm, beats, track]);
-      if (!cache.has(key)) {
-        cache.set(
-          key,
-          renderTrack(track, bpm, beats, bank).catch((error) => {
-            cache.delete(key);
-            throw error;
-          }),
-        );
-        if (cache.size > 20) cache.delete(cache.keys().next().value);
+    parts.map((track, index) => {
+      // 个人录音每次构建都从本机核对原件，删除后不能从长期缓存还原。
+      const key = isLocal(track.clip)
+        ? null
+        : JSON.stringify([bpm, beats, track]);
+      let rendered = key && cache.get(key);
+      if (!rendered) {
+        rendered = track.clip
+          ? renderBed(track, bpm, beats)
+          : renderTrack(track, bpm, beats, bank);
+        if (key) {
+          cache.set(key, rendered);
+          rendered.catch(() => {
+            if (cache.get(key) === rendered) cache.delete(key);
+          });
+          while (cache.size > (beats > 32 ? 7 : 20))
+            cache.delete(cache.keys().next().value);
+        }
       }
-      return cache.get(key);
+      if (!track.clip || !onUnavailable) return rendered;
+      // 网络故障只影响本轨。缓存不保存静音占位，重试仍会重新取音。
+      return rendered.catch((error) => {
+        onUnavailable(index, error.message);
+        return silentTrack(bpm, beats);
+      });
     }),
   );
 }
+// 编曲轨和场景声层共享音量、独听及声像。一个声层允许多个片段交叉淡化。
+export function mixChannel(ctx, dest, mix, i, monitor = false) {
+  const gain = ctx.createGain(),
+    pan = ctx.createStereoPanner();
+  gain.gain.value = gainFor(mix, i);
+  pan.pan.value = mix[i].pan / 100;
+  gain.connect(pan);
+  let meter;
+  if (monitor) {
+    meter = ctx.createAnalyser();
+    meter.fftSize = 256;
+    pan.connect(meter).connect(dest);
+  } else pan.connect(dest);
+  return { gain, pan, meter };
+}
 export function mixNodes(ctx, dest, buffers, mix, monitor = false) {
   return buffers.map((buffer, i) => {
-    const gain = ctx.createGain(),
-      pan = ctx.createStereoPanner(),
-      source = ctx.createBufferSource();
-    gain.gain.value = gainFor(mix, i);
-    pan.pan.value = mix[i].pan / 100;
+    const channel = mixChannel(ctx, dest, mix, i, monitor);
+    const source = ctx.createBufferSource();
     source.buffer = buffer;
-    const out = source.connect(gain).connect(pan);
-    let meter;
-    if (monitor) {
-      meter = ctx.createAnalyser();
-      meter.fftSize = 256;
-      out.connect(meter).connect(dest);
-    } else out.connect(dest);
-    return { gain, pan, source, meter };
+    source.connect(channel.gain);
+    return { ...channel, source };
   });
 }
-export async function mixdown(buffers, mix, fx) {
+export async function mixdown(buffers, mix, fx, { raw = false } = {}) {
   const ctx = new OfflineAudioContext(
     2,
     buffers[0].length,
@@ -143,15 +172,18 @@ export async function mixdown(buffers, mix, fx) {
   const channels = mixNodes(ctx, destination, buffers, mix);
   for (const ch of channels) ch.source.start();
   const result = await ctx.startRendering();
+  return raw ? result : finishMix(result);
+}
+export function finishMix(result) {
   let peak = 0;
-  for (let i = 0; i < 2; i++)
+  for (let i = 0; i < result.numberOfChannels; i++)
     for (const value of result.getChannelData(i))
       peak = Math.max(peak, Math.abs(value));
   if (peak < 1e-6)
     throw new Error("当前混音是静音，请启用至少一条有声音的音轨。");
   // 保留推子之间和不同导出之间的音量比例，只对过高的峰值留出余量。
   const scale = Math.min(1, 0.94 / peak);
-  for (let ch = 0; ch < 2; ch++) {
+  for (let ch = 0; ch < result.numberOfChannels; ch++) {
     const data = result.getChannelData(ch);
     for (let i = 0; i < data.length; i++)
       data[i] *= scale * Math.min(1, i / 128, (data.length - 1 - i) / 320);
@@ -182,6 +214,7 @@ export function transport(
     fx,
     monitor = false,
     beats = 16,
+    loopBounds = () => [0, 1],
   },
 ) {
   let position = 0,
@@ -189,6 +222,9 @@ export function transport(
     channels = [],
     started = 0,
     origin = 0,
+    repeatFrom = 0,
+    repeatTo = 1,
+    repeating = false,
     current = null,
     version = 0,
     run = null,
@@ -209,7 +245,9 @@ export function transport(
       origin +
       Math.max(0, context().currentTime - started) /
         current.buffers[0].duration;
-    return loop.checked ? phase % 1 : Math.min(phase, 1);
+    return repeating
+      ? repeatFrom + ((phase - repeatFrom) % (repeatTo - repeatFrom))
+      : Math.min(phase, 1);
   }
   function halt() {
     if (active) position = now();
@@ -228,9 +266,13 @@ export function transport(
     const destination = fx ? fx(ctx, bus) : bus;
     channels = mixNodes(ctx, destination, current.buffers, getMix(), monitor);
     origin = position;
+    repeating = loop.checked;
+    [repeatFrom, repeatTo] = loopBounds(position);
     started = ctx.currentTime + 0.025;
     for (const { source } of channels) {
-      source.loop = loop.checked;
+      source.loop = repeating;
+      source.loopStart = repeatFrom * source.buffer.duration;
+      source.loopEnd = repeatTo * source.buffer.duration;
       source.start(started, origin * source.buffer.duration);
     }
     listening(s, run, "listen", "暂停");
@@ -272,12 +314,18 @@ export function transport(
       try {
         const parts = getScore(),
           bpm = s.num("tempo");
-        const buffers = await renderParts(parts, bpm, beats);
+        const unavailable = new Map();
+        const buffers = await renderParts(parts, bpm, beats, (i, message) =>
+          unavailable.set(i, message),
+        );
         if (s.signal.aborted || ver !== version) return;
         const restart = active || requested;
         halt();
-        current = { buffers, parts, bpm };
-        ready(buffers, parts);
+        const tracks = parts.map((p, i) =>
+          unavailable.has(i) ? { ...p, unavailable: unavailable.get(i) } : p,
+        );
+        current = { buffers, parts: tracks, bpm };
+        ready(buffers, tracks);
         draw();
         if (restart) {
           s.el("listen").innerHTML = icon("play") + "播放";
@@ -326,17 +374,36 @@ export function transport(
   s.on("seek", "input", () => seekTo(+seek.value / 100));
   if (s.el("attribution"))
     s.click("attribution", () => {
-      if (current && !pending) saveAttribution(name, current.parts, getMix());
+      if (current && !pending)
+        return saveAttribution(name, current.parts, getMix());
     });
   if (s.el("wav"))
     s.click("wav", async (e, b) => {
       if (!current || pending) return;
+      const missing = current.parts.find(
+        (p, i) =>
+          p.clip &&
+          gainFor(getMix(), i) > 0 &&
+          (p.unavailable || issueFor(p.clip)),
+      );
+      if (missing)
+        throw new Error(
+          "有声音不可用，请先替换、关闭或移除对应音轨，也可在网络恢复后重试。",
+        );
       const original = b.innerHTML;
       b.disabled = true;
       b.textContent = "正在导出";
       try {
-        const mix = await mixdown(current.buffers, getMix(), fx);
-        if (!s.signal.aborted) saveFile(name + ".wav", wav(mix), "audio/wav");
+        const { buffers, parts } = current;
+        const settings = structuredClone(getMix());
+        const [audio, credits] = await Promise.all([
+          mixdown(buffers, settings, fx),
+          parts.some((p) => p.clip)
+            ? attributionText(name, parts, settings)
+            : "",
+        ]);
+        if (!s.signal.aborted)
+          saveFile(name + ".wav", wav(audio, credits), "audio/wav");
       } finally {
         b.disabled = pending;
         b.innerHTML = original;
@@ -346,12 +413,14 @@ export function transport(
     s.click("midi", () => {
       if (!current || pending) return;
       const mix = getMix();
-      const parts = current.parts.map((p, i) => ({
-        ...p,
-        pan: mix[i].pan,
-        volume: mix[i].volume,
-        events: gainFor(mix, i) > 0 ? p.events : [],
-      }));
+      const parts = current.parts
+        .map((p, i) => ({
+          ...p,
+          pan: mix[i].pan,
+          volume: mix[i].volume,
+          events: gainFor(mix, i) > 0 ? p.events : [],
+        }))
+        .filter((p) => !p.clip);
       if (!parts.some((p) => p.events.length))
         throw new Error("没有可以导出的音符。");
       saveFile(name + ".mid", midi(parts, current.bpm, beats), "audio/midi");

@@ -1,0 +1,770 @@
+[
+  {
+    "slug": "toilet-flush",
+    "name": "马桶冲水",
+    "en": "Toilet Flush",
+    "mood": "忙碌",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "水润",
+    "space": "室内",
+    "tags": [
+      "旋涡",
+      "水管",
+      "浴室"
+    ],
+    "listen": "水的低鸣和小气泡分别在哪个时刻最突出？",
+    "ideas": [
+      "把漩涡加速的部分放在一段夸张转场里。",
+      "从两条里各截一阵气泡，交替铺在低沉的水声上。"
+    ],
+    "reference": "drain-swirl",
+    "contrast": "sink-water",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "front-door-knock",
+    "name": "门前轻叩",
+    "en": "Front Door Knock",
+    "mood": "期待",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "闷厚",
+    "space": "室内",
+    "tags": [
+      "敲门",
+      "木板",
+      "敲击"
+    ],
+    "listen": "一声轻叩和三次敲击怎样改变你对门外人的想象？",
+    "ideas": [
+      "把轻叩放在对白停顿处，先引出门外的人。",
+      "把三下拆开，逐次拉长空隙，试着从催促变成试探。"
+    ],
+    "reference": "wood-knock",
+    "contrast": "triple-knock",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "spacebar",
+    "name": "空格键",
+    "en": "Pressing the Space Bar",
+    "mood": "利落",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "清脆",
+    "space": "近场",
+    "tags": [
+      "键盘",
+      "输入",
+      "办公"
+    ],
+    "listen": "能从一串打字声中找出和空格键一样重的那一下吗？",
+    "ideas": [
+      "把空格键的回弹压在军鼓下面。",
+      "每敲一小串字加一声空格，试着只靠键盘给句子断句。"
+    ],
+    "reference": "typewriter",
+    "contrast": "keyboard-typing",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "paper-cut",
+    "name": "纸张剪切",
+    "en": "Scissors Cutting Paper",
+    "mood": "利落",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "纸面",
+      "文具",
+      "手工"
+    ],
+    "listen": "同样接触纸面，剪刀和铅笔哪一种留下更长的摩擦？",
+    "ideas": [
+      "把剪刀合拢的短响当作纸片切换的拍点。",
+      "沿同一条线安排先画后剪，比较短促开合和连贯拖动的节奏。"
+    ],
+    "reference": "writing-pencil",
+    "contrast": "pencil-strokes",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "sink-water",
+    "name": "水龙头冲水池",
+    "en": "Tap Water Hitting a Sink",
+    "mood": "清新",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "水润",
+    "space": "室内",
+    "tags": [
+      "旋涡",
+      "水管",
+      "浴室"
+    ],
+    "listen": "水的低鸣和小气泡分别在哪个时刻最突出？",
+    "ideas": [
+      "保留水冲进池底的空腔声，让人听出瓷面的形状。",
+      "从两条里各截一阵气泡，交替铺在低沉的水声上。"
+    ],
+    "reference": "drain-swirl",
+    "contrast": "toilet-flush",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "close-clock",
+    "name": "近听走钟",
+    "en": "Ticking Clock Up Close",
+    "mood": "紧张",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "清脆",
+    "space": "近场",
+    "tags": [
+      "钟表",
+      "秒针",
+      "时间"
+    ],
+    "listen": "听滴答之间的空白，哪一条更容易听出房间的底噪？",
+    "ideas": [
+      "将近处的走钟放大，给等待的画面增加压力。",
+      "对齐第一拍后让两只钟一起走，听拍点会不会慢慢错开。"
+    ],
+    "reference": "clock-tick",
+    "contrast": "antique-clock",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "interior-door",
+    "name": "室内合门",
+    "en": "Interior Door",
+    "mood": "平静",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "闷厚",
+    "space": "室内",
+    "tags": [
+      "关门",
+      "门闩",
+      "轻重"
+    ],
+    "listen": "撞击结束后，哪扇门还能听到门框的振动？",
+    "ideas": [
+      "让轻合门落在人物离开画面之后。",
+      "给同一段离开房间的动作各配一次，听力度如何改变情绪。"
+    ],
+    "reference": "door-latch",
+    "contrast": "metal-door-slam",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "metal-door-slam",
+    "name": "铁门猛关",
+    "en": "Metal Door Slam",
+    "mood": "震撼",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "金属",
+    "space": "室内",
+    "tags": [
+      "关门",
+      "门闩",
+      "轻重"
+    ],
+    "listen": "撞击结束后，哪扇门还能听到门框的振动？",
+    "ideas": [
+      "把铁门余振当作冲击音的尾部，削去过亮的瞬间。",
+      "给同一段离开房间的动作各配一次，听力度如何改变情绪。"
+    ],
+    "reference": "door-latch",
+    "contrast": "interior-door",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "sliding-glass",
+    "name": "玻璃门滑动",
+    "en": "Sliding Glass",
+    "mood": "清新",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "清脆",
+    "space": "室内",
+    "tags": [
+      "推拉",
+      "滑轨",
+      "门"
+    ],
+    "listen": "门滑到尽头前，哪一条轨道磨擦更连续？",
+    "ideas": [
+      "用玻璃门的小颤音标出店门打开。",
+      "交换两扇门的滑动和停止段，试着改变门板的材质。"
+    ],
+    "reference": "door-latch",
+    "contrast": "wardrobe-slide",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "elevator-doors",
+    "name": "电梯合门",
+    "en": "Elevator Doors",
+    "mood": "利落",
+    "form": "单次",
+    "use": "转场",
+    "texture": "金属",
+    "space": "室内",
+    "tags": [
+      "开关",
+      "机门",
+      "锁扣"
+    ],
+    "listen": "自动闭合和用手扳开时，卡扣的声音一个在前一个在后吗？",
+    "ideas": [
+      "在电梯完全合拢时切到安静的轿厢。",
+      "只用两声锁扣交代先开后关，试着不靠低频说明设备尺寸。"
+    ],
+    "reference": "light-switch",
+    "contrast": "microwave-open",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "bathroom-hinge",
+    "name": "浴室门轴",
+    "en": "Bathroom Hinge",
+    "mood": "神秘",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "尖锐",
+    "space": "室内",
+    "tags": [
+      "门轴",
+      "摩擦",
+      "吱呀"
+    ],
+    "listen": "跟着吱呀声的音高走，哪扇门的运动听起来更犹豫？",
+    "ideas": [
+      "把门轴的上扬轻轻叠在高音弦乐后。",
+      "把两条各减速一点，用音高曲线表现推门的快慢。"
+    ],
+    "reference": "door-latch",
+    "contrast": "wood-door-creak",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "microwave-start",
+    "name": "微波炉启动",
+    "en": "Microwave Start",
+    "mood": "平静",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "低沉",
+    "space": "室内",
+    "tags": [
+      "微波炉",
+      "厨房",
+      "计时"
+    ],
+    "listen": "稳定嗡鸣停下后，铃声的高频显得有多突出？",
+    "ideas": [
+      "用启动后的嗡声填满等候的一段空白。",
+      "在启动和到时之间删掉大段时间，保留开头和结尾表现时间流逝。"
+    ],
+    "reference": "alarm-clock",
+    "contrast": "microwave-ding",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "sink-fill-cup",
+    "name": "水池接水",
+    "en": "Sink Fill Cup",
+    "mood": "清新",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "水润",
+    "space": "室内",
+    "tags": [
+      "餐具",
+      "厨房",
+      "水池"
+    ],
+    "listen": "水流遮住了哪些器皿细节，挪动盘子时又能听清哪些边缘？",
+    "ideas": [
+      "将接水的增长声做成一条渐满的音量曲线。",
+      "先放水再端盘子，移开两个最响的起音让动作更清楚。"
+    ],
+    "reference": "ceramic-taps",
+    "contrast": "plate-movement",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "key-bundle",
+    "name": "摇晃钥匙串",
+    "en": "Shaking a Bunch of Keys",
+    "mood": "轻快",
+    "form": "起伏",
+    "use": "节奏点缀",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "钥匙",
+      "数量",
+      "随身物"
+    ],
+    "listen": "能从钥匙串密集的颤动里分辨出几种不同的金属音高？",
+    "ideas": [
+      "把串钥匙的晃动铺在八分音符后面。",
+      "用一声单钥匙带起整串，逐层增加高频的密度。"
+    ],
+    "reference": "keys-jingle",
+    "contrast": "single-key",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "microwave-ding",
+    "name": "微波炉到时铃",
+    "en": "Microwave Ding",
+    "mood": "明快",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "明亮",
+    "space": "室内",
+    "tags": [
+      "微波炉",
+      "厨房",
+      "计时"
+    ],
+    "listen": "稳定嗡鸣停下后，铃声的高频显得有多突出？",
+    "ideas": [
+      "让清亮的一声代替倒计时最后的数字。",
+      "在启动和到时之间删掉大段时间，保留开头和结尾表现时间流逝。"
+    ],
+    "reference": "alarm-clock",
+    "contrast": "microwave-start",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "plate-movement",
+    "name": "餐盘挪动",
+    "en": "Plate Movement",
+    "mood": "忙碌",
+    "form": "间歇",
+    "use": "空间塑造",
+    "texture": "坚硬",
+    "space": "室内",
+    "tags": [
+      "餐具",
+      "厨房",
+      "水池"
+    ],
+    "listen": "水流遮住了哪些器皿细节，挪动盘子时又能听清哪些边缘？",
+    "ideas": [
+      "用餐盘挪动的碎响引出桌边的人。",
+      "先放水再端盘子，移开两个最响的起音让动作更清楚。"
+    ],
+    "reference": "ceramic-taps",
+    "contrast": "sink-fill-cup",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "drawer-cycle",
+    "name": "抽屉开合",
+    "en": "Drawer Cycle",
+    "mood": "忙碌",
+    "form": "起伏",
+    "use": "节奏点缀",
+    "texture": "空心",
+    "space": "室内",
+    "tags": [
+      "抽屉",
+      "开合",
+      "办公"
+    ],
+    "listen": "听拉出和推回两次重音，中间哪一段能听见滑轨的纹理？",
+    "ideas": [
+      "让抽屉的来回动作充当一小节的两个边界。",
+      "把滑动段剪短一半，比较两种开合动作的紧迫感。"
+    ],
+    "reference": "door-latch",
+    "contrast": "office-drawer",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "dropped-keys",
+    "name": "钥匙落地",
+    "en": "Dropped Keys",
+    "mood": "急促",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "钥匙",
+      "金属",
+      "落下"
+    ],
+    "listen": "同样是几件金属相撞，哪些小声响能让你听出物体落在地上？",
+    "ideas": [
+      "用钥匙触地后连续的细响延长意外的一瞬。",
+      "交换最响的碰撞和后面的小弹跳，试试听者还能否辨认物件。"
+    ],
+    "reference": "keys-jingle",
+    "contrast": "kitchen-spoons",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "triple-knock",
+    "name": "三下敲门",
+    "en": "Triple Knock",
+    "mood": "期待",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "圆润",
+    "space": "室内",
+    "tags": [
+      "敲门",
+      "木板",
+      "敲击"
+    ],
+    "listen": "一声轻叩和三次敲击怎样改变你对门外人的想象？",
+    "ideas": [
+      "让三连敲的最后一下对齐下一小节开头。",
+      "把三下拆开，逐次拉长空隙，试着从催促变成试探。"
+    ],
+    "reference": "wood-knock",
+    "contrast": "front-door-knock",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "antique-clock",
+    "name": "老挂钟走时",
+    "en": "Antique Clock",
+    "mood": "怀旧",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "空心",
+    "space": "室内",
+    "tags": [
+      "钟表",
+      "秒针",
+      "时间"
+    ],
+    "listen": "听滴答之间的空白，哪一条更容易听出房间的底噪？",
+    "ideas": [
+      "把老挂钟压低放在对白后面，留出旧屋的气息。",
+      "对齐第一拍后让两只钟一起走，听拍点会不会慢慢错开。"
+    ],
+    "reference": "clock-tick",
+    "contrast": "close-clock",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "office-drawer",
+    "name": "办公桌抽屉",
+    "en": "Office Drawer",
+    "mood": "利落",
+    "form": "起伏",
+    "use": "节奏点缀",
+    "texture": "坚硬",
+    "space": "室内",
+    "tags": [
+      "抽屉",
+      "开合",
+      "办公"
+    ],
+    "listen": "听拉出和推回两次重音，中间哪一段能听见滑轨的纹理？",
+    "ideas": [
+      "保留办公桌抽屉停住的轻碰，暗示手在找东西。",
+      "把滑动段剪短一半，比较两种开合动作的紧迫感。"
+    ],
+    "reference": "door-latch",
+    "contrast": "drawer-cycle",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "wooden-drawer",
+    "name": "木抽屉滑轨",
+    "en": "Wooden Drawer",
+    "mood": "沉重",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "木器",
+      "滑动",
+      "家具"
+    ],
+    "listen": "持续推拉与松动晃动，哪种摩擦里能听到更多短促碰撞？",
+    "ideas": [
+      "把木滑轨放慢，用作重物拖过地面的近景。",
+      "把同一声碰撞接在两种摩擦后面，比较物件松紧程度。"
+    ],
+    "reference": "wood-knock",
+    "contrast": "door-rattle",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "spoon-stir",
+    "name": "金属勺搅拌",
+    "en": "Stirring with a Metal Spoon",
+    "mood": "明快",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "清脆",
+    "space": "近场",
+    "tags": [
+      "餐具",
+      "摩擦",
+      "厨房"
+    ],
+    "listen": "旋转的小碰撞和刮擦延音，哪一段更像一枚带音高的乐器？",
+    "ideas": [
+      "让搅拌的碰杯声和切分节奏轮流出现。",
+      "将两段最亮的瞬间对齐，慢慢减弱刮擦，听匙勺的节拍浮出来。"
+    ],
+    "reference": "glass-clink",
+    "contrast": "knife-scrape",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "single-key",
+    "name": "单把钥匙",
+    "en": "Single Metal Key",
+    "mood": "轻快",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "钥匙",
+      "数量",
+      "随身物"
+    ],
+    "listen": "能从钥匙串密集的颤动里分辨出几种不同的金属音高？",
+    "ideas": [
+      "取一把钥匙短促的摩擦当作拾音。",
+      "用一声单钥匙带起整串，逐层增加高频的密度。"
+    ],
+    "reference": "keys-jingle",
+    "contrast": "key-bundle",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "keyboard-typing",
+    "name": "键盘连打",
+    "en": "Keyboard Typing",
+    "mood": "忙碌",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "细密",
+    "space": "近场",
+    "tags": [
+      "键盘",
+      "输入",
+      "办公"
+    ],
+    "listen": "能从一串打字声中找出和空格键一样重的那一下吗？",
+    "ideas": [
+      "留住打字时不均匀的停顿，为节拍增加手感。",
+      "每敲一小串字加一声空格，试着只靠键盘给句子断句。"
+    ],
+    "reference": "typewriter",
+    "contrast": "spacebar",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "wardrobe-slide",
+    "name": "衣柜推拉门",
+    "en": "Wardrobe Slide",
+    "mood": "沉重",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "闷厚",
+    "space": "室内",
+    "tags": [
+      "推拉",
+      "滑轨",
+      "门"
+    ],
+    "listen": "门滑到尽头前，哪一条轨道磨擦更连续？",
+    "ideas": [
+      "让衣柜沉重的滑动垫在收拾行李的画面下。",
+      "交换两扇门的滑动和停止段，试着改变门板的材质。"
+    ],
+    "reference": "door-latch",
+    "contrast": "sliding-glass",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "door-rattle",
+    "name": "门板晃动",
+    "en": "Rattling Door Panel",
+    "mood": "紧张",
+    "form": "间歇",
+    "use": "空间塑造",
+    "texture": "空心",
+    "space": "近场",
+    "tags": [
+      "木器",
+      "晃动",
+      "家具"
+    ],
+    "listen": "持续推拉与松动晃动，哪种摩擦里能听到更多短促碰撞？",
+    "ideas": [
+      "让门板轻晃几次，再出现真正的敲门。",
+      "把同一声碰撞接在两种摩擦后面，比较物件松紧程度。"
+    ],
+    "reference": "wood-knock",
+    "contrast": "wooden-drawer",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "pencil-strokes",
+    "name": "铅笔长划",
+    "en": "Pencil Strokes",
+    "mood": "平静",
+    "form": "起伏",
+    "use": "节奏点缀",
+    "texture": "沙哑",
+    "space": "近场",
+    "tags": [
+      "纸面",
+      "文具",
+      "手工"
+    ],
+    "listen": "同样接触纸面，剪刀和铅笔哪一种留下更长的摩擦？",
+    "ideas": [
+      "用长划的摩擦衬托线条慢慢显现。",
+      "沿同一条线安排先画后剪，比较短促开合和连贯拖动的节奏。"
+    ],
+    "reference": "writing-pencil",
+    "contrast": "paper-cut",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "knife-scrape",
+    "name": "刀刃刮擦",
+    "en": "Knife Scrape",
+    "mood": "警觉",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "尖锐",
+    "space": "近场",
+    "tags": [
+      "餐具",
+      "摩擦",
+      "厨房"
+    ],
+    "listen": "旋转的小碰撞和刮擦延音，哪一段更像一枚带音高的乐器？",
+    "ideas": [
+      "用刀刃收尾的亮音强调画面闪光。",
+      "将两段最亮的瞬间对齐，慢慢减弱刮擦，听匙勺的节拍浮出来。"
+    ],
+    "reference": "glass-clink",
+    "contrast": "spoon-stir",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "wood-door-creak",
+    "name": "木门吱呀",
+    "en": "Wood Door Creak",
+    "mood": "紧张",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "沙哑",
+    "space": "室内",
+    "tags": [
+      "门轴",
+      "摩擦",
+      "吱呀"
+    ],
+    "listen": "跟着吱呀声的音高走，哪扇门的运动听起来更犹豫？",
+    "ideas": [
+      "拉长木门响最不稳定的一截，给空房间添动静。",
+      "把两条各减速一点，用音高曲线表现推门的快慢。"
+    ],
+    "reference": "door-latch",
+    "contrast": "bathroom-hinge",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "kitchen-spoons",
+    "name": "匙勺碰响",
+    "en": "Kitchen Spoons",
+    "mood": "轻快",
+    "form": "间歇",
+    "use": "冲击",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "餐具",
+      "金属",
+      "落下"
+    ],
+    "listen": "同样是几件金属相撞，哪些小声响能让你听出物体落在地上？",
+    "ideas": [
+      "把匙勺碰撞中最清楚的一响放在节奏空隙。",
+      "交换最响的碰撞和后面的小弹跳，试试听者还能否辨认物件。"
+    ],
+    "reference": "keys-jingle",
+    "contrast": "dropped-keys",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "microwave-open",
+    "name": "微波炉开门",
+    "en": "Microwave Open",
+    "mood": "忙碌",
+    "form": "单次",
+    "use": "转场",
+    "texture": "坚硬",
+    "space": "室内",
+    "tags": [
+      "开关",
+      "机门",
+      "锁扣"
+    ],
+    "listen": "自动闭合和用手扳开时，卡扣的声音一个在前一个在后吗？",
+    "ideas": [
+      "把微波炉开门的弹响接在餐具出场之前。",
+      "只用两声锁扣交代先开后关，试着不靠低频说明设备尺寸。"
+    ],
+    "reference": "light-switch",
+    "contrast": "elevator-doors",
+    "source": "cc0",
+    "kind": "录音"
+  }
+]

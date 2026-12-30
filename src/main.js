@@ -1,3 +1,5 @@
+import {elementById} from "./elements/catalog.js";
+import {addPin,pin} from "./elements/boards.js";
 import { canonicalURL, groupPath, idForPath, pathFor } from "./routes.js";
 import { instrumentList, instrumentMeta } from "./studio/views/orchestra";
 import { genreList, genreDetail } from "./genre-view";
@@ -11,6 +13,7 @@ import { lab, stop, disposeLab } from "./lab";
 import { studioSession, icon } from "./studio/ui";
 import { toolLinks } from "./studio/catalog";
 import { registerMedia, volumeControls } from "./studio/audio";
+import { collections, sceneById } from "./sounds/collections.js";
 import { soundById } from "./sounds/catalog.js";
 import { cardAudio, previewButton, previewUrl } from "./studio/card-audio.js";
 import {
@@ -58,8 +61,8 @@ function update() {
   const text = "已学 " + done.size + " / " + items.length;
   document.querySelector("#progress").textContent = text;
   const libraryLink = document.querySelector(".libraryLink");
-  libraryLink.title = "我的学习 · " + text;
-  libraryLink.setAttribute("aria-label", "我的学习和收藏，" + text);
+  libraryLink.title = "我的音乐空间 · " + text;
+  libraryLink.setAttribute("aria-label", "我的音乐空间，学习和收藏，" + text);
 }
 function cards(list) {
   return `<div class="cards">${list
@@ -86,9 +89,9 @@ function dispose() {
   document.onkeydown = null;
 }
 function navigation(g) {
-  const order = [-1, 0, 2, "sounds", 3, 5, 7, 11, 12, 6, 13];
+  const order = [-1, 0, 2, "sounds", "elements", 3, 5, 7, 16, 11, 12, 6, 13];
   if (!order.includes(g) && g >= 0) order.splice(2, 0, g);
-  return `<div class="navBar"><nav aria-label="栏目">${order.map((n) => `<a ${g === n ? 'class="active" aria-current="page"' : ""} href="${n === "sounds" ? pathFor(n) : groupPath(n)}">${n === "sounds" ? "声音图鉴" : groups[n] || "探索"}</a>`).join("")}</nav>
+  return `<div class="navBar"><nav aria-label="栏目">${order.map((n) => `<a ${g === n ? 'class="active" aria-current="page"' : ""} href="${typeof n==="string" ? pathFor(n) : groupPath(n)}">${n==="elements"?"音乐元素":n === "sounds" ? "声音图鉴" : groups[n] || "探索"}</a>`).join("")}</nav>
  <button id="browse" aria-expanded="false" aria-controls="directory">${icon("grid")}目录</button></div>
  <div hidden id="directory">${directory()}</div><article></article>`;
 }
@@ -141,11 +144,14 @@ function render(restoreTop = 0) {
   const id = idForPath(location.pathname);
   const item = byId.get(id);
   const sound = soundById.get(id);
-  const g = sound || id === "sounds" ? "sounds" : item?.g ?? (id === "library" ? -2 : groups.findIndex((_, i) => id === "g" + i));
+  const compare = id === "sound-compare";
+  const scene = id === "collections" ? collections[0] : sceneById.get(id);
+  const element=elementById.get(id);
+  const g = element||id==="elements"||id==="boards"?"elements":scene || sound || compare || id === "sounds" ? "sounds" : item?.g ?? (id === "library" ? -2 : groups.findIndex((_, i) => id === "g" + i));
   document.title =
-    (sound?.name || (g === "sounds" && "声音图鉴") || item?.name ||
+    (element?.name || (id==="boards"&&"我的灵感板") || (id==="elements"&&"音乐元素与创作技法") || scene?.name || sound?.name || (compare && "声音对比") || (g === "sounds" && "声音图鉴") || item?.name ||
       groups[g] ||
-      (g === -2 ? "我的学习" : "看见音乐，听懂音乐")) + " · Music Lab";
+      (g === -2 ? "我的音乐空间" : "看见音乐，听懂音乐")) + " · Music Lab";
   main.innerHTML = navigation(g);
   const active = main.querySelector(".active");
   if (active)
@@ -160,12 +166,28 @@ function render(restoreTop = 0) {
     page.innerHTML = '<h1 class="listTitle">找不到页面</h1><a class="link" href="/">返回首页</a>';
     return;
   }
+  if(g==="elements"){
+    page.innerHTML='<section class="workshop elementLab"><div id="lab">正在打开…</div></section>';
+    session=studioSession(page.querySelector("#lab"));
+    const current=session;
+    import("./elements/views.js").then(({renderElements})=>{
+      if(current.signal.aborted)return;
+      renderElements(current,id,stopCard);
+      scrollTo(0,restoreTop);
+    }).catch(current.handle);
+    return;
+  }
   if (g === "sounds") {
     // 全站搜索只需要档案，进入图鉴时再加载波形和界面。
     page.innerHTML = '<p role="status">正在加载声音图鉴…</p>';
-    import("./sounds/views.js").then(({ renderSounds }) => {
+    const view = scene ? import("./sounds/scene-view.js") : compare ? import("./sounds/compare.js") : import("./sounds/views.js");
+    view.then((module) => {
       if (!page.isConnected) return;
-      detachPlayer = renderSounds(page, sound, stopCard);
+      if (scene || compare) {
+        session = studioSession(page);
+        if (scene) module.renderScene(session, scene);
+        else module.renderCompare(session);
+      } else detachPlayer = module.renderSounds(page, sound, stopCard);
       scrollTo(0, restoreTop);
     }).catch((error) => {
       if (!page.isConnected) return;
@@ -202,6 +224,11 @@ function render(restoreTop = 0) {
    <footer>${pos ? `<a rel="prev" aria-keyshortcuts="ArrowLeft" href="${pathFor(items[pos - 1].id)}" title="${items[pos - 1].name}">上一项</a>` : "<span></span>"}<button id="done"></button>${pos + 1 < items.length ? `<a rel="next" aria-keyshortcuts="ArrowRight" href="${pathFor(items[pos + 1].id)}" title="${items[pos + 1].name}">下一项</a>` : "<span></span>"}</footer>
   </section>`;
     draw();
+    if(g===2||g===5){
+      const row=page.querySelector(".sectionHeading");
+      row.insertAdjacentHTML("beforeend",'<button data-pin>加入灵感板</button><a class="studyLink" href="/boards">查看灵感板</a>');
+      row.querySelector("[data-pin]").onclick=e=>addPin(pin(id),e.currentTarget);
+    }
     document.querySelector("#done").onclick = () => {
       mark(id);
       draw();
@@ -222,7 +249,12 @@ function render(restoreTop = 0) {
       return;
     }
     lab(item);
-    if (g === 2) instrumentMeta(page, item);
+    if (g === 2) {
+      instrumentMeta(page, item);
+      const heading = page.querySelector(".sectionHeading");
+      heading.querySelector("#keep").insertAdjacentHTML("beforebegin",
+        `<a class="studyLink instrumentCompare" href="${pathFor("sound-compare")}?a=${item.id}">声音对比</a>`);
+    }
     if (g === 5) {
       document.onkeydown = pageKeys(page, genreDetail(item));
       detachPlayer = registerMedia(page.querySelector("audio"));
@@ -235,6 +267,9 @@ function render(restoreTop = 0) {
     if (g === 5) return genreList(page, list, cards);
     page.innerHTML =
       `<h1 class="listTitle">${groups[g]} · ${list.length}</h1>` +
+      (g === 16 ? "<p>选一首原创小曲，点段落找转折，独听一轨，再改一个和弦听听区别。</p>" : "") +
+      (g === 12 ? '<div class="tools"><a class="studyLink" href="/challenges">去做创作挑战</a></div>' : "")+
+      (g === 17 ? '<p>先拆听参考，再打开起始工程。工作台会核对任务条件，你可以随时回到这里听自己的版本。</p>' : "")+
       cards(list) +
       (g === 6
         ? "<h2>更多实验工具</h2>" + cards(toolLinks.map((id) => byId.get(id)))
@@ -244,15 +279,17 @@ function render(restoreTop = 0) {
   const resume = recent.find((id) => !done.has(id));
   page.innerHTML =
     `<div class="hero"><div><small>音乐入门 · 第一课</small><h1>一首音乐，有几层？</h1><p>先听完整的四个声部，再关掉鼓组或低音。<br>你还能跟着音乐打拍子吗？</p><a class="link" href="${pathFor("0-0")}">从第一课开始</a></div><div id="lab"></div></div>
- <div class="shortcuts">${resume ? `<a href="${pathFor(resume)}">继续学习 · ${byId.get(resume).name}</a>` : ""}${["0-10", "13-1", "13-0", "13-2", "15-0"].map(studyLink).join("")}</div>` +
+ <div class="shortcuts"><a href="/library">我的音乐空间</a><a href="/studio/arranger">作品编排</a><a href="/studio/recorder">灵感速记</a><a href="/challenges">创作挑战</a><a href="/elements">音乐元素与创作技法</a><a href="/boards">我的灵感板</a>${resume ? `<a href="${pathFor(resume)}">继续学习 · ${byId.get(resume).name}</a>` : ""}${["0-10", "13-1", "13-0", "13-2", "15-0"].map(studyLink).join("")}</div>` +
     [
+      [16, [0, 1, 3, 5, 7]],
       [7],
       [2, [0, 5, 9, 18, 23]],
       [5, [20, 61, 12, 47, 16]],
-      [11],
+      [11, [7, 1, 6, 0, 4]],
       [8],
       [6, [0, 2, 7, 8, 11]],
-      [12, [0, 1, 2, 3, 4]],
+      [12, [0, 6, 7, 8, 13]],
+      [17],
       [0, [1, 2, 3, 4, 5]],
     ]
       .map(
@@ -301,7 +338,7 @@ document.addEventListener("click", (e) => {
     !a.hasAttribute("download") &&
     a.origin === location.origin &&
     !a.hash &&
-    (!a.search || a.pathname === pathFor("sounds")) &&
+    (!a.search || (a.pathname === pathFor("11-1") && new URLSearchParams(a.search).has("section")) || a.pathname.startsWith("/elements") || a.pathname === pathFor("sounds") || a.pathname === pathFor("sound-compare")) &&
     idForPath(a.pathname) !== undefined &&
     e.button === 0 &&
     !e.defaultPrevented &&

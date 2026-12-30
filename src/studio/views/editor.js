@@ -1,3 +1,20 @@
+import { openSection } from "../../song/storage.js";
+import { challenges } from "../../practice/catalog.js";
+import {
+  challengeKey,
+  sketch,
+  report,
+  hints,
+} from "../../practice/challenges.js";
+import { pathFor } from "../../routes.js";
+import { elementById } from "../../elements/catalog.js";
+import {
+  bindTracks,
+  incomingTracks,
+  previewTracks,
+  tracksSection,
+  showTrackErrors,
+} from "../../sounds/editor-tracks.js";
 import {
   seq,
   toolbar,
@@ -43,8 +60,24 @@ const chordOptions = Object.keys(harmony).map((c) => [c, c]);
 const selectChords = (changes) =>
   `<div class="chordLine">${changes.map((c, i) => select("chord" + i, "第 " + (i + 1) + " 小节", chordOptions, c)).join("")}</div>`;
 function editor(s) {
-  const defaultProject = defaults(),
-    persisted = read("studioDraft", defaultProject);
+  const task = challenges.findIndex(
+    (c) => c.slug === new URLSearchParams(location.search).get("challenge"),
+  );
+  const draftKey = task < 0 ? "studioDraft" : challengeKey(task);
+  const defaultProject = task < 0 ? defaults() : sketch(task);
+  const sectionId = new URLSearchParams(location.search).get("section");
+  const part = task < 0 && sectionId !== null ? openSection(sectionId) : null;
+  const back = `<a data-id="backSong" class="studyLink" href="${pathFor("11-7")}">返回作品编排</a>`;
+  if (sectionId !== null && !part) {
+    s.html(
+      `<div class="pane">找不到这一段，原草稿已保留。${toolbar(back)}</div>`,
+    );
+    return;
+  }
+  const persistDraft = (data) =>
+    part ? part.update(data) : write(draftKey, data);
+  const persisted = part?.project ?? read(draftKey, defaultProject);
+  let unavailable = [];
   let project = checkProject(persisted) ? persisted : defaultProject;
   let bar = 0,
     lastColumn = -1,
@@ -56,20 +89,38 @@ function editor(s) {
     redo = [],
     snapshot = "";
   const mix = makeMix(4);
-  const idea = receive("11-1");
+  const idea = task < 0 && !part ? receive("11-1") : null;
+  const soundInput = idea?.type === "sound";
   const changes =
-    idea?.type === "chords"
-      ? "用新和弦替换四小节的和声与贝斯"
-      : idea?.type === "melody"
-        ? "用两遍八拍旋律替换旋律轨及其音色"
-        : "把这一小节鼓点铺到四个小节";
+    idea?.type === "project"
+      ? "从个人空间载入四小节副本"
+      : idea?.type === "capture"
+        ? esc(idea.summary)
+        : idea?.type === "element"
+          ? esc(idea.summary)
+          : idea?.type === "chords"
+            ? "用新和弦替换四小节的和声与贝斯"
+            : idea?.type === "melody"
+              ? "用两遍八拍旋律替换旋律轨及其音色"
+              : "把这一小节鼓点铺到四个小节";
   s.html(`${
     idea
       ? `<div data-id="incoming" class="pane">
- <strong>来自${esc(idea.name)}</strong><p>${changes}，速度改为 ${idea.bpm} BPM。其他轨道会保留，可以撤销。</p>
- ${toolbar(btn("apply", "应用到当前工程", "primary"), btn("cancel", "暂不应用"))}</div>`
+ <strong>来自${esc(idea.name)}</strong>${idea.type === "board" ? `<p>以灵感板创建 ${idea.project.bpm} BPM 的四小节工程，替换当前草稿（可撤销）。已有副本保留。${esc(idea.summary)}</p>` : soundInput ? incomingTracks(idea) : `<p>${changes}，速度改为 ${idea.project?.bpm ?? idea.bpm} BPM。可以撤销。</p>`}
+ ${toolbar(soundInput ? btn("previewTracks", "试听新增轨") : "", btn("apply", "应用到当前工程", "primary"), btn("cancel", "暂不应用"))}</div>`
       : ""
   }
+ ${
+   task < 0
+     ? ""
+     : `<div class="pane practice">
+ <div class="sectionHeading"><strong>挑战 · ${challenges[task].name}</strong><a class="studyLink" href="${pathFor("17-" + task)}">返回拆听与复盘</a></div>
+ <div data-id="taskResult" aria-live="polite"></div>
+ <p>${hints[task]}</p>
+ ${note("挑战草稿单独保存，不会改动普通工作台。载入示例可以恢复起始工程，支持撤销。")}
+ </div>`
+ }
+ ${part ? `<div class="pane">${toolbar("<strong>正在编辑 · " + esc(part.name) + "</strong>", back)}${note("修改自动写回这一段，速度跟随整曲。此处试听完整四小节，回到编排听声部进出与淡入淡出。")}</div>` : toolbar(btn("toSong", "加入作品编排"), `<a class="studyLink" href="${pathFor("11-7")}">打开整曲</a>`)}
  <div class="pane editor">
  ${transportUI(project.bpm)}
  ${toolbar(
@@ -82,6 +133,7 @@ function editor(s) {
    ),
    range("gate", "音长", 20, 110, project.gate, 1, "%"),
  )}
+ <div data-id="elementInfo" hidden></div>
  ${selectChords(project.chords)}
  ${toolbar(...seq(4, (i) => toggle("bar" + i, "第 " + (i + 1) + " 小节", i === 0)), check("follow", "跟随播放", false), check("allNotes", "显示半音", false))}
  <div class="scrollBox rollBox" tabindex="0" aria-label="可横向滚动的乐谱网格"><div class="roll"></div></div>
@@ -89,20 +141,55 @@ function editor(s) {
  ${toolbar(btn("copyBar", "复制到下一小节"), btn("clearBar", "清空本小节"), btn("undo", "撤销"), btn("redo", "重做"))}
  ${note("每四格为一拍。每列可写一个旋律音，重复点击删除。音符持续到下一音，最长六格。可用方向键移动，空格切换。底部三行可同时敲击。")}
  </div>
+ ${tracksSection()}
  <h3>作品草稿</h3>
  <div class="tools"><input type="text" maxlength="48" aria-label="作品名称" data-id="title" placeholder="给作品起个名字">${btn("save", "保存副本", "primary")}${btn("empty", "新建空白")}${btn("demo", "载入示例")}</div>
  <div data-id="projects"></div>
  ${toolbar(btn("project", "导出工程 JSON"), '<label class="fileButton">导入工程<input type="file" data-id="import" accept=".json,application/json"></label>', btn("wav", "导出 WAV"), btn("midi", "导出 MIDI"), btn("attribution", "采样署名 TXT"))}
- ${note("当前工程在本机自动保存。工程文件包含四小节音符、鼓点、配器、速度和轨道开关。")}`);
+ ${note("当前工程在本机自动保存。工程文件包含四小节音符、鼓点、配器、速度和轨道开关，声音轨仅保存素材版本与参数，不内嵌音频。")}`);
+  if (part) s.el("tempo").disabled = true;
+  else
+    s.click("toSong", () =>
+      carry("11-7", {
+        type: "part",
+        name: s.val("title").trim() || "工作台片段",
+        project,
+      }),
+    );
   function restoreChannels() {
     project.enabled ??= [true, true, true, true];
+    mix.length = 4;
     mix.forEach((t, i) => {
       t.mute = !project.enabled[i];
       s.el("enabled" + i).setAttribute("aria-pressed", !t.mute);
     });
+    for (const { volume, pan, mute } of project.clips ?? [])
+      mix.push({ volume, pan, mute, solo: false });
   }
   restoreChannels();
+  snapshot = JSON.stringify(project);
+  s.on("elementInfo", "click", (e) => {
+    if (!e.target.closest("button")) return;
+    const p = structuredClone(project);
+    delete p.elements;
+    restore(p);
+  });
+  function assess() {
+    if (task >= 0)
+      s.el("taskResult").innerHTML = report(task, project, unavailable);
+  }
   function persist() {
+    assess();
+    const info = s.el("elementInfo");
+    const options = project.elements;
+    info.hidden = !options || !Object.keys(options).length;
+    if (!info.hidden)
+      info.innerHTML = `<p>已带入 · ${Object.values(options)
+        .map((x) => elementById.get(x)?.name)
+        .filter(Boolean)
+        .join(
+          "、",
+        )}　全曲移调 ${options.shift || 0} 半音${options.tone != null ? " · 和声音色 " + inGroup(2)[options.tone].name : ""}</p>${btn("clearElements", "取消附加演奏设置")}${note("网格显示移调和编曲处理前的音符。取消设置会保留已经写入的旋律、鼓点和和弦。")}`;
     const data = JSON.stringify(project);
     if (data !== snapshot) {
       if (snapshot) {
@@ -111,7 +198,7 @@ function editor(s) {
         redo = [];
       }
       snapshot = data;
-      write("studioDraft", project);
+      persistDraft(project);
     }
     s.el("undo").disabled = !undo.length;
     s.el("redo").disabled = !redo.length;
@@ -135,10 +222,24 @@ function editor(s) {
   }
   const control = transport(s, {
     getScore: () => projectScore(project),
+    ready: (_, parts) => {
+      showTrackErrors(s, parts);
+      unavailable = parts.flatMap((p, k) => (p.unavailable ? [k] : []));
+      assess();
+    },
     getMix: () => mix,
     paint,
     name: "music-lab-sketch",
   });
+  const drawTracks = bindTracks(s, {
+    getProject: () => project,
+    append: (idea) => restore(applyIdea(project, idea)),
+    restore,
+    control,
+    mix,
+    persist,
+  });
+  drawTracks();
   function grid() {
     notes = s.el("allNotes").checked
       ? seq(32, (i) => 79 - i)
@@ -183,7 +284,11 @@ function editor(s) {
   }
   function restore(p, history = false) {
     control.halt();
+    s.pause();
+    s.tell("");
+    if (part) p.bpm = part.bpm;
     project = p;
+    drawTracks();
     restoreChannels();
     for (const [key, value] of Object.entries({
       tempo: p.bpm,
@@ -197,7 +302,7 @@ function editor(s) {
     p.chords.forEach((c, i) => (s.el("chord" + i).value = c));
     if (history) {
       snapshot = JSON.stringify(p);
-      write("studioDraft", p);
+      persistDraft(p);
     }
     showBar(bar);
     persist();
@@ -234,7 +339,10 @@ function editor(s) {
       const value = notes[r];
       project.notes[bar][k] = project.notes[bar][k] === value ? null : value;
       if (project.notes[bar][k] != null)
-        event = { n: value, id: project.voice };
+        event = {
+          n: value + (project.elements?.shift || 0),
+          id: project.voice,
+        };
     } else {
       const row = project.drums[bar][r - notes.length];
       row[k] = !row[k];
@@ -350,7 +458,7 @@ function editor(s) {
   });
   s.click("demo", () => {
     bar = 0;
-    restore(defaults());
+    restore(task < 0 ? defaults() : sketch(task));
     s.el("title").value = "";
   });
   s.click("project", () =>
@@ -380,13 +488,20 @@ function editor(s) {
     restore(data);
   });
   if (idea) {
+    if (soundInput)
+      s.click("previewTracks", () => previewTracks(s, idea, project.bpm));
     s.click("apply", () => {
       bar = 0;
-      restore(applyIdea(project, idea));
+      restore(
+        idea.type === "project"
+          ? structuredClone(idea.project)
+          : applyIdea(project, idea),
+      );
       s.el("incoming").remove();
       s.el("listen").focus();
     });
     s.click("cancel", () => {
+      if (s.el("previewTracks")?.ariaPressed === "true") s.pause();
       s.el("incoming").remove();
       s.el("listen").focus();
     });

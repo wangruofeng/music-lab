@@ -1,3 +1,7 @@
+import { isLocal, localName } from "../capture/store.js";
+import { validElements, shapeParts, addElement } from "../elements/engine.js";
+import { maxClips, validClip, issueFor } from "../sounds/clips.js";
+import { soundById } from "../sounds/catalog.js";
 import { harmony, motif, plain, arrangement } from "./score.js";
 export const voices = [0, 2, 9, 10, 12, 13, 26, 28];
 export const rows = [
@@ -28,7 +32,12 @@ export function checkProject(x) {
     Array.isArray(a) && a.length === n && a.every(test);
   return (
     !!x &&
-    x.version === 1 &&
+    validElements(x.elements) &&
+    ((x.version === 1 && x.clips === undefined) ||
+      (x.version === 2 &&
+        Array.isArray(x.clips) &&
+        x.clips.length <= maxClips &&
+        x.clips.every(validClip))) &&
     Number.isInteger(x.bpm) &&
     x.bpm >= 45 &&
     x.bpm <= 190 &&
@@ -101,17 +110,70 @@ export function projectScore(data) {
     instrument: 24,
     program: 0,
   };
+  shapeParts(parts, data);
+  for (const clip of data.clips ?? []) {
+    parts.push({
+      clip: structuredClone(clip),
+      events: [],
+      name: isLocal(clip)
+        ? localName(clip)
+        : (soundById.get(clip.id)?.name ?? "缺失素材"),
+    });
+  }
   return parts;
 }
 
 export function applyIdea(existing, idea) {
   const next = structuredClone(existing);
   next.enabled ??= [true, true, true, true];
-  next.bpm = idea.bpm;
-  if (idea.type === "chords") {
+  if (idea.type !== "sound") next.bpm = idea.bpm;
+  if (idea.type === "board") {
+    if (
+      !checkProject(idea.project) ||
+      idea.project.clips?.some((c) => issueFor(c))
+    )
+      throw new Error("灵感板素材不可用，原工程已保留。");
+    return structuredClone(idea.project);
+  } else if (idea.type === "capture") {
+    if (idea.drums) {
+      next.drums = structuredClone(idea.grid);
+      next.enabled[3] = true;
+      if (next.elements) {
+        delete next.elements.beat;
+        delete next.elements.fill;
+      }
+    } else {
+      next.voice = idea.voice;
+      next.notes = structuredClone(idea.grid);
+      next.enabled[0] = true;
+      if (next.elements) {
+        delete next.elements.motif;
+        delete next.elements.shift;
+      }
+    }
+  } else if (idea.type === "element") addElement(next, idea);
+  else if (idea.type === "sound") {
+    if (
+      !Array.isArray(idea.clips) ||
+      !idea.clips.length ||
+      idea.clips.some((c) => !validClip(c) || issueFor(c))
+    )
+      throw new Error("素材或版本不可用，当前工程已保留。");
+    if ((next.clips?.length ?? 0) + idea.clips.length > maxClips)
+      throw new Error(
+        "最多可添加 " + maxClips + " 条声音轨，请先移除不用的声音。",
+      );
+    next.version = 2;
+    next.clips = [...(next.clips ?? []), ...structuredClone(idea.clips)];
+  } else if (idea.type === "chords") {
+    if (next.elements) delete next.elements.chords;
     next.chords = [...idea.chords];
     next.enabled[1] = next.enabled[2] = true;
   } else if (idea.type === "pattern") {
+    if (next.elements) {
+      delete next.elements.beat;
+      delete next.elements.fill;
+    }
     next.drums = Array.from({ length: 4 }, () =>
       idea.pattern.map((line) =>
         Array.from({ length: 16 }, (_, i) => line.includes(i.toString(16))),
@@ -119,6 +181,7 @@ export function applyIdea(existing, idea) {
     );
     next.enabled[3] = true;
   } else if (idea.type === "melody") {
+    if (next.elements) delete next.elements.motif;
     next.voice = idea.voice;
     next.notes = Array.from({ length: 4 }, (_, bar) =>
       Array.from({ length: 16 }, (_, i) =>

@@ -1,0 +1,773 @@
+[
+  {
+    "slug": "geese-overhead",
+    "name": "大雁掠顶",
+    "en": "Geese Overhead",
+    "mood": "空旷",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "沙哑",
+    "space": "户外",
+    "tags": [
+      "雁群",
+      "鸟叫",
+      "高空"
+    ],
+    "listen": "高处有多少声部同时出现？跟随最靠近的一声，直到它被其他叫声盖过。",
+    "ideas": [
+      "让雁群的声音从画面一侧先进入，带出迁徙的方向。",
+      "把两种群鸟放在不同的高度感上，留出一条穿过天空的路径。"
+    ],
+    "reference": "seagulls",
+    "contrast": "gull-call",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "kitten-purr",
+    "name": "幼猫呼噜",
+    "en": "Kitten Purring",
+    "mood": "温暖",
+    "form": "脉冲",
+    "use": "氛围铺底",
+    "texture": "低沉",
+    "space": "近场",
+    "tags": [
+      "猫",
+      "动物",
+      "低吼",
+      "呼噜"
+    ],
+    "listen": "听低沉振动的速度和停顿。哪一边让你觉得放松，哪一边像在发出警告？",
+    "ideas": [
+      "把幼猫呼噜声轻轻铺在被子摩擦声旁。",
+      "把高频暂时削掉，比较两种振动的速度和情绪。"
+    ],
+    "reference": "cat-purr",
+    "contrast": "chihuahua-growl",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "sheep-bleat",
+    "name": "绵羊咩叫",
+    "en": "Sheep Bleat",
+    "mood": "舒展",
+    "form": "渐弱",
+    "use": "旋律参考",
+    "texture": "沙哑",
+    "space": "户外",
+    "tags": [
+      "牧场",
+      "绵羊",
+      "长音"
+    ],
+    "listen": "跟着长叫声哼出音高，听末尾的颤动是慢慢下滑还是突然停止。",
+    "ideas": [
+      "让绵羊叫回应一小句木管，保留乡间的停顿。",
+      "让两种叫声一高一低交替出现，比较声部间距。"
+    ],
+    "reference": "owl-call",
+    "contrast": "cow-moo",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "bali-rooster",
+    "name": "巴厘岛鸡鸣",
+    "en": "Bali Rooster",
+    "mood": "明快",
+    "form": "间歇",
+    "use": "旋律参考",
+    "texture": "明亮",
+    "space": "户外",
+    "tags": [
+      "清晨",
+      "公鸡",
+      "鸡鸣"
+    ],
+    "listen": "数一数报晓声分成几段，幼雏的细叫会怎样改变主声部的存在感？",
+    "ideas": [
+      "用接力的鸡鸣交代清晨不同院落的距离。",
+      "把报晓作为一句主旋律，用更短的细叫填空。"
+    ],
+    "reference": "dawn-birds",
+    "contrast": "rooster-and-chicks",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "kitten-hiss",
+    "name": "幼猫哈气",
+    "en": "Kitten Hiss",
+    "mood": "警觉",
+    "form": "间歇",
+    "use": "冲击",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "猫",
+      "威胁",
+      "哈气"
+    ],
+    "listen": "先听气流再听振动，哪一声能让你感觉动物突然靠得很近？",
+    "ideas": [
+      "把猫的短嘶放在物体突然闯入的瞬间。",
+      "从低吼接到哈气，给两个角色留出对峙的停顿。"
+    ],
+    "reference": "dog-bark",
+    "contrast": "dog-growl",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "goat-call",
+    "name": "山羊长叫",
+    "en": "Goat Call",
+    "mood": "轻快",
+    "form": "间歇",
+    "use": "旋律参考",
+    "texture": "沙哑",
+    "space": "户外",
+    "tags": [
+      "山羊",
+      "牧场",
+      "咩叫"
+    ],
+    "listen": "成年和幼小的叫声各有多长？哪一个高音带着更明显的颤动？",
+    "ideas": [
+      "用较长的羊叫引出旷野的远镜头。",
+      "让两条从左右两侧轮流出现，建立动物之间的距离。"
+    ],
+    "reference": "owl-call",
+    "contrast": "kid-bleat",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "rooster-and-chicks",
+    "name": "公鸡与幼雏",
+    "en": "Rooster and Chicks",
+    "mood": "明快",
+    "form": "间歇",
+    "use": "旋律参考",
+    "texture": "明亮",
+    "space": "户外",
+    "tags": [
+      "清晨",
+      "公鸡",
+      "鸡鸣"
+    ],
+    "listen": "数一数报晓声分成几段，幼雏的细叫会怎样改变主声部的存在感？",
+    "ideas": [
+      "让雏鸡的小声部围绕一声长鸣展开。",
+      "把报晓作为一句主旋律，用更短的细叫填空。"
+    ],
+    "reference": "dawn-birds",
+    "contrast": "bali-rooster",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "duck-pond",
+    "name": "池边鸭群",
+    "en": "Ducks by a Pond",
+    "mood": "热闹",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "户外",
+    "tags": [
+      "鸭子",
+      "家禽",
+      "群体"
+    ],
+    "listen": "听一组短叫是怎样挤在一起的。哪个节奏让人联想到地面，哪个靠近水面？",
+    "ideas": [
+      "用鸭群声填满池边的中景。",
+      "用两种短叫切分一个共同的步速，排出农场的应答。"
+    ],
+    "reference": "dawn-birds",
+    "contrast": "hens",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "dog-pant-bark",
+    "name": "狗喘气与吠叫",
+    "en": "Dog Pant Bark",
+    "mood": "警觉",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "犬吠",
+      "狗",
+      "呼吸"
+    ],
+    "listen": "跟着喘息数拍，听一次吠叫怎样打断原来的间隔。",
+    "ideas": [
+      "把狗吠作为门外来客的第一条线索。",
+      "留住两段共同的呼吸频率，比较警觉和放松的差别。"
+    ],
+    "reference": "dog-bark",
+    "contrast": "dog-in-woods",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "shod-horse",
+    "name": "马蹄铁慢步",
+    "en": "Slow Steps of a Shod Horse",
+    "mood": "轻快",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "坚硬",
+    "space": "户外",
+    "tags": [
+      "马蹄",
+      "行走",
+      "奔跑"
+    ],
+    "listen": "先数单匹马的蹄声，再听多匹马重叠。在哪一刻已经很难数出单步？",
+    "ideas": [
+      "让慢步里的清脆落点替代一组响板。",
+      "从一匹马渐渐叠到一群马，给追逐安排一次加速。"
+    ],
+    "reference": "horse-gallop",
+    "contrast": "horse-race",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "horse-race",
+    "name": "赛马群奔",
+    "en": "Galloping Racehorses",
+    "mood": "激昂",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "宽厚",
+    "space": "户外",
+    "tags": [
+      "马蹄",
+      "赛马",
+      "奔跑"
+    ],
+    "listen": "先数单匹马的蹄声，再听多匹马重叠。在哪一刻已经很难数出单步？",
+    "ideas": [
+      "把群奔的声浪推过画面中央，突出赛道速度。",
+      "从一匹马渐渐叠到一群马，给追逐安排一次加速。"
+    ],
+    "reference": "horse-gallop",
+    "contrast": "shod-horse",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "horse-whinny",
+    "name": "马匹嘶鸣",
+    "en": "Horse Whinny",
+    "mood": "激昂",
+    "form": "间歇",
+    "use": "空间塑造",
+    "texture": "明亮",
+    "space": "户外",
+    "tags": [
+      "马",
+      "嘶鸣",
+      "气息"
+    ],
+    "listen": "听长嘶和鼻息的发声位置。哪个更像远景里的马，哪个就在面前？",
+    "ideas": [
+      "让嘶鸣先于远方的蹄声出现，带出山坡上的马匹。",
+      "把远处嘶声剪到近处气息，模拟从全景切向马头特写。"
+    ],
+    "reference": "horse-gallop",
+    "contrast": "horse-snort",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "dog-in-woods",
+    "name": "林中狗喘",
+    "en": "Dog Panting in the Woods",
+    "mood": "平静",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "柔和",
+    "space": "近场",
+    "tags": [
+      "林地",
+      "狗",
+      "呼吸"
+    ],
+    "listen": "跟着喘息数拍，听一次吠叫怎样打断原来的间隔。",
+    "ideas": [
+      "让林中的喘气与脚步交替，把同行的小动物带进来。",
+      "留住两段共同的呼吸频率，比较警觉和放松的差别。"
+    ],
+    "reference": "dog-bark",
+    "contrast": "dog-pant-bark",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "kid-bleat",
+    "name": "小山羊叫",
+    "en": "Young Goat Bleating",
+    "mood": "轻快",
+    "form": "间歇",
+    "use": "旋律参考",
+    "texture": "沙哑",
+    "space": "户外",
+    "tags": [
+      "山羊",
+      "牧场",
+      "咩叫"
+    ],
+    "listen": "成年和幼小的叫声各有多长？哪一个高音带着更明显的颤动？",
+    "ideas": [
+      "把小羊短叫放在长声之间，像从远处接上一句。",
+      "让两条从左右两侧轮流出现，建立动物之间的距离。"
+    ],
+    "reference": "owl-call",
+    "contrast": "goat-call",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "cow-moo",
+    "name": "牛的低鸣",
+    "en": "Cow Moo",
+    "mood": "舒展",
+    "form": "渐弱",
+    "use": "旋律参考",
+    "texture": "低沉",
+    "space": "户外",
+    "tags": [
+      "牧场",
+      "牛",
+      "长音"
+    ],
+    "listen": "跟着长叫声哼出音高，听末尾的颤动是慢慢下滑还是突然停止。",
+    "ideas": [
+      "把低沉牛鸣放在风声后面，给草场加一条低音。",
+      "让两种叫声一高一低交替出现，比较声部间距。"
+    ],
+    "reference": "owl-call",
+    "contrast": "sheep-bleat",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "howler-monkeys",
+    "name": "吼猴叫声",
+    "en": "Howler Monkeys",
+    "mood": "神秘",
+    "form": "间歇",
+    "use": "空间塑造",
+    "texture": "宽厚",
+    "space": "远场",
+    "tags": [
+      "吼猴",
+      "森林",
+      "回声"
+    ],
+    "listen": "哪一声的尾音更像被周围树林反射回来了？听最轻的那层回音。",
+    "ideas": [
+      "把猴群的长啸藏在浓密叶声里，建立热带纵深。",
+      "两种叫声分配不同的远近，比较一声和一群的尺度。"
+    ],
+    "reference": "owl-call",
+    "contrast": "tawny-owl",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "hens",
+    "name": "母鸡咯咯声",
+    "en": "Hens Clucking",
+    "mood": "热闹",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "户外",
+    "tags": [
+      "母鸡",
+      "家禽",
+      "群体"
+    ],
+    "listen": "听一组短叫是怎样挤在一起的。哪个节奏让人联想到地面，哪个靠近水面？",
+    "ideas": [
+      "把咯咯声最密的一串接在散落的谷粒声之后。",
+      "用两种短叫切分一个共同的步速，排出农场的应答。"
+    ],
+    "reference": "dawn-birds",
+    "contrast": "duck-pond",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "horse-snort",
+    "name": "马打响鼻",
+    "en": "Horse Snort",
+    "mood": "平静",
+    "form": "间歇",
+    "use": "空间塑造",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "马",
+      "鼻息",
+      "气息"
+    ],
+    "listen": "听长嘶和鼻息的发声位置。哪个更像远景里的马，哪个就在面前？",
+    "ideas": [
+      "用响鼻接住停步后的安静，暗示坐骑还在呼气。",
+      "把远处嘶声剪到近处气息，模拟从全景切向马头特写。"
+    ],
+    "reference": "horse-gallop",
+    "contrast": "horse-whinny",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "woodpecker",
+    "name": "啄木鸟敲击",
+    "en": "Woodpecker Drumming",
+    "mood": "轻快",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "坚硬",
+    "space": "近场",
+    "tags": [
+      "啄木鸟",
+      "鸟类",
+      "动作"
+    ],
+    "listen": "快速敲击和拍翼都带着密集的脉冲，哪一段边缘更清晰？",
+    "ideas": [
+      "把树干上的敲击作为短促滚奏，接到木块的第一拍。",
+      "按同一速度配两种动作，辨认硬冲击与柔软扑动。"
+    ],
+    "reference": "dawn-birds",
+    "contrast": "pigeon-wings",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "frog-chorus",
+    "name": "群蛙应答",
+    "en": "Frog Chorus",
+    "mood": "宁静",
+    "form": "脉冲",
+    "use": "氛围铺底",
+    "texture": "圆润",
+    "space": "户外",
+    "tags": [
+      "夏夜",
+      "青蛙",
+      "鸣叫"
+    ],
+    "listen": "群体的波浪声和孤立的短鸣，哪一种更能让人感觉夜深了？",
+    "ideas": [
+      "远处的蛙群适合在长段夜景里起伏。",
+      "把短鸣放进群蛙最弱的地方，检查是否还清楚。"
+    ],
+    "reference": "frog-pond",
+    "contrast": "cricket-chirp",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "pigeon-wings",
+    "name": "鸽翼拍动",
+    "en": "Pigeon Wings",
+    "mood": "轻快",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "柔和",
+    "space": "近场",
+    "tags": [
+      "鸽子",
+      "鸟类",
+      "动作"
+    ],
+    "listen": "快速敲击和拍翼都带着密集的脉冲，哪一段边缘更清晰？",
+    "ideas": [
+      "用拍翼的软响给纸张飞散的动作加空气。",
+      "按同一速度配两种动作，辨认硬冲击与柔软扑动。"
+    ],
+    "reference": "dawn-birds",
+    "contrast": "woodpecker",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "pigeon-takeoff",
+    "name": "鸽子起飞",
+    "en": "Pigeon Takeoff",
+    "mood": "轻快",
+    "form": "起伏",
+    "use": "转场",
+    "texture": "柔和",
+    "space": "近场",
+    "tags": [
+      "鸽子",
+      "飞行",
+      "翅膀"
+    ],
+    "listen": "寻找翅膀从分离的拍动变成连续嗡鸣的差别。哪个动作更大？",
+    "ideas": [
+      "把鸽子起飞的一下放在镜头抬起的瞬间。",
+      "短拍在前，持续振动在后，试着做一次尺度变化。"
+    ],
+    "reference": "honeybee",
+    "contrast": "bee-buzz",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "crows",
+    "name": "清晨鸦叫",
+    "en": "Crows at Dawn",
+    "mood": "孤独",
+    "form": "间歇",
+    "use": "旋律参考",
+    "texture": "沙哑",
+    "space": "户外",
+    "tags": [
+      "乌鸦",
+      "鸟鸣",
+      "粗粝"
+    ],
+    "listen": "数每声之间的空隙，听较低沉的尾音里有没有沙哑的抖动。",
+    "ideas": [
+      "用清晨的鸦声打破窗外持续的风声。",
+      "把两种叫声调到同样响度，比较发声的粗糙程度。"
+    ],
+    "reference": "owl-call",
+    "contrast": "raven",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "bee-buzz",
+    "name": "蜜蜂振翅",
+    "en": "Bee Buzz",
+    "mood": "轻快",
+    "form": "起伏",
+    "use": "转场",
+    "texture": "低沉",
+    "space": "近场",
+    "tags": [
+      "蜜蜂",
+      "飞行",
+      "翅膀"
+    ],
+    "listen": "寻找翅膀从分离的拍动变成连续嗡鸣的差别。哪个动作更大？",
+    "ideas": [
+      "让嗡声从左向右贴近花朵，给特写加运动。",
+      "短拍在前，持续振动在后，试着做一次尺度变化。"
+    ],
+    "reference": "honeybee",
+    "contrast": "pigeon-takeoff",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "crickets-summer",
+    "name": "暑夜蟋蟀",
+    "en": "Crickets Summer",
+    "mood": "孤独",
+    "form": "连续",
+    "use": "氛围铺底",
+    "texture": "细密",
+    "space": "远场",
+    "tags": [
+      "夜晚",
+      "蟋蟀",
+      "距离"
+    ],
+    "listen": "先听持续的虫声，再找较远处的猫叫。它是从背景里出现还是贴着耳边？",
+    "ideas": [
+      "把暑夜的蟋蟀声留作整段安静底色。",
+      "用猫声作为前景，慢慢提高虫声，找出刚好能辨认的位置。"
+    ],
+    "reference": "crickets",
+    "contrast": "distant-cat",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "raven",
+    "name": "渡鸦低叫",
+    "en": "Low Raven Call",
+    "mood": "孤独",
+    "form": "间歇",
+    "use": "旋律参考",
+    "texture": "沙哑",
+    "space": "户外",
+    "tags": [
+      "渡鸦",
+      "鸟鸣",
+      "粗粝"
+    ],
+    "listen": "数每声之间的空隙，听较低沉的尾音里有没有沙哑的抖动。",
+    "ideas": [
+      "把渡鸦放在远处的长停顿里，给空旷画面定下情绪。",
+      "把两种叫声调到同样响度，比较发声的粗糙程度。"
+    ],
+    "reference": "owl-call",
+    "contrast": "crows",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "cricket-chirp",
+    "name": "单只蟋蟀",
+    "en": "Cricket Chirp",
+    "mood": "宁静",
+    "form": "脉冲",
+    "use": "氛围铺底",
+    "texture": "清脆",
+    "space": "户外",
+    "tags": [
+      "夏夜",
+      "蟋蟀",
+      "鸣叫"
+    ],
+    "listen": "群体的波浪声和孤立的短鸣，哪一种更能让人感觉夜深了？",
+    "ideas": [
+      "一声蟋蟀之后留白，可以强调突如其来的安静。",
+      "把短鸣放进群蛙最弱的地方，检查是否还清楚。"
+    ],
+    "reference": "frog-pond",
+    "contrast": "frog-chorus",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "gull-call",
+    "name": "窗外海鸥",
+    "en": "Gulls Outside a Window",
+    "mood": "空旷",
+    "form": "起伏",
+    "use": "空间塑造",
+    "texture": "沙哑",
+    "space": "户外",
+    "tags": [
+      "海鸥",
+      "鸟叫",
+      "高空"
+    ],
+    "listen": "高处有多少声部同时出现？跟随最靠近的一声，直到它被其他叫声盖过。",
+    "ideas": [
+      "用城市窗外的鸥声提示海岸就在附近。",
+      "把两种群鸟放在不同的高度感上，留出一条穿过天空的路径。"
+    ],
+    "reference": "seagulls",
+    "contrast": "geese-overhead",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "tawny-owl",
+    "name": "灰林鸮回声",
+    "en": "Echoing Tawny Owl",
+    "mood": "神秘",
+    "form": "间歇",
+    "use": "空间塑造",
+    "texture": "空心",
+    "space": "远场",
+    "tags": [
+      "猫头鹰",
+      "森林",
+      "回声"
+    ],
+    "listen": "哪一声的尾音更像被周围树林反射回来了？听最轻的那层回音。",
+    "ideas": [
+      "让灰林鸮的余音在黑暗里独自散开。",
+      "两种叫声分配不同的远近，比较一声和一群的尺度。"
+    ],
+    "reference": "owl-call",
+    "contrast": "howler-monkeys",
+    "source": "cc0",
+    "kind": "设计",
+    "method": "原料是录于西班牙的灰林鸮叫声，后期降噪并加入回声。试着分辨原始鸣叫和重复的尾音。"
+  },
+  {
+    "slug": "chihuahua-growl",
+    "name": "吉娃娃低吼",
+    "en": "Chihuahua Growl",
+    "mood": "警觉",
+    "form": "脉冲",
+    "use": "氛围铺底",
+    "texture": "低沉",
+    "space": "近场",
+    "tags": [
+      "狗",
+      "动物",
+      "低吼",
+      "呼噜"
+    ],
+    "listen": "听低沉振动的速度和停顿。哪一边让你觉得放松，哪一边像在发出警告？",
+    "ideas": [
+      "用小型犬突然的低吼打断房间里的安静。",
+      "把高频暂时削掉，比较两种振动的速度和情绪。"
+    ],
+    "reference": "cat-purr",
+    "contrast": "kitten-purr",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "distant-cat",
+    "name": "远处猫叫",
+    "en": "Distant Cat Meowing",
+    "mood": "孤独",
+    "form": "间歇",
+    "use": "氛围铺底",
+    "texture": "飘忽",
+    "space": "远场",
+    "tags": [
+      "夜晚",
+      "猫叫",
+      "距离"
+    ],
+    "listen": "先听持续的虫声，再找较远处的猫叫。它是从背景里出现还是贴着耳边？",
+    "ideas": [
+      "让远处猫叫只出现一次，提示巷子里还有别的生命。",
+      "用猫声作为前景，慢慢提高虫声，找出刚好能辨认的位置。"
+    ],
+    "reference": "crickets",
+    "contrast": "crickets-summer",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "dog-growl",
+    "name": "狗的低吼",
+    "en": "Dog Growl",
+    "mood": "警觉",
+    "form": "间歇",
+    "use": "冲击",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "狗",
+      "威胁",
+      "低吼"
+    ],
+    "listen": "先听气流再听振动，哪一声能让你感觉动物突然靠得很近？",
+    "ideas": [
+      "保留狗吠之前的低吼，让听者先察觉危险。",
+      "从低吼接到哈气，给两个角色留出对峙的停顿。"
+    ],
+    "reference": "dog-bark",
+    "contrast": "kitten-hiss",
+    "source": "cc0",
+    "kind": "录音"
+  }
+]

@@ -1,3 +1,7 @@
+import {drills,challenges} from "./practice/catalog.js";
+import {elements} from "./elements/catalog.js";
+import { pieces } from "./studio/dissection/pieces.js";
+import { collections } from "./sounds/collections.js";
 import { sounds } from "./sounds/catalog.js";
 
 // 与 data.js 的栏目、条目编号一一对应。路径独立于展示文案，发布后只在各组末尾追加。
@@ -68,8 +72,8 @@ const sections = [
   ],
   ["moods", "map variations scene-scoring"],
   ["structure", "timeline musical-forms arrange-sections"],
-  ["studio", "mixer sequencer synthesizer effects sampler workflow"],
-  ["ear-training", "pitch intervals chords instruments rhythm scales"],
+  ["studio", "mixer sequencer synthesizer effects sampler workflow recorder arranger"],
+  ["ear-training", "pitch intervals chords instruments rhythm scales "+drills.map(d=>d.slug).join(" ")],
   [
     "learn",
     `knowledge-map 30-day-course glossary music-history orchestra
@@ -85,12 +89,26 @@ const sections = [
     "create",
     "prompt-generator genre-blend describe-sound track-analysis prompt-glossary",
   ],
+  ["dissection", pieces.map(p=>p.slug).join(" ")],
+  ["challenges",challenges.map(c=>c.slug).join(" ")],
 ];
+
+const reservedSlugs = new Set(["compare", "collections"]);
+for (const { slug } of sounds) {
+  if (reservedSlugs.has(slug)) throw new Error("声音路径冲突 " + slug);
+  reservedSlugs.add(slug);
+}
 
 const paths = new Map([
   ["", "/"],
   ["library", "/library"],
+  ["elements","/elements"],
+  ["boards","/boards"],
+  ...elements.map(({id,slug})=>[id,"/elements/"+slug]),
   ["sounds", "/sounds"],
+  ["sound-compare", "/sounds/compare"],
+  ["collections", "/sounds/collections"],
+  ...collections.map(({id,slug}) => [id, "/sounds/collections/" + slug]),
   ...sounds.map(({id, slug}) => [id, "/sounds/" + slug]),
 ]);
 sections.forEach(([section, entries], g) => {

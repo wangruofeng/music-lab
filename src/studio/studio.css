@@ -216,6 +216,9 @@ main {
   justify-content: space-between;
   flex-wrap: wrap;
 }
+.sectionHeading .instrumentCompare {
+  margin-left: auto;
+}
 .sectionHeading > a {
   font-size: 14px;
   color: var(--sub);
@@ -2630,4 +2633,133 @@ article > .tools button[aria-pressed="true"] {
 
 canvas[data-id="envelope"] {
   touch-action: none;
+}
+
+.soundInbox p,
+.clipDescription,
+.clipOptions,
+.clipPicker {
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.clipGroup {
+  margin: 24px 0;
+}
+.clipGroup h3 {
+  margin: 0 auto 0 0;
+}
+.clipGroup h3 small {
+  font-size: 14px;
+  margin-left: 6px;
+  font-weight: 400;
+}
+.clipGroup [data-id="clipTracks"] {
+  display: grid;
+  gap: 12px;
+}
+.clipTrack,
+.clipPicker {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  min-width: 0;
+}
+.clipPicker {
+  background: var(--mist);
+  margin: 12px 0;
+}
+.clipTrack .adjust {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 18px;
+  margin: 14px 0 0;
+}
+.clipTrack .tools strong {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.clipTrack .tools,
+.clipPicker .tools {
+  gap: 10px;
+}
+.clipDescription {
+  color: var(--sub);
+}
+.clipOptions {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.clipGroup a:not(.studyLink),
+.clipOptions a {
+  color: var(--leaf);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.clipProblem {
+  font-size: 14px;
+  color: #9c4919;
+  line-height: 1.65;
+}
+.clipPicker input[type="search"] {
+  min-width: 0;
+}
+.clipPicker .field {
+  min-width: 0;
+  flex: 1 1 270px;
+}
+.clipPicker .field .select-control {
+  flex: 1;
+  min-width: min(100%, 160px);
+}
+.clipPicker select {
+  width: 100%;
+}
+@media (max-width: 1000px) {
+  .clipTrack .adjust {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 610px) {
+  .clipTrack .adjust {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .clipTrack,
+  .clipPicker {
+    padding: 14px;
+  }
+  .clipTrack .tools strong {
+    width: 100%;
+  }
+  .clipTrack .tools button,
+  .clipPicker .tools button {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .clipPicker .field,
+  .clipPicker input[type="search"] {
+    width: 100%;
+  }
+}
+
+.clipGroup,
+.clipTrack {
+  max-width: none;
+}
+.clipTrack {
+  width: 100%;
+  margin: 0;
+}
+
+.clipRetry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: #9c4919;
+  margin: 12px 0;
+}
+.clipRetry[hidden] {
+  display: none;
 }

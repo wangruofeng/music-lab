@@ -1,0 +1,454 @@
+.scenePage {
+  --range-fill: var(--leaf);
+}
+.sceneTop,
+.sceneTop a,
+.sceneTitle,
+.sceneTransport,
+.sceneToolbar,
+.sceneSource,
+.sceneMix label,
+.scenePages,
+.scenePages a,
+.sceneFilters,
+.sceneList a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.sceneTop {
+  margin: 0 0 16px;
+}
+.sceneTop a,
+.scenePages a {
+  color: var(--sub);
+  font-size: 14px;
+  gap: 6px;
+}
+.sceneTop a {
+  margin-right: auto;
+}
+.sceneTop a:hover,
+.scenePages a:hover,
+.sceneSource a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sceneLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 306px;
+  gap: clamp(20px, 3vw, 44px);
+  align-items: start;
+}
+.sceneDesk {
+  min-width: 0;
+}
+.sceneTitle {
+  gap: 16px;
+  scroll-margin-top: 14px;
+}
+.sceneTitle h1 {
+  margin: 0;
+  font-size: 30px;
+}
+.sceneTitle small {
+  white-space: nowrap;
+}
+.sceneDesc {
+  line-height: 1.7;
+  margin: 8px 0 20px;
+}
+.sceneTransport {
+  border-block: 1px solid var(--line);
+  padding: 16px 0;
+  gap: 12px;
+}
+.sceneTransport input {
+  flex: 1;
+  min-width: 0;
+}
+.sceneTransport button {
+  height: 40px;
+}
+.sceneTransport button:first-child {
+  min-width: 112px;
+  background: var(--leaf);
+  border-color: transparent;
+  color: white;
+}
+.sceneTransport button:first-child:hover {
+  background: #174539;
+}
+.sceneTransport button:nth-child(2) {
+  padding: 0;
+  width: 40px;
+}
+.sceneTransport span,
+.sceneMix output,
+.sceneList small {
+  font-size: 13px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sceneToolbar {
+  padding: 12px 0;
+  flex-wrap: wrap;
+}
+.sceneToolbar span {
+  font-size: 14px;
+  color: var(--sub);
+  margin-right: auto;
+}
+.sceneToolbar button,
+.sceneLayer button {
+  height: 34px;
+  padding: 0 10px;
+}
+.sceneLayers,
+.sceneMix,
+.sceneList {
+  display: grid;
+  gap: 10px;
+}
+.sceneLayer {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 170px minmax(0, 1fr) minmax(194px, 26%) auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  gap: clamp(10px, 1.2vw, 18px);
+  padding: 14px;
+  background: #fff;
+  --range-fill: var(--tone);
+  --light: color-mix(in srgb, var(--tone) 10%, white);
+}
+.sceneLayer.sounding {
+  border-color: color-mix(in srgb, var(--tone) 42%, white);
+  background: color-mix(in srgb, var(--tone) 3%, white);
+}
+.sceneSource {
+  gap: 12px;
+}
+.sceneSource a {
+  font-weight: 600;
+}
+.sceneSource small {
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.sceneLayer [data-mute] {
+  width: 36px;
+  flex: none;
+  height: 36px;
+  position: relative;
+  border: none;
+  background: var(--light);
+  color: var(--tone);
+}
+.sceneLayer [data-mute][aria-pressed="true"] {
+  background: #efefef;
+  color: #676767;
+}
+.sceneLayer [data-mute]:hover,
+.sceneLayer [data-solo]:hover {
+  outline: 1px solid var(--tone);
+}
+.sceneLayer [data-solo][aria-pressed="true"] {
+  background: var(--tone);
+  color: white;
+  border-color: transparent;
+}
+.sceneLayer .sceneStrip {
+  position: relative;
+  display: block;
+  border: 0;
+  background: var(--light);
+  overflow: hidden;
+  color: var(--tone);
+  padding: 0;
+  height: 52px;
+  width: 100%;
+}
+.sceneStrip svg {
+  position: absolute;
+  inset: 6px 0;
+  width: 100%;
+  height: calc(100% - 12px);
+}
+.sceneStrip i {
+  position: absolute;
+  left: var(--cursor);
+  width: 2px;
+  background: var(--tone);
+  top: 0;
+  bottom: 0;
+}
+.sceneStrip:hover {
+  box-shadow: inset 0 0 0 1px var(--tone);
+}
+.sceneLayer.quiet .sceneStrip {
+  color: #b5bab7;
+  background: #f6f7f7;
+}
+.sceneMix {
+  gap: 4px;
+}
+.sceneMix label {
+  gap: 7px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.sceneMix input {
+  min-width: 0;
+  flex: 1;
+  width: 100%;
+  margin: 0;
+}
+.sceneMix output {
+  text-align: right;
+  min-width: 44px;
+  color: var(--ink);
+  font-size: 12px;
+}
+.sceneFailure {
+  grid-column: 1/-1;
+  color: #9d3223;
+}
+.sceneTip {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--ink);
+  margin: 18px 0 24px;
+}
+.sceneTip strong {
+  color: var(--leaf);
+  white-space: nowrap;
+}
+.scenePages {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.sceneLibrary {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+  min-width: 0;
+  scroll-margin-top: 16px;
+}
+.sceneLibrary h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  justify-content: flex-start;
+}
+.sceneFilters {
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.sceneFilters button {
+  padding: 0;
+  flex: 1;
+  border: 0;
+  height: 34px;
+  font-size: 13px;
+}
+.sceneFilters button[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--leaf);
+  font-weight: 600;
+}
+.sceneList {
+  position: relative;
+  gap: 6px;
+  max-height: 556px;
+  overflow-y: auto;
+  padding: 5px;
+  scrollbar-width: thin;
+}
+.sceneList a {
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  gap: 12px;
+}
+.sceneList a:hover {
+  background: var(--mist);
+}
+.sceneList a[aria-current] {
+  background: var(--soft);
+  color: var(--leaf);
+  font-weight: 600;
+}
+.sceneList small {
+  margin-left: auto;
+}
+.scenePage :focus-visible {
+  outline: 2px solid var(--tone, var(--leaf));
+  outline-offset: 2px;
+}
+@media (min-width: 981px) {
+  .scenePage [data-id="browseScenes"] {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  .sceneLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .sceneLibrary {
+    border: 0;
+    padding: 0;
+  }
+  .sceneList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: none;
+  }
+  .sceneFilters {
+    max-width: 400px;
+  }
+}
+@media (max-width: 710px) {
+  .sceneLayer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 11px;
+    padding: 12px;
+  }
+  .sceneLayer [data-solo] {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .sceneSource a {
+    font-size: 15px;
+  }
+  .sceneSource small {
+    display: inline;
+    margin-left: 10px;
+  }
+  .sceneStrip,
+  .sceneMix {
+    grid-column: 1/-1;
+  }
+  .sceneLayer .sceneStrip {
+    height: 38px;
+  }
+  .sceneMix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .sceneMix label {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0;
+  }
+  .sceneMix input {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .sceneTitle h1 {
+    font-size: 25px;
+  }
+  .sceneDesc {
+    font-size: 14px;
+    margin: 6px 0 14px;
+  }
+  .sceneTransport {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: white;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px 12px;
+    padding: 12px 0 6px;
+  }
+  .sceneTransport input {
+    grid-row: 2;
+    grid-column: 1/-1;
+    width: 100%;
+    margin: 0;
+  }
+  .sceneTop button,
+  .sceneToolbar button {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+  .sceneTop {
+    gap: 8px;
+  }
+  .sceneToolbar {
+    gap: 8px;
+  }
+  .sceneToolbar span {
+    font-size: 12px;
+  }
+
+  .sceneTip {
+    font-size: 14px;
+    gap: 8px;
+  }
+  .scenePages a {
+    font-size: 13px;
+  }
+}
+@media (max-width: 520px) {
+  .sceneList {
+    grid-template-columns: 1fr;
+  }
+  .sceneSource {
+    gap: 8px;
+  }
+  .sceneSource small {
+    display: block;
+    margin: 0;
+  }
+  .sceneList a {
+    padding: 10px;
+  }
+  .sceneTop [data-id="browseScenes"] svg {
+    display: none;
+  }
+}
+.sceneCreate {
+  margin: 16px 0 20px;
+}
+.sceneCreate .tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.sceneCreate small {
+  display: block;
+  line-height: 1.7;
+}
+.sceneCreate .studyLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sceneFilters {
+  flex-wrap: wrap;
+}
+.sceneFilters button {
+  min-width: 34px;
+}
+@media (max-width: 560px) {
+  .sceneCreate .tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .sceneCreate .tools button,
+  .sceneCreate .studyLink {
+    font-size: 13px;
+    padding-inline: 3px;
+    justify-content: center;
+  }
+  .sceneCreate .studyLink {
+    grid-column: 1/-1;
+  }
+}

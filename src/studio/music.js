@@ -171,18 +171,23 @@ export function transpose(text, steps, useFlats = false) {
     .join("");
 }
 // 将 16 位 PCM 写成标准小端 WAV。
-export function wav(buffer) {
+export function wav(buffer, credits = "") {
   const channels = buffer.numberOfChannels,
     rate = buffer.sampleRate,
     samples = buffer.length;
   const size = channels * samples * 2;
-  const view = new DataView(new ArrayBuffer(44 + size));
+  // 在 PCM 数据之后写入 RIFF INFO 注释，播放器可忽略。独立 TXT 供分发和转码时保留。
+  const comment = credits ? new TextEncoder().encode(credits + "\0") : null;
+  const padded = comment ? comment.length + (comment.length % 2) : 0;
+  const view = new DataView(
+    new ArrayBuffer(44 + size + (comment ? 20 + padded : 0)),
+  );
   const str = (offset, value) =>
     [...value].forEach((v, i) => view.setUint8(offset + i, v.charCodeAt(0)));
   const u16 = (offset, value) => view.setUint16(offset, value, true);
   const u32 = (offset, value) => view.setUint32(offset, value, true);
   str(0, "RIFF");
-  u32(4, 36 + size);
+  u32(4, view.byteLength - 8);
   str(8, "WAVEfmt ");
   u32(16, 16);
   u16(20, 1);
@@ -193,6 +198,14 @@ export function wav(buffer) {
   u16(34, 16);
   str(36, "data");
   u32(40, size);
+  if (comment) {
+    const at = 44 + size;
+    str(at, "LIST");
+    u32(at + 4, 12 + padded);
+    str(at + 8, "INFOICMT");
+    u32(at + 16, comment.length);
+    new Uint8Array(view.buffer, at + 20).set(comment);
+  }
   for (let c = 0; c < channels; c++) {
     const data = buffer.getChannelData(c);
     for (let i = 0; i < samples; i++) {
@@ -220,7 +233,17 @@ export function midi(parts, bpm, beats) {
   const tempo = Math.round(60000000 / bpm);
   const chunk = (name, body) => [...ascii(name), ...u32(body.length), ...body];
   const tracks = parts.map(
-    ({ events, program = 0, drums = false, volume = 100, pan = 0 }, i) => {
+    (
+      {
+        events,
+        programs = [],
+        program = 0,
+        drums = false,
+        volume = 100,
+        pan = 0,
+      },
+      i,
+    ) => {
       const channel = drums ? 9 : i % 9;
       const control = 176 + channel;
       const data = [
@@ -241,10 +264,14 @@ export function midi(parts, bpm, beats) {
         10,
         Math.round(((pan + 100) * 127) / 200),
       ];
-      const list = [];
-      for (const { at, n, len, gain = 0.4, drum } of events) {
+      const list = programs.map(({ at, program }) => [
+        Math.round(at * 480),
+        192 + channel,
+        program,
+      ]);
+      for (const { at, n, len, gain = 0.4, drum, drumNote } of events) {
         const key = drums
-          ? ({ 23: 38, 24: 36, 25: 42, 27: 81, 29: 36 }[drum] ?? 42)
+          ? (drumNote ?? { 23: 38, 24: 36, 25: 42, 27: 81, 29: 36 }[drum] ?? 42)
           : n;
         const t = Math.round(at * 480);
         list.push(
@@ -265,10 +292,13 @@ export function midi(parts, bpm, beats) {
           ],
         );
       }
-      list.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      // 同一时刻先关音，再切换音色，最后开音。
+      const order = (row) =>
+        row[1] >> 4 === 12 ? 1 : row[1] >> 4 === 8 ? 0 : 2;
+      list.sort((a, b) => a[0] - b[0] || order(a) - order(b));
       let prev = 0;
-      for (const [t, code, key, strength] of list) {
-        data.push(...variable(t - prev), code, key, strength);
+      for (const [t, ...message] of list) {
+        data.push(...variable(t - prev), ...message);
         prev = t;
       }
       data.push(

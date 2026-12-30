@@ -107,10 +107,9 @@
 }
 .soundRow {
   display: grid;
-  grid-template-columns: 42px minmax(135px, 1fr) minmax(
-      140px,
-      2.4fr
-    ) 48px 150px 110px auto;
+  grid-template-columns:
+    42px minmax(135px, 1fr) minmax(140px, 2.4fr)
+    48px 150px 110px auto;
   align-items: center;
   gap: clamp(12px, 1.8vw, 26px);
   padding: 17px 10px;
@@ -376,5 +375,298 @@
   }
   .soundFilters {
     margin-top: 12px;
+  }
+}
+.compareLink {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.soundSuggestions {
+  display: grid;
+  gap: 8px;
+}
+.soundSuggestions > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.soundSuggestions .cardListen {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  padding: 0;
+  color: var(--leaf);
+}
+.soundSuggestions .cardListen[aria-pressed="true"] {
+  background: var(--leaf);
+  color: white;
+}
+.soundSuggestions a:not(.studyLink) {
+  font-weight: 600;
+}
+.soundSuggestions a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.soundSuggestions small {
+  display: block;
+}
+.soundSuggestions .studyLink {
+  margin-left: auto;
+  white-space: nowrap;
+}
+@media (max-width: 400px) {
+  .soundHeading h1 {
+    font-size: 22px;
+  }
+  .soundHeading button,
+  .soundHeading .studyLink {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+  .soundCrumbs {
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .soundSuggestions > div {
+    gap: 9px;
+  }
+}
+@media (max-width: 500px) {
+  .soundLibrary .soundHeading {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 8px;
+  }
+  .soundLibrary .soundHeading h1 {
+    grid-column: 1 / -1;
+  }
+  .soundLibrary .soundHeading .studyLink {
+    margin: 0;
+    text-align: center;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    padding: 0 4px;
+  }
+}
+
+.soundFilters .soundMore {
+  grid-column: 1/-1;
+}
+.soundMore summary {
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--leaf);
+  padding: 5px 0;
+  width: fit-content;
+}
+.soundMore summary span {
+  color: var(--sub);
+  font-size: 13px;
+}
+.soundMore > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+.soundRow .soundKind {
+  color: var(--tone);
+  font-size: 12px;
+  margin-top: 2px;
+}
+.soundTime {
+  white-space: nowrap;
+}
+.soundCreate {
+  margin-top: 22px;
+  padding: 18px 0;
+  border-block: 1px solid var(--line);
+  display: grid;
+  gap: 12px;
+}
+.soundUsage,
+.soundDownloads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 14px;
+}
+.soundUsage b {
+  color: var(--leaf);
+}
+.soundUsage span {
+  color: var(--sub);
+}
+.soundDownloads:empty,
+.soundDownloads:not(:has(a, button)),
+.soundCreate [role="alert"]:empty {
+  display: none;
+}
+.soundDownloads a,
+.soundDownloads button,
+.soundPair {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--leaf);
+  padding: 4px 0;
+  border: 0;
+  height: auto;
+}
+.soundDownloads button:hover {
+  background: transparent;
+}
+.soundSource,
+.soundUsage a {
+  overflow-wrap: anywhere;
+}
+.soundSource a,
+.soundUsage a,
+.soundPair:hover,
+.soundDownloads :is(a, button):hover {
+  color: var(--leaf);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.soundSource {
+  font-size: 14px;
+}
+.soundSource summary {
+  width: fit-content;
+}
+.soundSource p {
+  margin: 10px 0;
+}
+.soundDetail .soundCreate .tools {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+@media (max-width: 860px) {
+  .soundFilters {
+    grid-template-columns: minmax(148px, 1fr) repeat(4, minmax(112px, 1fr));
+    gap: 8px;
+  }
+}
+@media (max-width: 740px) {
+  .soundFilters,
+  .soundMore > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .soundName {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .soundRow .soundKind {
+    margin: 0;
+  }
+}
+@media (max-width: 510px) {
+  .soundDetail .soundCreate .tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .soundCreate .tools button {
+    font-size: 14px;
+    padding-inline: 4px;
+  }
+  .soundCreate .tools button:only-child {
+    grid-column: 1/-1;
+  }
+}
+
+.soundCreate {
+  max-width: none;
+}
+.soundUsage a {
+  white-space: nowrap;
+}
+.soundFilters select {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.soundTabs [data-topics] {
+  margin-left: auto;
+  color: var(--leaf);
+}
+.soundTabs [data-topics][aria-expanded="true"],
+.topicChoices button[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--leaf);
+  border-color: var(--soft);
+}
+.topicShelf {
+  padding: 0 0 18px;
+  margin: 0 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+.topicChoices {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+.topicChoices button,
+.topicActions button {
+  font-size: 14px;
+  min-width: 0;
+  padding-inline: 6px;
+}
+.topicActions,
+.topicActions a,
+.topicGuide {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.topicGuide:not(:empty) {
+  margin-top: 14px;
+}
+.topicGuide p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--sub);
+  margin: 0 auto 0 0;
+  flex: 1 1 440px;
+}
+.topicActions a {
+  gap: 4px;
+}
+@media (max-width: 930px) {
+  .topicChoices {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 500px) {
+  .soundTabs button {
+    padding: 0 7px;
+    font-size: 13px;
+  }
+  .topicChoices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .topicChoices button {
+    font-size: 13px;
+  }
+  .soundTabs [data-topics] .ui-icon {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .soundTabs button {
+    padding-inline: 4px;
+    font-size: 12px;
   }
 }

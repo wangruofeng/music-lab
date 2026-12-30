@@ -1,0 +1,774 @@
+[
+  {
+    "slug": "paper-ball",
+    "name": "揉成纸团",
+    "en": "Crumpling Paper into a Ball",
+    "mood": "忙碌",
+    "form": "起伏",
+    "use": "节奏点缀",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "纸张",
+      "揉搓",
+      "皱褶"
+    ],
+    "listen": "哪种薄片更容易发出一连串细小而尖的脆响？",
+    "ideas": [
+      "把纸团越揉越紧的过程接到一记短鼓。",
+      "左右手各放一种皱褶，交替模拟两片不同质地的树叶。"
+    ],
+    "reference": "foil-crumple",
+    "contrast": "thin-plastic",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "bottle-crush",
+    "name": "水瓶受压",
+    "en": "Bottle Crush",
+    "mood": "紧张",
+    "form": "起伏",
+    "use": "冲击",
+    "texture": "坚硬",
+    "space": "近场",
+    "tags": [
+      "塑料",
+      "瓶身",
+      "形变"
+    ],
+    "listen": "塑料从薄袋变成硬瓶，哪一次形变最像突然折断？",
+    "ideas": [
+      "让硬瓶受压的脆响补在断裂的第一帧。",
+      "把硬折声叠在软摩擦上，比较受力之前和之后的纹理。"
+    ],
+    "reference": "plastic-crush",
+    "contrast": "bag-rustle",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "falling-coin",
+    "name": "硬币掉落",
+    "en": "Falling Coin",
+    "mood": "期待",
+    "form": "渐弱",
+    "use": "节奏点缀",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "硬币",
+      "弹跳",
+      "速度"
+    ],
+    "listen": "硬币即将停下时，两次碰撞之间的时间在变长还是变短？",
+    "ideas": [
+      "把硬币弹跳做成一句逐渐收紧的鼓花。",
+      "对齐最后一次碰撞，比较两个不同运动的减速过程。"
+    ],
+    "reference": "metal-hit",
+    "contrast": "spinning-coin",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "slow-rip",
+    "name": "慢慢撕纸",
+    "en": "Tearing Paper Slowly",
+    "mood": "沉重",
+    "form": "起伏",
+    "use": "节奏点缀",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "纸张",
+      "撕开",
+      "边缘"
+    ],
+    "listen": "撕裂和剪开之间，哪条能听出纸纤维持续断开的细节？",
+    "ideas": [
+      "把慢撕纸从一侧推到另一侧，表现裂口扩张。",
+      "用剪切开头接撕裂尾部，让整齐动作突然失控。"
+    ],
+    "reference": "paper-tear",
+    "contrast": "scissors-paper",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "coin-pile",
+    "name": "硬币堆",
+    "en": "A Pile of Coins",
+    "mood": "热闹",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "硬币",
+      "堆叠",
+      "密度"
+    ],
+    "listen": "一团硬币在原地碰响和四散落下，哪一段能分出最后一枚？",
+    "ideas": [
+      "把硬币堆的细响压在沙锤下增加亮度。",
+      "先做密集的摇动，再接逐渐散开的硬币，写出由聚到散的动作。"
+    ],
+    "reference": "gravel-pour",
+    "contrast": "coins-wood",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "hammer-plank",
+    "name": "锤敲木板",
+    "en": "Hammer Plank",
+    "mood": "利落",
+    "form": "脉冲",
+    "use": "冲击",
+    "texture": "坚硬",
+    "space": "近场",
+    "tags": [
+      "锤子",
+      "木板",
+      "共振"
+    ],
+    "listen": "同样是锤头落下，木头和金属分别留下多长的共鸣？",
+    "ideas": [
+      "把木板连击当作节奏骨架。",
+      "给最后一次木板敲击叠加金属尾巴，听重量如何变化。"
+    ],
+    "reference": "wood-knock",
+    "contrast": "hammer-metal",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "glass-shatter",
+    "name": "玻璃碎裂",
+    "en": "Glass Shatter",
+    "mood": "震撼",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "颗粒",
+    "space": "近场",
+    "tags": [
+      "玻璃",
+      "破碎",
+      "散落"
+    ],
+    "listen": "用最后的细响判断，哪一段里的玻璃仍然保持完整？",
+    "ideas": [
+      "保留碎片落地的细小尾音，让猛烈撞击有后果。",
+      "把瓶身摇晃和碎裂的间隔拉长，试着建立事故发生前的悬念。"
+    ],
+    "reference": "glass-clink",
+    "contrast": "bottles-box",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "parcel-tape",
+    "name": "揭开包裹胶带",
+    "en": "Peeling Packing Tape",
+    "mood": "忙碌",
+    "form": "起伏",
+    "use": "转场",
+    "texture": "沙哑",
+    "space": "近场",
+    "tags": [
+      "胶带",
+      "包装",
+      "黏合"
+    ],
+    "listen": "胶带被揭起时，哪种黏连听起来更难拉开？",
+    "ideas": [
+      "让拆包裹时拉起胶带的长度对应画面擦除。",
+      "把两段最连贯的摩擦拼接，试着让正在揭开的材料越来越厚。"
+    ],
+    "reference": "paper-tear",
+    "contrast": "duct-tape",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "copper-spoons",
+    "name": "铜茶匙碰响",
+    "en": "Copper Spoons",
+    "mood": "明快",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "金属",
+      "细响",
+      "勺子"
+    ],
+    "listen": "茶匙的亮点与窸窣的金属小声里，哪一段能听清单件物体的轮廓？",
+    "ideas": [
+      "用茶匙碰响装饰节奏的尾部。",
+      "交替放入清楚的敲击和模糊的摩擦，让同一件道具显出不同距离。"
+    ],
+    "reference": "chain-drag",
+    "contrast": "metal-rustle",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "scissors-paper",
+    "name": "快剪纸张",
+    "en": "Scissors Paper",
+    "mood": "利落",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "清脆",
+    "space": "近场",
+    "tags": [
+      "纸张",
+      "剪切",
+      "边缘"
+    ],
+    "listen": "撕裂和剪开之间，哪条能听出纸纤维持续断开的细节？",
+    "ideas": [
+      "按剪刀合拢的次数切换纸片画面。",
+      "用剪切开头接撕裂尾部，让整齐动作突然失控。"
+    ],
+    "reference": "paper-tear",
+    "contrast": "slow-rip",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "full-bottles",
+    "name": "满瓶轻撞",
+    "en": "Full Bottles",
+    "mood": "明快",
+    "form": "间歇",
+    "use": "旋律参考",
+    "texture": "圆润",
+    "space": "近场",
+    "tags": [
+      "瓶子",
+      "满瓶",
+      "共振"
+    ],
+    "listen": "满瓶与空瓶碰撞以后，哪一个更容易哼出持续的音高？",
+    "ideas": [
+      "截取满瓶轻撞的稳定尾音，给拨弦加一点玻璃质感。",
+      "把两种瓶声按高低交错，尝试只用容器做一组音色问答。"
+    ],
+    "reference": "glass-clink",
+    "contrast": "empty-bottles",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "palm-on-pipe",
+    "name": "手拍金属管",
+    "en": "Palm Striking a Metal Pipe",
+    "mood": "沉重",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "空心",
+    "space": "近场",
+    "tags": [
+      "金属管",
+      "共鸣",
+      "表面"
+    ],
+    "listen": "敲一下空管和沿格栅滑过，哪一种能数出表面的结构？",
+    "ideas": [
+      "用手掌拍管的低音填补小鼓下面的空白。",
+      "一记空管重音带出格栅连音，试着只用金属构成一小节。"
+    ],
+    "reference": "metal-hit",
+    "contrast": "radiator-spoons",
+    "source": "cc0",
+    "kind": "拟音",
+    "method": "用手掌拍打金属管。手掌触碰是短促的第一下，管内空气和金属管壁共同留下尾声。"
+  },
+  {
+    "slug": "coins-table",
+    "name": "木盒撒币",
+    "en": "Coins Spilling in a Wooden Box",
+    "mood": "忙碌",
+    "form": "起伏",
+    "use": "节奏点缀",
+    "texture": "颗粒",
+    "space": "近场",
+    "tags": [
+      "硬币",
+      "容器",
+      "木盒"
+    ],
+    "listen": "硬币落进不同容器里，哪一个能听出更长的回弹和更窄的空间？",
+    "ideas": [
+      "把木盒里的滚动声作为倾倒的中段。",
+      "保留一次倾倒的手势，用两种容器分别收尾。"
+    ],
+    "reference": "gravel-pour",
+    "contrast": "coins-in-glass",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "duct-tape",
+    "name": "拉开布基胶",
+    "en": "Pulling Duct Tape",
+    "mood": "沉重",
+    "form": "起伏",
+    "use": "转场",
+    "texture": "粗糙",
+    "space": "近场",
+    "tags": [
+      "胶带",
+      "包装",
+      "布基"
+    ],
+    "listen": "胶带被揭起时，哪种黏连听起来更难拉开？",
+    "ideas": [
+      "截取布基胶带忽然停住的一瞬给重物急停配音。",
+      "把两段最连贯的摩擦拼接，试着让正在揭开的材料越来越厚。"
+    ],
+    "reference": "paper-tear",
+    "contrast": "parcel-tape",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "wineglass-ring",
+    "name": "酒杯余音",
+    "en": "Wineglass Ring",
+    "mood": "空灵",
+    "form": "单次",
+    "use": "旋律参考",
+    "texture": "明亮",
+    "space": "近场",
+    "tags": [
+      "玻璃",
+      "铃声",
+      "杯沿",
+      "音高"
+    ],
+    "listen": "酒杯和玻璃铃谁的尾音更长，下一次起音会盖住前一次吗？",
+    "ideas": [
+      "等待酒杯响过最尖的一瞬，取后段给钢琴延音添亮色。",
+      "用酒杯长音打底，玻璃铃只在它将消失时进入。"
+    ],
+    "reference": "glass-clink",
+    "contrast": "glass-bell",
+    "source": "cc0",
+    "kind": "录音",
+    "method": "这只酒杯用水量调音，录音者用筷子和一小片塑料做成敲击棒。试着轻敲同一个杯子，比较水位变化前后的音高。"
+  },
+  {
+    "slug": "wood-clatter",
+    "name": "木块碰落",
+    "en": "Wood Clatter",
+    "mood": "沉重",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "闷厚",
+    "space": "近场",
+    "tags": [
+      "木头",
+      "落下",
+      "力度"
+    ],
+    "listen": "一块木头自己落下和主动敲击，哪次接触后声音收得更快？",
+    "ideas": [
+      "将木块碰落的重心放在脚步最重的位置。",
+      "以敲击建立规律，把最后一下换成落木，比较动作重量。"
+    ],
+    "reference": "wood-knock",
+    "contrast": "wood-rap",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "glass-bell",
+    "name": "玻璃铃",
+    "en": "Glass Bell",
+    "mood": "空灵",
+    "form": "间歇",
+    "use": "旋律参考",
+    "texture": "清脆",
+    "space": "近场",
+    "tags": [
+      "玻璃",
+      "铃声",
+      "杯沿",
+      "音高"
+    ],
+    "listen": "酒杯和玻璃铃谁的尾音更长，下一次起音会盖住前一次吗？",
+    "ideas": [
+      "截下两次玻璃铃，做轻盈的提醒声。",
+      "用酒杯长音打底，玻璃铃只在它将消失时进入。"
+    ],
+    "reference": "glass-clink",
+    "contrast": "wineglass-ring",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "spoon-in-glass",
+    "name": "勺子碰玻璃",
+    "en": "Spoon Tapping a Glass",
+    "mood": "明快",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "明亮",
+    "space": "近场",
+    "tags": [
+      "餐具",
+      "玻璃",
+      "搅拌"
+    ],
+    "listen": "同样用勺触碰杯壁，哪一个泛音更容易穿过背景声？",
+    "ideas": [
+      "把勺子在玻璃杯里的连响做成高频切分。",
+      "左右交替摆放两只杯子，用材质表现两个人的动作。"
+    ],
+    "reference": "ceramic-taps",
+    "contrast": "cup-and-spoon",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "coins-in-glass",
+    "name": "硬币落入杯子",
+    "en": "Coins Dropped into a Glass",
+    "mood": "忙碌",
+    "form": "起伏",
+    "use": "节奏点缀",
+    "texture": "清脆",
+    "space": "近场",
+    "tags": [
+      "硬币",
+      "容器",
+      "杯子"
+    ],
+    "listen": "硬币落进不同容器里，哪一个能听出更长的回弹和更窄的空间？",
+    "ideas": [
+      "让硬币碰杯的亮点出现在画面闪光处。",
+      "保留一次倾倒的手势，用两种容器分别收尾。"
+    ],
+    "reference": "gravel-pour",
+    "contrast": "coins-table",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "spinning-coin",
+    "name": "硬币旋转",
+    "en": "Spinning Coin",
+    "mood": "紧张",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "硬币",
+      "旋转",
+      "速度"
+    ],
+    "listen": "硬币即将停下时，两次碰撞之间的时间在变长还是变短？",
+    "ideas": [
+      "把旋转加速的尾段接在节拍停止之前。",
+      "对齐最后一次碰撞，比较两个不同运动的减速过程。"
+    ],
+    "reference": "metal-hit",
+    "contrast": "falling-coin",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "cup-and-spoon",
+    "name": "咖啡杯与勺",
+    "en": "Coffee Cup and Spoon",
+    "mood": "温暖",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "圆润",
+    "space": "近场",
+    "tags": [
+      "餐具",
+      "瓷杯",
+      "搅拌"
+    ],
+    "listen": "同样用勺触碰杯壁，哪一个泛音更容易穿过背景声？",
+    "ideas": [
+      "保留瓷杯和匙勺之间的停顿，为早餐场景加近景。",
+      "左右交替摆放两只杯子，用材质表现两个人的动作。"
+    ],
+    "reference": "ceramic-taps",
+    "contrast": "spoon-in-glass",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "wood-rap",
+    "name": "木材叩击",
+    "en": "Knocking on Wood",
+    "mood": "利落",
+    "form": "脉冲",
+    "use": "冲击",
+    "texture": "圆润",
+    "space": "近场",
+    "tags": [
+      "木头",
+      "敲击",
+      "力度"
+    ],
+    "listen": "一块木头自己落下和主动敲击，哪次接触后声音收得更快？",
+    "ideas": [
+      "用几次木材叩击勾勒干净的节拍。",
+      "以敲击建立规律，把最后一下换成落木，比较动作重量。"
+    ],
+    "reference": "wood-knock",
+    "contrast": "wood-clatter",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "vending-coin",
+    "name": "自动售货机投币",
+    "en": "Vending Coin",
+    "mood": "利落",
+    "form": "单次",
+    "use": "节奏点缀",
+    "texture": "金属",
+    "space": "封闭",
+    "tags": [
+      "投币",
+      "硬币",
+      "轨迹"
+    ],
+    "listen": "听一枚硬币最后停在哪里，哪些细响来自内部滑道，哪些来自表面反弹？",
+    "ideas": [
+      "让投币后的机械碰撞接到按钮确认音。",
+      "剪掉两条最初的碰撞，只凭剩下的轨迹猜测空间。"
+    ],
+    "reference": "metal-hit",
+    "contrast": "coin-porcelain",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "thin-plastic",
+    "name": "塑料薄膜",
+    "en": "Thin Plastic",
+    "mood": "轻快",
+    "form": "起伏",
+    "use": "节奏点缀",
+    "texture": "细密",
+    "space": "近场",
+    "tags": [
+      "薄膜",
+      "揉搓",
+      "皱褶"
+    ],
+    "listen": "哪种薄片更容易发出一连串细小而尖的脆响？",
+    "ideas": [
+      "截下薄膜最轻的一阵窸窣做高频底层。",
+      "左右手各放一种皱褶，交替模拟两片不同质地的树叶。"
+    ],
+    "reference": "foil-crumple",
+    "contrast": "paper-ball",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "coins-wood",
+    "name": "多枚硬币落木地板",
+    "en": "Coins Falling on a Wooden Floor",
+    "mood": "明快",
+    "form": "渐弱",
+    "use": "节奏点缀",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "硬币",
+      "木地板",
+      "密度"
+    ],
+    "listen": "一团硬币在原地碰响和四散落下，哪一段能分出最后一枚？",
+    "ideas": [
+      "挑出最后滚开的那一枚，作为一串密集节奏的句号。",
+      "先做密集的摇动，再接逐渐散开的硬币，写出由聚到散的动作。"
+    ],
+    "reference": "gravel-pour",
+    "contrast": "coin-pile",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "coin-porcelain",
+    "name": "硬币落瓷面",
+    "en": "Coin Porcelain",
+    "mood": "轻快",
+    "form": "渐弱",
+    "use": "节奏点缀",
+    "texture": "清脆",
+    "space": "近场",
+    "tags": [
+      "瓷面",
+      "硬币",
+      "轨迹"
+    ],
+    "listen": "听一枚硬币最后停在哪里，哪些细响来自内部滑道，哪些来自表面反弹？",
+    "ideas": [
+      "用瓷面上的连续弹跳给画面里的小物件收尾。",
+      "剪掉两条最初的碰撞，只凭剩下的轨迹猜测空间。"
+    ],
+    "reference": "metal-hit",
+    "contrast": "vending-coin",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "bottles-box",
+    "name": "箱内玻璃瓶",
+    "en": "Glass Bottles in a Crate",
+    "mood": "紧张",
+    "form": "间歇",
+    "use": "冲击",
+    "texture": "清脆",
+    "space": "近场",
+    "tags": [
+      "玻璃",
+      "瓶子",
+      "散落"
+    ],
+    "listen": "用最后的细响判断，哪一段里的玻璃仍然保持完整？",
+    "ideas": [
+      "把箱内瓶子的晃动用作搬运动作前的预示。",
+      "把瓶身摇晃和碎裂的间隔拉长，试着建立事故发生前的悬念。"
+    ],
+    "reference": "glass-clink",
+    "contrast": "glass-shatter",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "radiator-spoons",
+    "name": "汤匙划过暖气片",
+    "en": "Radiator Spoons",
+    "mood": "诙谐",
+    "form": "脉冲",
+    "use": "节奏点缀",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "暖气片",
+      "共鸣",
+      "表面"
+    ],
+    "listen": "敲一下空管和沿格栅滑过，哪一种能数出表面的结构？",
+    "ideas": [
+      "将划过暖气片的连响变成不均匀的滚奏。",
+      "一记空管重音带出格栅连音，试着只用金属构成一小节。"
+    ],
+    "reference": "metal-hit",
+    "contrast": "palm-on-pipe",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "bag-rustle",
+    "name": "塑料袋翻响",
+    "en": "Plastic Bag Rustling",
+    "mood": "轻快",
+    "form": "起伏",
+    "use": "节奏点缀",
+    "texture": "柔和",
+    "space": "近场",
+    "tags": [
+      "塑料",
+      "袋子",
+      "形变"
+    ],
+    "listen": "塑料从薄袋变成硬瓶，哪一次形变最像突然折断？",
+    "ideas": [
+      "将翻动塑料袋的风声用于轻物扬起。",
+      "把硬折声叠在软摩擦上，比较受力之前和之后的纹理。"
+    ],
+    "reference": "plastic-crush",
+    "contrast": "bottle-crush",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "hammer-metal",
+    "name": "金属锤击",
+    "en": "Hammer Metal",
+    "mood": "震撼",
+    "form": "单次",
+    "use": "冲击",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "锤子",
+      "钢铁",
+      "共振"
+    ],
+    "listen": "同样是锤头落下，木头和金属分别留下多长的共鸣？",
+    "ideas": [
+      "让金属锤击的余音跨过画面切换。",
+      "给最后一次木板敲击叠加金属尾巴，听重量如何变化。"
+    ],
+    "reference": "wood-knock",
+    "contrast": "hammer-plank",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "metal-rustle",
+    "name": "金属窸窣",
+    "en": "Metal Rustle",
+    "mood": "神秘",
+    "form": "间歇",
+    "use": "节奏点缀",
+    "texture": "金属",
+    "space": "近场",
+    "tags": [
+      "金属",
+      "细响",
+      "摩擦"
+    ],
+    "listen": "茶匙的亮点与窸窣的金属小声里，哪一段能听清单件物体的轮廓？",
+    "ideas": [
+      "把很轻的金属细响放在安静镜头的边缘。",
+      "交替放入清楚的敲击和模糊的摩擦，让同一件道具显出不同距离。"
+    ],
+    "reference": "chain-drag",
+    "contrast": "copper-spoons",
+    "source": "cc0",
+    "kind": "录音"
+  },
+  {
+    "slug": "empty-bottles",
+    "name": "空瓶对碰",
+    "en": "Empty Bottles",
+    "mood": "空灵",
+    "form": "单次",
+    "use": "旋律参考",
+    "texture": "空心",
+    "space": "近场",
+    "tags": [
+      "瓶子",
+      "空瓶",
+      "共振"
+    ],
+    "listen": "满瓶与空瓶碰撞以后，哪一个更容易哼出持续的音高？",
+    "ideas": [
+      "用空瓶的短共鸣回答一记木琴。",
+      "把两种瓶声按高低交错，尝试只用容器做一组音色问答。"
+    ],
+    "reference": "glass-clink",
+    "contrast": "full-bottles",
+    "source": "cc0",
+    "kind": "录音"
+  }
+]

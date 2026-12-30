@@ -1,3 +1,5 @@
+import { combineRefs, soundBrief } from "../../sounds/brief.js";
+import { soundById } from "../../sounds/catalog.js";
 import { inGroup } from "../../data.js";
 import { highlight, keywords, searchIndex } from "../../search.js";
 import { bindDictionary } from "../../search-view.js";
@@ -5,6 +7,7 @@ import { genres } from "../../genres.js";
 import { promptTerms } from "../guide.js";
 import { scenes } from "./maps.js";
 import {
+  esc,
   toolbar,
   select,
   btn,
@@ -80,14 +83,19 @@ const arc = [
 function assistant(s) {
   const selected = new Set();
   const incoming = receive("15-0");
-  const incomingText =
-    incoming?.kind === "genre"
-      ? `${incoming.scene == null ? "" : scenes[incoming.scene][0] + " · "}${styles[incoming.genre].name}的推荐配器`
-      : incoming?.kind === "blend"
-        ? "分轨混合编曲与 " + incoming.bpm + " BPM"
-        : incoming?.kind === "terms"
-          ? incoming.terms.length + " 个制作词组"
-          : "";
+  const soundInput = incoming?.kind === "sound";
+  const boardInput = incoming?.kind === "board";
+  const incomingText = boardInput
+    ? "灵感板 · " + esc(incoming.name)
+    : soundInput
+      ? incoming.name + "的声音描述"
+      : incoming?.kind === "genre"
+        ? `${incoming.scene == null ? "" : scenes[incoming.scene][0] + " · "}${styles[incoming.genre].name}的推荐配器`
+        : incoming?.kind === "blend"
+          ? "分轨混合编曲与 " + incoming.bpm + " BPM"
+          : incoming?.kind === "terms"
+            ? incoming.terms.length + " 个制作词组"
+            : "";
   const defaults = {
     genre: 12,
     scene: 11,
@@ -101,6 +109,36 @@ function assistant(s) {
   };
   const config = { ...defaults, ...read("musicBrief", {}) };
   const edits = read("musicBriefEdits", {});
+  let soundRefs = combineRefs(
+    Array.isArray(config.soundRefs) ? config.soundRefs : [],
+  );
+  function renderRefs() {
+    const root = s.el("soundRefs");
+    root.hidden = !soundRefs.length;
+    root.innerHTML =
+      "声音参考" +
+      soundRefs
+        .map(
+          (r) =>
+            `<button type="button" data-forget="${r.id}" aria-label="移除${soundById.get(r.id).name}">${soundById.get(r.id).name} ×</button>`,
+        )
+        .join("");
+  }
+  function appendSounds(refs) {
+    for (const lang of ["zh", "en"]) {
+      const field = s.el(lang);
+      for (const ref of refs) {
+        const text = soundBrief(ref)[lang];
+        if (!field.value.includes(text))
+          field.value += (field.value ? "\n" : "") + text;
+      }
+    }
+    renderRefs();
+  }
+  function persistRefs() {
+    write("musicBrief", { ...read("musicBrief", {}), soundRefs });
+    write("musicBriefEdits", { zh: s.val("zh"), en: s.val("en") });
+  }
   let initializing = true;
   const validIndex = (n, length) => Number.isInteger(n) && n >= 0 && n < length;
   if (
@@ -118,8 +156,8 @@ function assistant(s) {
       : null;
   s.html(`${
     incoming
-      ? `<div class="pane" data-id="incoming"><strong>带入${incomingText}</strong><p>应用后会更新相关选项并重新生成双语文本。</p>
- ${toolbar(btn("apply", "应用并生成", "primary"), btn("cancel", "保留原版"))}</div>`
+      ? `<div class="pane" data-id="incoming"><strong>带入${incomingText}</strong>${boardInput ? `<p>${esc(incoming.zh)}</p><p lang="en">${esc(incoming.en)}</p><small>仅追加到草稿，个人笔记保留原文并只放在中文栏。</small>` : soundInput ? `<p>${incoming.refs.map((ref) => soundBrief(ref).zh).join("")}</p><p lang="en">${incoming.refs.map((ref) => soundBrief(ref).en).join(" ")}</p><small>仅在当前中英文草稿末尾追加，保留手写内容。</small>` : "<p>应用后会更新相关选项并重新生成双语文本。</p>"}
+ ${toolbar(btn("apply", boardInput || soundInput ? "追加到双语草稿" : "应用并生成", "primary"), btn("cancel", "保留原版"))}</div>`
       : ""
   }
  <div class="pane">
@@ -166,6 +204,7 @@ function assistant(s) {
  <details><summary>声音细节</summary>
  ${groups.map((group) => `<h3>${group}</h3>${toolbar(...promptTerms.flatMap(([g, zh], i) => (g === group ? [toggle("word" + i, zh, config.terms.includes(i))] : [])))}`).join("")}</details></div>
  <h3>双语创作描述</h3>
+ <div data-id="soundRefs" class="tools" hidden></div>
  ${note("在浏览器内按所选参数组合。手动修改会保存在本机，调整上方选项会重新生成两段文字。参考试听来自对应曲风档案，不会按描述生成新录音。")}
  <label for="briefCN">中文</label><textarea data-id="zh" id="briefCN"></textarea>
  ${toolbar(btn("copyCN", "复制中文"))}
@@ -218,18 +257,21 @@ function assistant(s) {
         blend.map((id, i) => group[id] + " for the " + labels[i]).join(", ") +
         ".";
     }
-    write("musicBrief", {
-      genre,
-      scene,
-      mood,
-      shape,
-      free,
-      speed,
-      duration,
-      terms,
-      instruments: ins,
-      blend,
-    });
+    appendSounds(soundRefs);
+    if (!initializing)
+      write("musicBrief", {
+        soundRefs,
+        genre,
+        scene,
+        mood,
+        shape,
+        free,
+        speed,
+        duration,
+        terms,
+        instruments: ins,
+        blend,
+      });
     if (!initializing) write("musicBriefEdits", {});
   }
   function tags() {
@@ -310,6 +352,21 @@ function assistant(s) {
       write("musicBriefEdits", { zh: s.val("zh"), en: s.val("en") }),
     );
   }
+  s.on("soundRefs", "click", (e) => {
+    const id = e.target.closest("[data-forget]")?.dataset.forget;
+    const ref = soundRefs.find((r) => r.id === id);
+    if (!ref) return;
+    for (const lang of ["zh", "en"]) {
+      const field = s.el(lang);
+      field.value = field.value
+        .split("\n")
+        .filter((line) => line !== soundBrief(ref)[lang])
+        .join("\n");
+    }
+    soundRefs = soundRefs.filter((r) => r !== ref);
+    renderRefs();
+    persistRefs();
+  });
   s.click("unlink", () => {
     blend = null;
     generate();
@@ -317,7 +374,18 @@ function assistant(s) {
   if (incoming) {
     s.click("cancel", () => s.el("incoming").remove());
     s.click("apply", () => {
-      if (incoming.kind === "genre") {
+      if (boardInput) {
+        for (const lang of ["zh", "en"])
+          if (!s.val(lang).includes(incoming[lang]))
+            s.el(lang).value += "\n" + incoming[lang];
+        persistRefs();
+        s.el("zh").focus();
+      } else if (soundInput) {
+        soundRefs = combineRefs(soundRefs, incoming.refs);
+        appendSounds(incoming.refs);
+        persistRefs();
+        s.el("zh").focus();
+      } else if (incoming.kind === "genre") {
         blend = null;
         s.el("genre").value = incoming.genre;
         if (incoming.scene != null) s.el("scene").value = incoming.scene;

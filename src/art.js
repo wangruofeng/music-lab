@@ -1,3 +1,4 @@
+import { pieces } from "./studio/dissection/pieces.js";
 export const colors = [
   "#e1ebfb",
   "#fbe5d4",
@@ -144,6 +145,17 @@ function drawing({ type, g, i }) {
       box(108, 53, 50, 15) +
       series(4, (k) => stroke(`M49 ${56 + 4 * k}H156`, 1.4, "white"))
     );
+  if (type === "arranger")
+    return box(15, 16, 150, 88, 10, "white", 0.92) +
+      series(4, (k) => box(27 + 33 * k, 30, 28, 9)) +
+      series(3, (k) => box([60,27,93][k], 47 + k * 16, [94,127,61][k], 10, 4, "currentColor", .7)) +
+      stroke("M83 23V96", 3);
+  if (type === "recorder")
+    return (
+      box(19, 16, 142, 88, 10, "white", 0.92) +
+      wave(31, 45, 30, 37, 1) +
+      series(6, (k) => box(31 + 20 * k, [87, 79, 71, 79, 75, 68][k], 17, 6))
+    );
   if (type === "workflow")
     return series(
       3,
@@ -163,6 +175,68 @@ function drawing({ type, g, i }) {
         circle(44 + k * 45, 37, 14) +
         box(24 + 45 * k, 56, 40, 32, 12, "currentColor", 0.64),
     );
+  if (type === "challenge") {
+    return (
+      box(18, 17, 144, 86, 9, "white", 0.9) +
+      series(4, (r) =>
+        series(8, (k) => {
+          const active =
+            [
+              [85, 34, 68, 17],
+              [17, 68, 170, 85],
+              [65, 146, 36, 255],
+            ][i][r] &
+            (1 << k);
+          return box(
+            28 + k * 16,
+            27 + r * 17,
+            13,
+            12,
+            3,
+            "currentColor",
+            active ? 0.85 : 0.12,
+          );
+        }),
+      )
+    );
+  }
+  if (type === "practice") {
+    if (i === 7) return ring(i, 39, 90, 58, true);
+    if (i === 13 || i === 6 || i === 9) return score(i - 6);
+    return box(19, 21, 142, 78, 10, "white", 0.9) + wave(30, 60, 31, 54, i * 2);
+  }
+  if (type === "dissect") {
+    // 取第三段的实际旋律和全曲各段配器，缩成一张识别卡。
+    const sections = pieces[i].sections;
+    const line = sections[2].phrase.join("");
+    const notes = series(line.length, (k) => {
+      if (line[k] === "-" || line[k] === ".") return "";
+      const y = 62 - parseInt(line[k], 12) * 3.5;
+      let end = k + 1;
+      while (line[end] === "-") end++;
+      return box(26 + k * 4, y, 4 * (end - k) - 1, 5, 1.5);
+    });
+    return (
+      box(14, 15, 152, 90, 9, "white", 0.9) +
+      series(4, (k) =>
+        stroke("M" + (26 + 32 * k) + " 24v70", 1, "currentColor", 0.14),
+      ) +
+      notes +
+      series(4, (k) =>
+        series(4, (r) =>
+          box(
+            26 + k * 32,
+            67 + r * 7,
+            29,
+            5,
+            2,
+            "currentColor",
+            sections[k].levels[r + 1] / 11 || 0.06,
+          ),
+        ),
+      )
+    );
+  }
   if (g === 14) return score(i);
   if (type === "arrange")
     return series(

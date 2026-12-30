@@ -36,73 +36,46 @@ import { genres } from "../../genres.js";
 import { studyLink } from "../shelf.js";
 import { soundProfile, nearestTracks } from "../similarity.js";
 import referenceTracks from "../listening-index.json" with { type: "json" };
-import { carry } from "../transfer.js";
-import { roomIR, driveCurve } from "../transport.js";
+import { carry, receive } from "../transfer.js";
+import { finishMix } from "../transport.js";
+import {
+  makeClip,
+  playbackRate,
+  soundIdea,
+  editDescription,
+} from "../../sounds/clips.js";
+import { clipSource } from "../../sounds/clips.js";
+import {
+  selectionFor,
+  cutBuffer,
+  renderClip,
+} from "../../sounds/clip-audio.js";
+import {
+  appliedLabel,
+  findLink,
+  incomingPanel,
+  receiveClip,
+  clipExport,
+} from "../../sounds/handoff.js";
+import { processing, createEffect } from "../effects.js";
 import { analyzeBuffer, db } from "../dsp.js";
 import { wav } from "../music.js";
 import { scopeGraph } from "./sound.js";
-const processing = [
-  [
-    "均衡器 EQ",
-    "先提高增益，再扫过频率。注意哪个区域变突出。",
-    ["频率", 80, 12000, 1200, 10, " Hz"],
-    ["增益", -18, 18, 6, 1, " dB"],
-    ["带宽 Q", 0.2, 10, 1, 0.1, ""],
-  ],
-  [
-    "混响 Reverb",
-    "干声保持不变，把混响时间拉长，听每个音的尾部。",
-    ["空间时长", 0.2, 5, 1.8, 0.1, " s"],
-    ["湿声", 0, 100, 35, 1, "%"],
-  ],
-  [
-    "延迟 Delay",
-    "每次回声都会变弱。把间隔调到一拍的长度，听它能否跟上节奏。",
-    ["间隔", 50, 1000, 375, 5, " ms"],
-    ["反馈", 0, 80, 38, 1, "%"],
-    ["湿声", 0, 100, 33, 1, "%"],
-  ],
-  [
-    "压缩 Compressor",
-    "降低阈值，观察响亮段落触发的增益衰减。",
-    ["阈值", -60, 0, -25, 1, " dB"],
-    ["压缩比", 1, 20, 5, 1, ":1"],
-    ["起音", 1, 200, 12, 1, " ms"],
-  ],
-  [
-    "失真 Distortion",
-    "波峰逐渐被压平。听高频成分怎样增加。",
-    ["驱动", 1, 30, 8, 1, "×"],
-    ["湿声", 0, 100, 55, 1, "%"],
-  ],
-  [
-    "合唱 Chorus",
-    "轻微调制一个副本的延时，与干声叠加。",
-    ["速率", 0.1, 5, 0.8, 0.1, " Hz"],
-    ["深度", 0, 12, 4, 0.5, " ms"],
-    ["湿声", 0, 100, 48, 1, "%"],
-  ],
-  [
-    "低通 Filter",
-    "逐渐降低截止频率，留意踩镲和弦乐的高频。",
-    ["截止", 80, 16000, 2000, 10, " Hz"],
-    ["共振 Q", 0.1, 12, 1, 0.1, ""],
-  ],
-  [
-    "声像 Pan",
-    "将声音移到一侧，再与居中状态比较。",
-    ["左右", -100, 100, -60, 1, ""],
-  ],
-  [
-    "限制器 Limiter",
-    "用高压缩比和短起音约束峰值，留意瞬态会发生什么。",
-    ["阈值", -36, 0, -12, 1, " dB"],
-    ["释放", 20, 500, 90, 5, " ms"],
-  ],
-];
 function effects(s) {
-  let nodes, timer;
-  s.html(`<div class="pane">
+  const incoming = receive("11-3");
+  let nodes, clip;
+  const activeClip = () => clip && s.num("source") === 6;
+  function currentClip() {
+    if (!activeClip()) throw new Error("请先应用一条可创作的声音。");
+    const result = { ...clip };
+    if (!s.el("bypass").checked)
+      result.effect = { index: s.num("effect"), values: parameters() };
+    else delete result.effect;
+    return result;
+  }
+  const parameters = () =>
+    processing[s.num("effect")].slice(2).map((_, i) => s.num("v" + i));
+  s.html(`${incomingPanel(incoming)}<div class="pane">
  ${toolbar(
    select("source", "音源", [
      "放克",
@@ -123,7 +96,51 @@ function effects(s) {
  <div class="plot"><canvas data-id="canvas" aria-label="处理后的实时信号"></canvas></div>
  ${toolbar(select("mode", "显示", ["波形", "频谱", "瀑布图", "左右声道"]), '<span data-id="meter" class="readout"></span>')}
  <div data-id="params" class="adjust"></div><p data-id="tip"></p>
- <div data-id="eq"></div></div>`);
+ <div data-id="eq"></div>
+ <div data-id="fxActions" class="clipOptions" hidden>
+  <div data-id="fxOrigin"></div>
+  ${toolbar(btn("effectWav", icon("download") + "导出效果 WAV"), btn("toStudio", "加入工作台"), btn("fxCredits", "采样署名 TXT"))}
+  ${note("导出保留单次选区和效果余音。开启旁通后，导出与工作台都使用干声。")}
+ </div>
+ ${findLink}</div>`);
+  receiveClip(s, incoming, (next) => {
+    clip = next;
+    const sound = clipSource(clip, "edit");
+    const source = s.el("source");
+    source.add(new Option(sound.name, "6"));
+    source.value = "6";
+    if (clip.effect) {
+      s.el("effect").value = clip.effect.index;
+      params();
+      clip.effect.values.forEach((v, i) => {
+        const slider = s.el("v" + i);
+        slider.value = v;
+        paintRange(slider);
+      });
+      s.el("bypass").checked = false;
+      update();
+    }
+    s.el("fxActions").hidden = false;
+    s.el("fxOrigin").innerHTML =
+      appliedLabel(clip) +
+      "<br>" +
+      editDescription({ ...clip, effect: undefined });
+    s.el("listen").focus();
+  });
+  s.click("toStudio", () => carry("11-1", soundIdea([currentClip()])));
+  s.click("fxCredits", () =>
+    clipExport(s, currentClip(), null, "sound-effect"),
+  );
+  s.click("effectWav", async (e, b) => {
+    b.disabled = true;
+    try {
+      const ref = currentClip();
+      const result = await renderClip(ref, { action: "export" });
+      await clipExport(s, ref, finishMix(result), "sound-effect");
+    } finally {
+      b.disabled = false;
+    }
+  });
   function params() {
     const row = processing[s.num("effect")];
     s.el("tip").textContent = row[1];
@@ -202,63 +219,7 @@ function effects(s) {
     const i = s.num("effect");
     if (i === 0) equalizer();
     if (!nodes) return;
-    const { fx, ctx, dry, wet, feed, lfo, depth } = nodes;
-    const [a, b, c] = [0, 1, 2].map((i) => +(s.el("v" + i)?.value || 0));
-    const t = ctx.currentTime;
-    const set = (p, v) => p.setTargetAtTime(v, t, 0.013);
-    let direct = 0,
-      level = 1;
-    if (i === 0) filterParams(fx);
-    if (i === 1) {
-      if (!fx.buffer) fx.buffer = roomIR(ctx, a);
-      else {
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          if (nodes?.fx === fx) fx.buffer = roomIR(ctx, a);
-        }, 140);
-      }
-      direct = 1;
-      level = b / 100;
-    }
-    if (i === 2) {
-      set(fx.delayTime, a / 1000);
-      set(feed.gain, b / 100);
-      direct = 1;
-      level = c / 100;
-    }
-    if (i === 3) {
-      set(fx.threshold, a);
-      set(fx.ratio, b);
-      set(fx.attack, c / 1000);
-      set(fx.knee, 6);
-    }
-    if (i === 4) {
-      fx.curve = driveCurve(a);
-      direct = 1 - b / 100;
-      level = (b / 100) * 0.46;
-    }
-    if (i === 5) {
-      set(fx.delayTime, 0.021);
-      set(depth.gain, b / 1000);
-      set(lfo.frequency, a);
-      direct = 1;
-      level = c / 100;
-    }
-    if (i === 6) {
-      set(fx.frequency, a);
-      set(fx.Q, b);
-    }
-    if (i === 7) set(fx.pan, a / 100);
-    if (i === 8) {
-      set(fx.threshold, a);
-      set(fx.ratio, 20);
-      set(fx.knee, 0);
-      set(fx.attack, 0.001);
-      set(fx.release, b / 1000);
-    }
-    const bypass = s.el("bypass").checked;
-    set(dry.gain, bypass ? 1 : direct);
-    set(wet.gain, bypass ? 0 : level);
+    nodes.update(parameters(), s.el("bypass").checked);
   }
   async function start() {
     const run = s.begin();
@@ -273,51 +234,26 @@ function effects(s) {
       trackUrl(7),
       instrumentUrl(2),
     ][s.num("source")];
-    const buf = await loadBuffer(file);
+    const material = activeClip() ? clip : null;
+    const buf = material
+      ? await selectionFor(material)
+      : await loadBuffer(file);
     if (!run.valid) return;
-    const input = ctx.createGain(),
-      dry = ctx.createGain(),
-      wet = ctx.createGain();
-    input.gain.value = 0.68;
-    wet.gain.value = 0;
-    const mode = s.num("effect"),
-      factory = [
-        "createBiquadFilter",
-        "createConvolver",
-        "createDelay",
-        "createDynamicsCompressor",
-        "createWaveShaper",
-        "createDelay",
-        "createBiquadFilter",
-        "createStereoPanner",
-        "createDynamicsCompressor",
-      ][mode];
-    const fx = ctx[factory]();
-    nodes = { ctx, fx, dry, wet };
-    input.connect(dry).connect(bus);
-    input.connect(fx).connect(wet).connect(bus);
-    if (mode === 2) {
-      const feed = ctx.createGain();
-      feed.gain.value = 0;
-      fx.connect(feed).connect(fx);
-      nodes.feed = feed;
-      run.dispose(() => feed.disconnect());
-    }
-    if (mode === 5) {
-      const lfo = ctx.createOscillator(),
-        depth = ctx.createGain();
-      depth.gain.value = 0;
-      lfo.connect(depth).connect(fx.delayTime);
-      lfo.start();
-      run.dispose(() => stopSource(lfo, ctx));
-      Object.assign(nodes, { depth, lfo });
-    }
+    const graph = (nodes = createEffect(
+      ctx,
+      bus,
+      s.num("effect"),
+      parameters(),
+      s.el("bypass").checked,
+    ));
+    const { input, fx } = graph;
+    input.gain.value = material ? 1 : 0.68;
     run.dispose(() => {
-      nodes = null;
-      clearTimeout(timer);
+      graph.dispose();
+      if (nodes === graph) nodes = null;
     });
-    update();
-    bufferSource(ctx, input, buf, run, { loop: true });
+    const { source } = bufferSource(ctx, input, buf, run, { loop: true });
+    if (material) source.playbackRate.value = playbackRate(material);
     let last = 0;
     scopeGraph(
       s,
@@ -341,26 +277,39 @@ function effects(s) {
   s.on("params", "input", update);
   s.on("bypass", "change", update);
   s.on("effect", "change", () => {
-    const active = s.active();
+    const active = s.el("listen").ariaPressed === "true";
     s.pause();
     params();
     if (active) return start();
   });
   s.on("source", "change", () => {
-    if (s.active()) return start();
+    s.el("fxActions").hidden = !activeClip();
+    if (s.el("listen").ariaPressed === "true") return start();
+    s.pause();
   });
   s.click("listen", () => (s.active() ? s.pause() : start()));
   params();
 }
 function fileLab(s, { type }) {
   const analysis = type === "analysis";
+  const incoming = analysis ? null : receive("11-4");
+  let clip;
+  const currentClip = () =>
+    makeClip(clipSource(clip, "edit"), {
+      from: s.num("from"),
+      to: s.num("to"),
+      rate: s.num("rate"),
+      tune: s.num("tune"),
+      reverse: s.el("backward").checked,
+      loop: s.el("loop").checked,
+    });
   let buffer = null,
     selection = null,
     request = 0,
     filename = "",
     notes = [],
     key = "";
-  s.html(`<div class="pane">${toolbar('<label class="fileButton">选择本地音频<input data-id="file" type="file" accept="audio/*"></label>', btn("sample", "载入示例 · 放克"), '<span class="dim" data-id="fileName"></span>')}
+  s.html(`${incomingPanel(incoming)}<div class="pane">${toolbar('<label class="fileButton">选择本地音频<input data-id="file" type="file" accept="audio/*"></label>', btn("sample", "载入示例 · 放克"), analysis ? "" : findLink, '<span class="dim" data-id="fileName"></span>')}
  <div data-id="inside" hidden>
  <div class="localWave"><canvas data-id="wave" aria-label="音频波形"></canvas><div class="clipMask"></div><div class="clipMask end"></div><i class="cursor"></i></div>
  ${toolbar(player(analysis ? "播放" : "试听选区"), check("loop", "循环"), '<span class="readout" data-id="clock"></span>')}
@@ -374,6 +323,10 @@ function fileLab(s, { type }) {
  ${toolbar(btn("download", "导出分析与笔记"))}`
      : `${controls(range("from", "起点 %", 0, 99.9, 0, 0.1), range("to", "终点 %", 0.1, 100, 100, 0.1), range("tune", "变调", -12, 12, 0, 1, " 半音"), range("rate", "速度", 50, 200, 100, 1, "%"))}
  ${toolbar(check("backward", "反向"), btn("reset", "恢复原样"), btn("download", icon("download") + "导出选区 WAV"))}
+ <div data-id="sampleActions" class="clipOptions" hidden>
+  <div data-id="sampleOrigin"></div>
+  ${toolbar(btn("toEffects", "送到效果器"), btn("toStudio", "加入工作台"), btn("sampleCredits", "采样署名 TXT"))}
+ </div>
  <p data-id="length"></p>${note("采样器通过改变回放速率变调，速度和音高会一起变化。导出只保留一次选区。")}`
  }
  </div></div>${note(analysis ? "所有处理在浏览器中完成。拍速按前 120 秒的节奏强弱变化估计，可能出现半速或倍速。不会推断作者、版权或是否使用了 AI。" : "可以使用自己的录音，或从站内原创示例开始。建议先用较短的录音试验。")}`);
@@ -418,28 +371,8 @@ function fileLab(s, { type }) {
     if (analysis) return buffer;
     if (selection) return selection;
     const { from, to } = config();
-    const begin = Math.floor(from * buffer.length),
-      len = Math.max(1, Math.floor(to * buffer.length) - begin);
-    const buf = context().createBuffer(
-      buffer.numberOfChannels,
-      len,
-      buffer.sampleRate,
-    );
-    for (let i = 0; i < buf.numberOfChannels; i++) {
-      const data = buf.getChannelData(i);
-      data.set(buffer.getChannelData(i).subarray(begin, begin + len));
-      if (s.el("backward").checked) data.reverse();
-      const fade = Math.min(
-        Math.floor(len / 4),
-        Math.ceil(buf.sampleRate * 0.006),
-      );
-      for (let n = 0; n < fade; n++) {
-        data[n] *= n / fade;
-        data[len - 1 - n] *= n / fade;
-      }
-    }
-    selection = buf;
-    return buf;
+    selection = cutBuffer(buffer, from, to, s.el("backward").checked);
+    return selection;
   }
   function rows() {
     s.el("notes").innerHTML = notes
@@ -490,17 +423,23 @@ function fileLab(s, { type }) {
     s.pause();
     s.tell("");
     const rev = ++request;
+    const previous = s.el("fileName").textContent;
     s.el("fileName").textContent = "正在解码…";
     s.el("inside").hidden = true;
     const buf = await (file ? localFile(file) : loadBuffer(trackUrl(2))).catch(
       (e) => {
         if (rev === request) {
-          s.el("fileName").textContent = "";
+          s.el("fileName").textContent = previous;
+          s.el("inside").hidden = !buffer;
           throw e;
         }
       },
     );
     if (rev !== request || s.signal.aborted) return;
+    if (!analysis) {
+      clip = null;
+      s.el("sampleActions").hidden = true;
+    }
     buffer = buf;
     filename = file?.name || "Music Lab · 放克";
     s.el("fileName").textContent =
@@ -642,6 +581,31 @@ function fileLab(s, { type }) {
       ),
     );
   } else {
+    receiveClip(s, incoming, (next, buf) => {
+      ++request;
+      clip = next;
+      buffer = buf;
+      filename = clipSource(clip, "edit").name;
+      s.el("inside").hidden = false;
+      s.el("fileName").textContent =
+        filename + " · " + buf.duration.toFixed(2) + " 秒";
+      s.el("sampleActions").hidden = false;
+      s.el("sampleOrigin").innerHTML = appliedLabel(clip);
+      for (const key of ["from", "to", "rate", "tune"]) {
+        s.el(key).value = clip[key];
+        paintRange(s.el(key));
+      }
+      s.el("backward").checked = clip.reverse;
+      s.el("loop").checked = clip.loop;
+      edit();
+      peaks(canvas, buf, "#357561", 138);
+      s.el("listen").focus();
+    });
+    s.click("toEffects", () => carry("11-3", currentClip()));
+    s.click("toStudio", () => carry("11-1", soundIdea([currentClip()])));
+    s.click("sampleCredits", () =>
+      clipExport(s, currentClip(), null, "sample"),
+    );
     s.on(s.$(".adjust"), "input", (e) => {
       if (s.num("from") >= s.num("to")) {
         const from = e.target === s.el("from");
@@ -660,6 +624,7 @@ function fileLab(s, { type }) {
       edit();
     });
     s.click("download", async (e, b) => {
+      const ref = clip ? currentClip() : null;
       const buf = segments(),
         rate = config().rate;
       const size = Math.ceil(buf.length / rate);
@@ -678,7 +643,9 @@ function fileLab(s, { type }) {
         node.connect(ctx.destination);
         node.start();
         const out = await ctx.startRendering();
-        if (!s.signal.aborted) saveFile("sample.wav", wav(out), "audio/wav");
+        if (ref) await clipExport(s, ref, out, "sample");
+        else if (!s.signal.aborted)
+          saveFile("sample.wav", wav(out), "audio/wav");
       } finally {
         b.disabled = false;
       }
