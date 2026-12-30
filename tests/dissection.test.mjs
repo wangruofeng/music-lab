@@ -11,13 +11,13 @@ import { byId, inGroup } from "../src/data.js";
 import { pathFor } from "../src/routes.js";
 import { issueFor } from "../src/sounds/clips.js";
 
-test("解剖室十首独立乐谱、段落和声部都能定位", () => {
-  assert.equal(inGroup(16).length, 10);
+test("解剖室十四首独立乐谱、段落和声部都能定位", () => {
+  assert.equal(inGroup(16).length, 14);
   assert.equal(
     new Set(
       pieces.map((p) => p.sections.map((s) => s.phrase.join("")).join("")),
     ).size,
-    10,
+    14,
   );
   for (const [i, p] of pieces.entries()) {
     assert.equal(pathFor("16-" + i), "/dissection/" + p.slug);

@@ -1,3 +1,4 @@
+import { workshop, assess, guidance } from "./workshops.js";
 import { soundById } from "../sounds/catalog.js";
 import { issueFor, makeClip } from "../sounds/clips.js";
 import { checkProject, defaults, projectScore } from "../studio/project.js";
@@ -52,10 +53,17 @@ export const hints = [
   "到工作台的「声音轨」添加拍掌和纸团，把入场滑杆分别移到第 5、11 格。可以重复添加同一声音。保持常规节奏轨关闭。",
   "在工作台先选择和弦，再写短句。让至少一个小节没有主奏，听一听雨点能否穿过和声。",
 ];
+for (const { slug } of challenges.slice(3)) {
+  const [hint, question, materials] = guidance[slug];
+  hints.push(hint);
+  questions.push(question);
+  suggested.push(materials.split(" ").map((x) => "element:" + x));
+}
 function clip(slug, at, extra = {}) {
   return makeClip(soundById.get("sound:" + slug), { at, ...extra });
 }
 export function sketch(i, example = false) {
+  if (i >= 3) return workshop(challenges[i].slug, example);
   const p = defaults();
   p.drums.flat().forEach((r) => r.fill(false));
   p.notes.forEach((bar) => bar.fill(null));
@@ -171,6 +179,7 @@ export function evaluate(i, project, unavailable = []) {
       ],
     ];
   }
+  if (i >= 3) return assess(challenges[i].slug, project, events, used);
   const changes = new Set([...bars(events(1))].map((b) => project.chords[b]))
     .size;
   const count = bars(melody).size;
@@ -187,5 +196,5 @@ export function evaluate(i, project, unavailable = []) {
 export function report(i, p, unavailable) {
   const rows = evaluate(i, p, unavailable),
     passed = rows.filter((r) => r[1]).length;
-  return `<div class="prReport"><strong>${passed === rows.length ? "条件已满足" : "任务条件"} · ${passed} / ${rows.length}</strong>${rows.map(([name, ok, text]) => `<div class="${ok ? "passed" : ""}"><b>${ok ? "✓" : "○"}</b><span>${name}</span><small>${text}</small></div>`).join("")}</div>`;
+  return `<div class="prReport"><strong>${passed === rows.length ? "条件已满足" : "任务条件"} · ${passed} / ${rows.length}</strong>${rows.map(([name, ok, text = ""]) => `<div class="${ok ? "passed" : ""}"><b>${ok ? "✓" : "○"}</b><span>${name}</span><small>${text}</small></div>`).join("")}</div>`;
 }

@@ -1,6 +1,7 @@
+import { elementById } from "../elements/catalog.js";
 import { byId } from "../data.js";
-import { instrumentUrl, trackUrl, registerMedia } from "./audio.js";
-import { icon } from "./ui.js";
+import { phrase, instrumentUrl, trackUrl, registerMedia } from "./audio.js";
+import { icon, studioSession } from "./ui.js";
 import { soundById, canUse } from "../sounds/catalog.js";
 import { remember } from "../sounds/shelf.js";
 
@@ -21,17 +22,20 @@ export function cardAudio(root, pause) {
   let current;
   function end() {
     if (!current) return;
-    const { player, button, detach, label } = current;
+    const { player, button, detach, label, session } = current;
     current = null;
     const row = button.closest("[data-sound]");
     if (row) {
       row.querySelector("[data-seek]").value = 0;
       row.style.removeProperty("--played");
     }
-    player.pause();
-    player.removeAttribute("src");
-    player.load();
-    detach();
+    session?.close();
+    if (player) {
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+      detach();
+    }
     button.innerHTML = icon("play");
     button.ariaPressed = "false";
     button.title = label;
@@ -67,6 +71,33 @@ export function cardAudio(root, pause) {
       return;
     }
     pause();
+    const element = elementById.get(b.dataset.preview);
+    if (element) {
+      const session = studioSession(b.parentElement);
+      current = { session, button: b, label: "试听" + element.name };
+      b.title = "停止试听" + element.name;
+      b.setAttribute("aria-label", b.title);
+      b.innerHTML = icon("stop");
+      b.ariaPressed = "true";
+      try {
+        const { excerpt } = await import("../elements/preview.js");
+        if (session.signal.aborted) return;
+        const { events, span } = excerpt(element);
+        await phrase(session, events, {
+          bpm: element.bpm,
+          beats: span,
+          onEnd: () => {
+            if (current?.session === session) end();
+          },
+        });
+      } catch {
+        if (current?.session !== session) return;
+        end();
+        b.title = "加载失败，重试试听" + element.name;
+        b.setAttribute("aria-label", b.title);
+      }
+      return;
+    }
     const item = previewItem(b.dataset.preview);
     const url = item && previewUrl(item);
     if (!url) return;

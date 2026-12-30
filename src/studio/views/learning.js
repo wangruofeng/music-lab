@@ -1,3 +1,4 @@
+import { dayIndex, dayURL } from "../../journey.js";
 import { directory } from "../../navigation.js";
 import { pathFor } from "../../routes.js";
 import { byId, groups, items, inGroup } from "../../data.js";
@@ -25,13 +26,18 @@ function route(s) {
     ),
   );
   const pending = () => course.findIndex((day, n) => !completed.has(n));
-  let current = Math.max(0, pending());
+  let current = dayIndex(new URLSearchParams(location.search)) ?? Math.max(0, pending());
   s.html(`<div class="pane" data-pager><div class="sectionHeading"><strong data-id="summary"></strong>${btn("today", "定位未完成")}</div>
  <div class="calendar">${course.map(([name], i) => `<button data-day="${i}" title="${name}" aria-label="第 ${i + 1} 天 ${name}">${i + 1}</button>`).join("")}</div>
  <div class="dayCard" data-id="day"></div>
  ${toolbar(btn("prev", "前一天"), toggle("finish", "完成今天"), btn("next", "下一天"))}
  </div>${note("只有点击完成才会记入计划。每天的练习和单个条目的学习进度分别保存，你可以按自己的节奏安排。")}`);
   function draw() {
+    const url = new URL(location.href);
+    if (url.searchParams.has("day") || current !== Math.max(0, pending())) {
+      url.searchParams.set("day", current + 1);
+      history.replaceState(history.state, "", url);
+    }
     const [title, links, goal] = course[current];
     s.el("summary").textContent =
       "已完成 " + completed.size + " / " + course.length + " 天";
@@ -47,7 +53,7 @@ function route(s) {
     .split(" ")
     .map(
       (id) =>
-        `<a href="${pathFor(id)}"><span>${byId.get(id).name}</span><small>${trackStatus(id)}</small></a>`,
+        `<a href="${dayURL(id, current)}"><span>${byId.get(id).name}</span><small>${trackStatus(id)}</small></a>`,
     )
     .join("")}</div>`;
     s.el("prev").disabled = current === 0;

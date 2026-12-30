@@ -277,6 +277,15 @@ html:has(#siteSearch[open]) {
 .searchArt svg {
   padding: 4px;
 }
+.searchArt .musicMark, .searchArt .ui-icon {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: #53766b;
+}
+.searchRow:is(.isSelected, :focus-within, :hover) .musicMark {
+  color: #246353;
+}
 .searchText {
   flex: 1;
   min-width: 0;

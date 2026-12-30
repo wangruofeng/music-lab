@@ -1,3 +1,6 @@
+import { checkStudies } from "./check-studies.mjs";
+import { checkLessons } from "./check-lessons.mjs";
+import { checkJourney } from "./check-journey.mjs";
 import { checkStartup } from "./check-startup.mjs";
 import { checkSpace } from "./check-space.mjs";
 import {checkArrangement} from "./check-song.mjs";
@@ -456,7 +459,7 @@ async function checkTouch() {
     await tap("home");
     await screen.tap("#browse");
     await screen.tap('#directory a[href="/studio"]');
-    await screen.waitForSelector('[href="/studio/sequencer"]');
+    await screen.waitForSelector('article [href="/studio/sequencer"]');
     await open("15-3", "[data-id=sample]");
     await tap("sample");
     await screen.waitForSelector(".matchesList");
@@ -601,7 +604,7 @@ async function checkSite() {
     await go("");
     await shot("home");
     await p.click("#browse");
-    assert.equal(await p.locator("#directory a").count(), groups.length + 3);
+    assert.equal(await p.locator("#directory a").count(), groups.length + 11);
     await p.keyboard.press("Escape");
     await p.click("#openSearch");
     await p.locator("header input[type=search]").fill("钢琴");
@@ -985,8 +988,8 @@ async function checkSite() {
     await p.selectOption('[name="family"]', { label: "电子" });
     assert.equal(await p.locator("#results a").count(), 17);
     await p.click("form button[type=reset]");
-    assert.equal(await p.locator("#results a").count(), 80);
-    await go("5-79");
+    assert.equal(await p.locator("#results a").count(), inGroup(5).length);
+    await go(inGroup(5).at(-1).id);
     await playNative(".record audio");
     await p.keyboard.press("ArrowRight");
     await p.waitForFunction(
@@ -1009,7 +1012,7 @@ async function checkSite() {
   });
   await check("图谱与地图", async () => {
     await go("7-3");
-    assert.equal(await p.locator("[data-point]").count(), 80);
+    assert.equal(await p.locator("[data-point]").count(), inGroup(5).length);
     await click("zoomIn");
     await click("home");
     await select("family", "爵士");
@@ -1414,9 +1417,11 @@ async function checkSite() {
 }
 try {
   console.log("浏览器已启动", engine.name());
-  const scope=["--startup","--inspiration","--dissection","--elements","--practice","--recorder","--song","--space"].find(x=>argv.includes(x));
+  const scope=["--studies","--lessons","--journey","--startup","--inspiration","--dissection","--elements","--practice","--recorder","--song","--space"].find(x=>argv.includes(x));
   const api={p,id,click,select,range,check,sound,verify,size,go,url,download};
   if(!scope||scope==="--startup")await checkStartup(api);
+  if(!scope||scope==="--journey")await checkJourney(api);
+  if(!scope||scope==="--lessons")await checkLessons(api);
   if(!scope)await checkSite();
   if(!scope||scope==="--dissection")await checkDissection(api);
   if(!scope||scope==="--practice")await checkPractice(api);
@@ -1425,6 +1430,7 @@ try {
   if(!scope||scope==="--elements")await checkElements({...api,all:argv.includes("--all-elements")});
   if(!scope||scope==="--inspiration")await checkInspiration(api);
   if(!scope||scope==="--space")await checkSpace(api);
+  if(!scope||scope==="--studies")await checkStudies(api);
 } finally {
   await browser.close();
   await server?.close();

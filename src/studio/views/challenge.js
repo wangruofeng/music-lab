@@ -13,7 +13,6 @@ import { makeMix, trackColors } from "../score.js";
 import { transport, transportUI } from "../transport.js";
 import {
   btn,
-  icon,
   link,
   note,
   read,
@@ -32,7 +31,10 @@ function challenge(s, { i }) {
   const reference = sketch(i, true),
     draft = draftFor(i),
     noteKey = "challengeNote-" + challenges[i].slug;
-  const editor = editorURL(i);
+  const query = new URLSearchParams(location.search);
+  const context = ["goal", "day"].find((key) => /^\d+$/.test(query.get(key)));
+  const editor =
+    editorURL(i) + (context ? "&" + context + "=" + query.get(context) : "");
   let project = reference,
     rendered = reference,
     mix = [],
@@ -41,14 +43,14 @@ function challenge(s, { i }) {
   const title = () => (project === reference ? "参考版本" : "我的版本");
   s.html(`<div class="practice">
  <div class="pane">
- ${toolbar(toggle("reference", "拆听参考", true), toggle("personal", "我的版本"), '<a class="studyLink" href="' + editor + '">打开挑战工作台 ' + icon("next") + "</a>")}
+ ${toolbar(toggle("reference", "拆听参考", true), toggle("personal", "我的版本"), '<a class="studyLink" href="' + editor + '">打开挑战工作台</a>')}
  ${transportUI(reference.bpm)}
  <div data-id="parts" class="prParts"></div>
  <div class="tools">${btn("all", "听全部")}<span data-id="hint"></span></div>
  <div class="tools" data-id="missing" hidden>有素材无法播放，请重试或在工作台替换。${btn("retry", "重新加载")}</div>
  </div>
  <div class="pane">
- <h3>我的挑战进度</h3>
+ <h3>${challenges[i].group} · 我的挑战进度</h3>
  <div data-id="report">${report(i, draft)}</div>
  <p>${hints[i]}</p>
  ${toolbar('<a class="studyLink" href="' + editor + '">进入工作台编辑</a>', ...challenges[i].links.map(studyLink))}

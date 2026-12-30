@@ -1,3 +1,4 @@
+import { compareLesson, lessons } from "./compare-lessons.js";
 import { inGroup } from "../data.js";
 import { colors } from "../art.js";
 import { samples, sampleEvent, routed, stopSource } from "./audio.js";
@@ -36,8 +37,9 @@ export function gridLab(s, item) {
   const patterns = read("musicPatterns", {});
   const stash = patterns[item.id];
   const tracks = mix ? ["旋律", "和弦", "低音", "鼓组"] : drumNames;
-  const styles = mix ? arrangement().slice(0, 4) : [];
-  const [speed, ...defaultPattern] =
+  let styles = mix ? arrangement().slice(0, 4) : [];
+  const pair = lessons[item.id];
+  const [speed, ...basePattern] =
     g === 5
       ? type.split(" ")
       : [
@@ -46,6 +48,7 @@ export function gridLab(s, item) {
           "4c",
           g === 4 && i === 6 ? "0123456789abcdef" : "02468ace",
         ];
+  const defaultPattern = pair?.values[1].pattern ?? basePattern;
   const available = !mix && !beat && validPattern(stash?.pattern);
   let pattern = available ? [...stash.pattern] : [...defaultPattern];
   const bpm =
@@ -72,7 +75,9 @@ export function gridLab(s, item) {
  ${!mix && !beat ? `<div class="gridBottom">${btn("reset", "恢复原样")}${btn("sendGrid", "带到工作台")}<small>在本机保存修改</small></div>` : ""}`);
   const rows = s.all(".track"),
     panel = s.$(".gridScroller");
-  let beatCount = 4,
+  let restorePattern,
+    accent = 0,
+    beatCount = 4,
     isSix = false,
     bar = -1,
     last = -1,
@@ -89,6 +94,12 @@ export function gridLab(s, item) {
     });
   }
   function drawGrid() {
+    if (restorePattern) {
+      s.all(".compareChange").forEach((cell) =>
+        cell.classList.remove("compareChange"),
+      );
+      s.el("hint").textContent = "点击格子编辑，每四格为一拍。";
+    }
     rows.forEach((row, r) =>
       [...row.querySelectorAll("[data-column]")].forEach((b, k) =>
         b.setAttribute("aria-pressed", pattern[r].includes(k.toString(16))),
@@ -98,10 +109,15 @@ export function gridLab(s, item) {
   function save() {
     if (mix || beat) return;
     patterns[item.id] = { pattern, bpm: s.num("speed") };
+    if (restorePattern) restorePattern.hidden = true;
     write("musicPatterns", patterns);
   }
   if (mix) {
     renderBar(0);
+    if (item.id === "0-1" || item.id === "0-7")
+      rows.forEach(
+        (row, r) => (row.firstElementChild.ariaPressed = String(r === 0)),
+      );
     rows.forEach((row, r) => {
       const b = row.querySelector("button");
       s.click(b, () => {
@@ -119,6 +135,7 @@ export function gridLab(s, item) {
     const meter = () => {
       s.pause();
       isSix = s.num("meter") === 3;
+      accent = 0;
       beatCount = [2, 3, 4, 6][s.num("meter")];
       s.$("#dots").innerHTML = seq(
         beatCount,
@@ -131,6 +148,21 @@ export function gridLab(s, item) {
     s.on("meter", "change", meter);
     meter();
   } else {
+    if (pair) {
+      restorePattern = document.createElement("button");
+      restorePattern.textContent = "取回我的节奏";
+      restorePattern.hidden = true;
+      s.el("reset").after(restorePattern);
+      s.click(restorePattern, () => {
+        const saved = patterns[item.id];
+        if (!validPattern(saved?.pattern)) return;
+        pattern = [...saved.pattern];
+        s.el("speed").value = saved.bpm;
+        paintRange(s.el("speed"));
+        drawGrid();
+        restorePattern.hidden = true;
+      });
+    }
     s.on(panel, "click", (e) => {
       const b = e.target.closest("[data-column]");
       if (!b) return;
@@ -143,7 +175,10 @@ export function gridLab(s, item) {
       drawGrid();
       save();
     });
-    s.on("speed", "change", save);
+    s.on("speed", "change", () => {
+      if (restorePattern && !restorePattern.hidden) return;
+      save();
+    });
     s.click("sendGrid", () =>
       carry("11-1", {
         type: "pattern",
@@ -178,6 +213,45 @@ export function gridLab(s, item) {
       });
     }
   }
+  compareLesson(s, item, {
+    apply(values) {
+      if (values.mix) {
+        styles = arrangement({ lead: values.lead }).slice(0, 4);
+        rows.forEach(
+          (row, r) =>
+            (row.firstElementChild.ariaPressed = String(values.mix[r] === "1")),
+        );
+      }
+      if (values.pattern) {
+        pattern = [...values.pattern];
+        drawGrid();
+        rows.forEach((row, r) =>
+          row.querySelectorAll("[data-column]").forEach((cell, k) => {
+            const key = k.toString(16);
+            cell.classList.toggle(
+              "compareChange",
+              pair.values[0].pattern[r].includes(key) !==
+                pair.values[1].pattern[r].includes(key),
+            );
+          }),
+        );
+        restorePattern.hidden = !validPattern(patterns[item.id]?.pattern);
+        s.el("hint").textContent =
+          "描边是两版不同的格子。试听不覆盖草稿，手动编辑后保存。";
+      }
+      if (values.accent != null) {
+        s.el("meter").value = 2;
+        s.el("meter").dispatchEvent(new Event("change"));
+        accent = values.accent;
+        s.el("hint").textContent =
+          accent === "gap"
+            ? "第四拍只亮灯，不发声。"
+            : accent === "steady"
+              ? "四拍等强。"
+              : "第 " + (accent + 1) + " 拍更突出。";
+      }
+    },
+  });
   function highlight(k) {
     if (last === k) return;
     last = k;
@@ -226,14 +300,15 @@ export function gridLab(s, item) {
           unit = beat ? (isSix ? quarter / 3 : quarter) : quarter / 4;
         if (beat) {
           const slot = k % beatCount;
-          hit(
-            bus,
-            26,
-            slot === 0 ? 79 : isSix && slot === 3 ? 76 : 72,
-            next,
-            0.16,
-            slot === 0 ? 0.65 : 0.42,
-          );
+          if (!(accent === "gap" && slot === 3))
+            hit(
+              bus,
+              26,
+              slot === accent ? 79 : isSix && slot === 3 ? 76 : 72,
+              next,
+              0.16,
+              slot === accent ? 0.65 : 0.42,
+            );
         } else if (mix) {
           styles.forEach((track, r) => {
             for (const e of track.events)

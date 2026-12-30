@@ -1,5 +1,5 @@
-import { byId, items } from "../data.js";
-import { pathFor } from "../routes.js";
+import { goalIndex, goalURL } from "../journey.js";
+import { items } from "../data.js";
 import { challenges } from "../practice/catalog.js";
 import { listTakes } from "../capture/store.js";
 import { soundById } from "../sounds/catalog.js";
@@ -26,13 +26,14 @@ const row = (name, detail, action) =>
 const open = (type, index, text = "打开") =>
   `<button data-open-space="${type}" data-index="${index}">${text}</button>`;
 const review = (r) => open("review", r.id, "错题重练");
-const go = (id, text) =>
-  `<a class="studyLink" href="${pathFor(id)}">${esc(text)}${icon("next")}</a>`;
+const go = (id, text, goal) =>
+  `<a class="studyLink" href="${goalURL(id, goal)}">${esc(text)}</a>`;
 function overview(data, stats) {
+  const goal = data.musicGoal ?? 0;
   const { path, suggestion, reason } = route(data, stats);
-  return `<div class="spaceNext"><div><small>下一步</small><h3>${esc(suggestion.name)}</h3><p>${esc(suggestion.action)}</p><small>${esc(reason)}</small></div>${suggestion.wrong ? review(suggestion) : go(suggestion.id, "去体验")}</div>
- <ol class="spacePath">${path.map(({ id, name, done, action }, i) => `<li><a href="${pathFor(id)}" title="${esc(action)}" class="${done ? "finished" : id === suggestion.id ? "current" : ""}"><b>${done ? icon("check") : i + 1}</b>${esc(name)}</a></li>`).join("")}</ol>
- <small>学习条目以手动标记为准，声音与灵感板按收藏和加入记录判断。</small>`;
+  return `<div class="spaceNext"><div><small>下一步</small><h3>${esc(suggestion.name)}</h3><p>${esc(suggestion.action)}</p><small>${esc(reason)}</small></div>${suggestion.wrong ? review(suggestion) : go(suggestion.id, "去体验", goal)}</div>
+ <ol class="spacePath">${path.map(({ id, name, done, action }, i) => `<li><a href="${goalURL(id, goal)}" title="${esc(action)}" class="${done ? "finished" : id === suggestion.id ? "current" : ""}"><b>${done ? icon("check") : i + 1}</b>${esc(name)}</a></li>`).join("")}</ol>
+ <small>学习条目以手动标记为准，寻找灵感按声音收藏、节奏型和板上笔记判断。</small>`;
 }
 function practice(data, stats) {
   const scores = data.musicRhythmScores;
@@ -107,6 +108,12 @@ export function mountSpace(s, after, message) {
   } catch {
     invalid = true;
   }
+  const params = new URLSearchParams(location.search);
+  const selected = goalIndex(params);
+  if (selected != null && selected !== data.musicGoal) {
+    data.musicGoal = selected;
+    write("musicGoal", selected);
+  }
   const stats = performance(data),
     done = data.musicProgress?.length ?? 0;
   let takes = [],
@@ -123,22 +130,31 @@ export function mountSpace(s, after, message) {
  ${invalid ? "<p class='warning'>部分本机记录无法读取，已保留原数据。</p>" : ""}
  ${backupPanel()}
  <div class="spaceStats">
- ${toggle("space0", `学习进度<strong>${done} / ${items.length}</strong><small>通识计划 · ${data.musicDays?.length ?? 0} / 30 天</small><progress max="${items.length}" value="${done}" aria-label="已学完"></progress>`, true)}
+ ${toggle("space0", `当前目标<strong data-id="goalProgress"></strong><small>通识计划 · ${data.musicDays?.length ?? 0} / 30 天</small><progress data-id="goalMeter" aria-label="当前路径进度"></progress>`, true)}
  ${toggle("space1", `练习表现<strong>${assessment(stats)}</strong><small>${stats.correct} / ${stats.total} 题答对 · ${stats.wrong} 题待复习</small>`)}
  ${toggle("space2", `创作经历<strong>${projects} 份工程</strong><small data-id="takeStats">${versions} 个版本 · ${data.musicBoards?.boards.length ?? 0} 块灵感板</small>`)}
  </div>
  <section data-id="learning"><div class="sectionHeading"><h2>我的学习路径</h2>${link("13-1", "30 天音乐通识")}</div>
  ${toolbar(...goals.map(([name], i) => toggle("goal" + i, name, (data.musicGoal ?? 0) === i)))}
- <div data-id="path"></div></section>
+ <div data-id="path"></div><details class="soundShelf"><summary>全站探索记录 · ${done} / ${items.length}</summary><p>包含乐器、曲风和工具等全部学习条目。可按兴趣选学，通识计划单独记录。</p></details></section>
  <section data-id="practice" hidden><h2>练习记录</h2>${practice(data, stats)}</section>
  <section data-id="creations" hidden></section>
  <details class="soundShelf"><summary>声音收藏与试听 · ${data.soundFavorites?.length ?? 0} 条收藏</summary>${favorites(data)}</details>`;
-  const draw = () => (s.el("path").innerHTML = overview(data, stats));
+  const draw = () => {
+    const { name, path } = route(data, stats);
+    const count = path.filter((x) => x.done).length;
+    s.el("goalProgress").textContent =
+      name + " · " + count + " / " + path.length;
+    s.el("goalMeter").max = path.length;
+    s.el("goalMeter").value = count;
+    s.el("path").innerHTML = overview(data, stats);
+  };
   draw();
   goals.forEach((_, i) =>
     s.click("goal" + i, () => {
       data.musicGoal = i;
       write("musicGoal", i);
+      history.replaceState(history.state, "", goalURL("library", i));
       goals.forEach((_, j) => (s.el("goal" + j).ariaPressed = String(i === j)));
       draw();
     }),
@@ -149,6 +165,14 @@ export function mountSpace(s, after, message) {
   panels.forEach((_, i) =>
     s.click("space" + i, () => {
       tab = i;
+      const tabURL = [
+        data.musicGoal == null
+          ? "/library"
+          : goalURL("library", data.musicGoal),
+        "/library?tab=practice",
+        "/library?tab=projects",
+      ];
+      history.replaceState(history.state, "", tabURL[i]);
       panels.forEach((key, j) => {
         s.el(key).hidden = i !== j;
         s.el("space" + j).ariaPressed = String(i === j);
@@ -156,6 +180,8 @@ export function mountSpace(s, after, message) {
       if (tab === 2) archive();
     }),
   );
+  if (params.get("tab") === "projects") s.el("space2").click();
+  if (params.get("tab") === "practice") s.el("space1").click();
   listTakes()
     .then((rows) => {
       if (s.signal.aborted) return;

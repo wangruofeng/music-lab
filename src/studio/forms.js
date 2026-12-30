@@ -205,6 +205,24 @@ export const forms = [
     "以相同的和声与速度切换层次，模拟场景联动。",
     110,
   ],
+  [
+    "副歌开场",
+    "chorus verse lift chorus end",
+    "先听完整主题，再退到主歌。副歌第二次进入时，哪些声音已经熟悉？",
+    108,
+  ],
+  [
+    "对白与揭晓",
+    "intro tension break reveal",
+    "让开头建立空间。听抽离段如何在揭晓前让出位置。",
+    88,
+  ],
+  [
+    "双重蓄势",
+    "pulse build drop break build drop end",
+    "两次蓄势之间抽掉节拍。试着删去抽离段，比较第二次释放。",
+    122,
+  ],
 ];
 export function formScore(order) {
   let first = 0;

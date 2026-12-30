@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { highlight, keywords, searchCatalog, searchIndex } from "../src/search.js";
+import {
+  highlight,
+  keywords,
+  searchCatalog,
+  searchIndex,
+} from "../src/search.js";
 
 const find = (q) => searchCatalog(keywords(q));
 const ids = (q) => find(q).map(({ item }) => item.id);
@@ -48,4 +53,25 @@ test("高亮保留原字形并转义特殊字符", () => {
   assert.equal(highlight("R&B", keywords("r&b")), "<mark>R&amp;B</mark>");
   assert.equal(highlight("<script>", keywords("[")), "&lt;script&gt;");
   assert.deepEqual(keywords("  "), []);
+});
+
+test("公开页面和任务搜索优先于介绍文字，保留原条目且不重复", () => {
+  for (const [term, first] of [
+    ["灵感板", "boards"],
+    ["我的作品", "projects"],
+    ["视频配乐", "9-2"],
+    ["零基础", "g0"],
+    ["做一首歌", "11-5"],
+    ["录音", "11-6"],
+    ["声音图鉴", "sounds"],
+    ["节拍器", "6-1"],
+    ["编曲", "goal3"],
+  ]) {
+    const found = ids(term);
+    assert.equal(found[0], first, term);
+    assert.equal(new Set(found).size, found.length);
+  }
+  assert.deepEqual(ids("编曲").slice(0, 3), ["goal3", "11-1", "11-7"]);
+  assert.equal(find("我的作品")[0].item.href, "/library?tab=projects");
+  assert.equal(find("编曲")[0].item.href, "/library?goal=3");
 });

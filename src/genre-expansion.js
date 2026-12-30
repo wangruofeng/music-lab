@@ -60,7 +60,15 @@ const electronic = `梦幻流行|Dream Pop|流行|英国|1980|86|70–115|梦幻
 新世纪音乐|New Age|氛围|欧美|1980|0|自由速度|平静|阅读|长笛 三角钢琴|听笛声换气时钢琴余音如何延续，让呼吸代替固定拍点。|冥想、自然声音录音与器乐唱片市场共同推动了这一类别。|George Winston|19 73|wave
 暗黑氛围|Dark Ambient|氛围|欧洲|1980|0|自由速度|冷峻|独处|合成器 大提琴|在长低音上寻找细小的金属回响，注意空间远近的变化。|工业音乐实验中延长的噪声与环境录音逐渐形成独立分支。|Lustmord|19 56|wave`;
 
+const regional = `海莱夫|Highlife|非洲音乐|加纳|1950|112|96–124|明快|旅行|电吉他 电贝斯 沙锤|跟住低音的脉搏，听清亮的吉他怎样在空拍处穿插回答。|加纳的舞厅乐队和吉他乐队发展出不同编制的海莱夫，后来也在尼日利亚广为流传。|E. T. Mensah|81 34|highlife
+苏库斯|Soukous|非洲音乐|刚果地区|1970|132|116–146|热烈|舞池|电吉他 电贝斯 康加鼓|先听低音，再跟上方连续穿插的两条吉他线，辨认高音短句的重复。|源于刚果伦巴的舞曲传统。乐队常在器乐段落中让多把吉他交错推进。|Kanda Bongo Man|80 34|soukous
+梅伦格|Merengue|加勒比|多米尼加|1930|148|120–164|热烈|舞池|手风琴 电贝斯|留意持续的金属刮擦声，在它下方数两拍一组的鼓，再找手风琴的呼吸。|多米尼加的社交舞乐。传统小乐队常把手风琴、双面鼓与金属刮筒放在一起。|Juan Luis Guerra|41 83|merengue
+福罗|Forró|拉丁|巴西|1940|104|88–126|温暖|旅行|手风琴 三角铁 底鼓|低鼓与尖亮的三角铁轮流托住手风琴。试着把注意力从低频换到最高处。|巴西东北部的音乐与舞蹈传统。常见三人编制由手风琴、扎本巴鼓和三角铁组成。|Luiz Gonzaga|39 82|forro`;
 const patterns = {
+  highlife:"08a 4c 0368be",
+  soukous:"068b 4c 02468ace",
+  merengue:"048c 26ae 0123456789abcdef",
+  forro:"038b 6e 0268ae",
   swing: "08 4c 0368be",
   brush: "0a 4c 0368be",
   four: "048c 4c 26ae",
@@ -89,7 +97,7 @@ const patterns = {
   boom: "039 4c 02468ace",
   drill: "06b 49 0369cf",
 };
-export const expansion = [catalog, strings, electronic]
+export const expansion = [catalog, strings, electronic, regional]
   .join("\n")
   .split("\n")
   .map((line) => {

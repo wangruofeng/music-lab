@@ -136,7 +136,7 @@ function topicGuide(topic) {
   if (!topic) return "";
   const [a, b] = topic.ids;
   return `<p>${topic.task}</p><div class="topicActions">
-    <a class="studyLink" href="${comparePath(a, b)}">对照试听 ${icon("next")}</a>
+    <a class="studyLink" href="${comparePath(a, b)}">对照试听</a>
     ${topic.effect ? "<button data-demo>试试酒杯混响</button>" : `<a class="studyLink" href="${pathFor(topic.next[0])}">${topic.next[1]}</a>`}
   </div>`;
 }
@@ -219,6 +219,7 @@ function browse(page, stop) {
     const rows = matching(state);
     drawTopic();
     const params = new URLSearchParams();
+    if (new URLSearchParams(location.search).get("goal") === "5") params.set("goal", "5");
     for (const [k, v] of Object.entries(state))
       if (v && !(k === "tab" && v === "all")) params.set(k, v);
     history.replaceState(
@@ -344,10 +345,10 @@ function detail(page, s) {
    <div class="soundDescriptors">${[...new Set([s.mood, s.form, s.use, s.texture, s.space, ...s.tags])].map((t) => `<a href="/sounds?q=${encodeURIComponent(t)}">${t}</a>`).join("")}</div>
    ${materialActions(s, other)}
    <div class="tools"><button data-pin>加入灵感板</button><a class="studyLink" href="/boards">查看灵感板</a></div>
-   <h2>听什么</h2><p>${listen}${s.contrast ? ` <a class="soundPair" href="${comparePath(s.id, "sound:" + s.contrast)}">对照试听${icon("next")}</a>` : ""}</p>
+   <h2>听什么</h2><p>${listen}${s.contrast ? ` <a class="soundPair" href="${comparePath(s.id, "sound:" + s.contrast)}">对照试听</a>` : ""}</p>
    ${method ? `<h2>声音怎么做出来的</h2><p>${esc(method)}</p>` : ""}
    <h2>试着这样用</h2><ul>${ideas.map((v) => `<li>${v}</li>`).join("")}</ul>
-   ${scenes.length ? `<h2>在哪些场景里能听到</h2><div class="soundDescriptors">${scenes.map((c) => `<a href="${pathFor(c.id)}">${c.name} ${icon("next")}</a>`).join("")}</div>` : ""}
+   ${scenes.length ? `<h2>在哪些场景里能听到</h2><div class="soundDescriptors">${scenes.map((c) => `<a href="${pathFor(c.id)}">${c.name}</a>`).join("")}</div>` : ""}
    ${recommendations(s)}
    <footer><a rel="prev" href="${pathFor(prev.id)}">${icon("back")} ${prev.name}</a><a rel="next" href="${pathFor(next.id)}">${next.name} ${icon("next")}</a></footer>
   </div>`;

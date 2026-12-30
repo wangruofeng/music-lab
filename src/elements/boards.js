@@ -175,6 +175,7 @@ export function assemble(board) {
     project.version = 2;
     project.clips = clips;
   }
+  if (board.noDrums === true) project.enabled[3] = false;
   return { project, status };
 }
 export function describeBoard(board) {
@@ -214,4 +215,67 @@ export function describeBoard(board) {
       ...en,
     ].join(" · "),
   };
+}
+
+// 模板每次生成独立引用与版本。曲风只提供听感方向，不将试听录音混进作品。
+export const boardTemplates = [
+  [
+    "海岸留白",
+    72,
+    "平静",
+    true,
+    "让海浪留在远处。试着把主奏末句删掉，让浪声回答。",
+    "sound:cornwall-waves 2-82 5-19 chords-evening-cycle motif-falling-leaves comp-whole-chord",
+  ],
+  [
+    "纸上节拍",
+    108,
+    "轻松",
+    false,
+    "用纸张和拍掌点亮反拍，保留底鼓让脚步有落点。",
+    "sound:paper-cut sound:room-clap 2-26 beat-half-time fill-last-four bass-two-anchors",
+  ],
+  [
+    "灯下拨弦",
+    88,
+    "怀旧",
+    true,
+    "让古筝带出短句，给和声换一个明亮的收尾。",
+    "2-80 chords-tonic-reply motif-arch-shape comp-half-chords bass-held-root",
+  ],
+  [
+    "交错的吉他",
+    112,
+    "明快",
+    false,
+    "先听吉他切入的间隙，再对照海莱夫与苏库斯的原始试听。",
+    "5-80 5-81 2-10 beat-broken-pavement chords-bright-cycle comp-upbeat-chops bass-quarter-walk motif-three-steps",
+  ],
+  [
+    "集市手风琴",
+    104,
+    "热烈",
+    false,
+    "用轻快短句衬托行人。试听两种手风琴舞曲，比较它们的速度。",
+    "5-82 5-83 2-4 motif-valley-shape chords-tonic-reply beat-double-time fill-final-pair",
+  ],
+  [
+    "悬念剪辑点",
+    82,
+    "紧张",
+    false,
+    "先让脚步进入，最后一拍把位置让给画面切换。",
+    "sound:receding-steps 2-81 bass-eighth-drive beat-half-time chords-evening-cycle turn-beat-of-silence",
+  ],
+];
+export function fromTemplate(index) {
+  const [name, bpm, mood, noDrums, notes, ids] = boardTemplates[index];
+  const b = blank(name);
+  Object.assign(b, { bpm, moods: [mood], noDrums, notes });
+  b.rows = ids
+    .split(" ")
+    .map((id) =>
+      pin(id.includes(":") || /^\d+-/.test(id) ? id : "element:" + id),
+    );
+  return b;
 }

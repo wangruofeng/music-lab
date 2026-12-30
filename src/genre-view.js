@@ -124,7 +124,7 @@ export function genreDetail(item) {
       .split(" ")
       .map((i) => byId("5-" + i))
       .join(" ")}</dd>
-    </dl><small>氛围图由 OpenAI Image 生成，纯音乐示例由 Sound 生成，均用于教学演示。年代与地区仅列部分发展线索。<a class="link" href="https://musicmap.info/" target="_blank" rel="noopener">探索曲风历史 ↗</a></small>`,
+    </dl><small>${item.i>=80?"节奏插画由 Music Lab 绘制":"氛围图由 OpenAI Image 生成"}，纯音乐示例由 Sound 生成，均用于教学演示。年代与地区仅列部分发展线索。<a class="link" href="https://musicmap.info/" target="_blank" rel="noopener">探索曲风历史 ↗</a></small>`,
   );
   const box = document.querySelector(".record"),
     audio = box.querySelector("audio");

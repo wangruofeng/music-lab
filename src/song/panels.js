@@ -65,7 +65,7 @@ export function editorPanel(s, index, total) {
   const fade = [[0, "无"], ...numbers(4 * barCount(s), " 拍")];
   return `<div class="tools"><strong>第 ${index + 1} 段</strong>
   <input data-id="sectionName" type="text" aria-label="段落名" maxlength="48" value="${esc(s.name)}">
-  <a class="studyLink" data-id="editPart" href="${pathFor("11-1")}?section=${s.id}">编辑音符与采样 ${icon("next")}</a></div>
+  <a class="studyLink" data-id="editPart" href="${pathFor("11-1")}?section=${s.id}">编辑音符与采样</a></div>
   ${toolbar(select("bars", "取前", numbers(4, " 小节"), s.bars), select("repeat", "播放", numbers(8, " 遍"), s.repeat), select("fadeIn", "淡入", fade, s.fadeIn), select("fadeOut", "淡出", fade, s.fadeOut))}
   <div class="songTracks">${names
     .map((name, i) => {

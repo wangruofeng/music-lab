@@ -1,4 +1,4 @@
-import { byId } from "../data.js";
+import { byId, inGroup } from "../data.js";
 import { checkProject, voices } from "../studio/project.js";
 import { checkSong } from "../song/model.js";
 import { validRow, moodWords } from "../elements/boards.js";
@@ -17,6 +17,7 @@ const board = (b) =>
   obj(b) &&
   str(b.name) &&
   str(b.notes) &&
+  (b.noDrums == null || typeof b.noDrums === "boolean") &&
   int(b.bpm, 190, 45) &&
   int(b.shift, 12, -12) &&
   list(
@@ -25,7 +26,14 @@ const board = (b) =>
   ) &&
   list(b.moods, (m) => str(m) && Object.hasOwn(moodWords, m));
 const soundId = (id) => str(id) && /^sound:[a-z0-9-]+$/.test(id);
-const limits = { "12-0": 2, "12-1": 13, "12-2": 14, "12-5": 13 };
+const limits = {
+  "7-4": inGroup(5).length,
+  "12-3": inGroup(2).length,
+  "12-0": 2,
+  "12-1": 13,
+  "12-2": 14,
+  "12-5": 13,
+};
 const note = (n) =>
   obj(n) &&
   int(n.n, 127) &&
@@ -182,7 +190,8 @@ rule(
     obj(x) &&
     (!x.soundRefs ||
       list(x.soundRefs, (r) => soundId(r?.id) && str(r.version))) &&
-    (!x.instruments || list(x.instruments, (i) => int(i, 79))) &&
+    (!x.instruments ||
+      list(x.instruments, (i) => int(i, inGroup(2).length - 1))) &&
     (!x.terms || list(x.terms, (i) => int(i))) &&
     (!x.blend || list(x.blend, (i) => int(i))) &&
     (!x.mood || str(x.mood)),

@@ -86,7 +86,7 @@ export async function checkStartup({ p, url, check, id, size, go }) {
         await gate;
         await route.continue();
       }, { times: 1 });
-      await p.locator('.shortcuts a[href="/studio/arranger"]').click();
+      await p.locator('.homeLinks a[href="/studio/arranger"]').click();
       await p.locator('#lab[aria-busy="true"] [role="status"]').waitFor();
       assert.equal(requests, 1);
       await go("11-6");

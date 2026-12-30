@@ -110,6 +110,7 @@ Object.assign(roots, {
   74: 81,
   78: 50,
   79: 65,
+  80: 60, 81: 60, 82: 72, 83: 67,
 });
 Object.assign(starts, {
   30: 0.008,

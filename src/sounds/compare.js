@@ -1,3 +1,4 @@
+import { assets } from "../studio/credits.js";
 import {addPin,pin} from "../elements/boards.js";
 import { pathFor } from "../routes.js";
 import { keywords, searchIndex } from "../search.js";
@@ -35,8 +36,8 @@ function panel(item, side) {
     <div class="abMeta"><b>${side}</b><span>${groupOf(item)}</span>
       <button data-pick="${side}" aria-label="更换 ${side} 的素材">更换</button>
     </div>
-    <h2><a href="${pathFor(item.id)}" title="查看${esc(item.name)}详情">${esc(item.name)} ${icon("next")}</a></h2>
-    <small lang="en">${esc(item.en)}</small>
+    <h2><a href="${pathFor(item.id)}" title="查看${esc(item.name)}详情">${esc(item.name)}</a></h2>
+    <small><span lang="en">${esc(item.en)}</span>${item.g===2 && assets[item.i].synthetic?" · 合成示范":""}</small>
     <div class="abTransport"><button data-play="${side}" aria-label="试听 ${side} ${esc(item.name)}" aria-pressed="false">${icon("play")}</button>
       ${waveform(item, profile, side + " " + item.name)}
       <span>${seconds(profile.duration)}</span>

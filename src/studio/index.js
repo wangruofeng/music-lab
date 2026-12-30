@@ -1,3 +1,4 @@
+import { compareLesson } from "./compare-lessons.js";
 // 速记直达时不增加串行请求。乐器列表也会同步使用 orchestra。
 import { views as recorder } from "./views/recorder.js";
 import { views as orchestra } from "./views/orchestra.js";
@@ -65,5 +66,6 @@ export async function mount(s, item, restoreTop) {
   }
   if (s.signal.aborted) return;
   module.views[item.type](s, item);
+  compareLesson(s,item);
   if (restoreTop) scrollTo(0, restoreTop);
 }

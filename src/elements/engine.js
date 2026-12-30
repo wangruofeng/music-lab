@@ -141,7 +141,7 @@ export function shapeParts(parts, project) {
     13: 46,
     26: 13,
     28: 81,
-  }[project.voice];
+  }[project.voice] ?? parts[0].program;
   const code = (key) => elementById.get(opt[key])?.pattern;
   if (opt.tone != null) {
     const p = parts[1];

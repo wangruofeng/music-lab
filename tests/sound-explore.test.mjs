@@ -21,7 +21,7 @@ test("对比页预留路径、双向预设、无效或重复引用恢复", () =>
   assert.equal(idForPath("/sounds/compare"), "sound-compare");
   assert.equal(pathFor("sound-compare"), "/sounds/compare");
   assert.equal(idForPath("/sounds/collections"), "collections");
-  assert.equal(presets.length, 12);
+  assert.equal(presets.length, 15);
   for (const { a, b, question } of presets) {
     assert.equal(questionFor(b, a), question);
     assert.deepEqual(

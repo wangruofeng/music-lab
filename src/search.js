@@ -1,6 +1,9 @@
-import {elements,elementById} from "./elements/catalog.js";
+import { challenges, challengeGroups } from "./practice/catalog.js";
+import { pathFor } from "./routes.js";
+import { goals } from "./space/paths.js";
+import { elements, elementById } from "./elements/catalog.js";
 import { pieces } from "./studio/dissection/pieces.js";
-import { collections,sceneById } from "./sounds/collections.js";
+import { collections, sceneById } from "./sounds/collections.js";
 import { sounds, soundFields, soundById } from "./sounds/catalog.js";
 import { items, groups } from "./data.js";
 import { genres } from "./genres.js";
@@ -93,12 +96,83 @@ export function searchIndex(list, fields) {
 }
 
 export const searchSounds = searchIndex(sounds, soundFields);
-export const searchCatalog = searchIndex([...items, ...sounds, ...collections,...elements], (item) => {
-  if(elementById.has(item.id))return [item.name,item.en,"音乐元素与创作技法",item.category,item.genre,item.tip,item.pattern];
-  if (sceneById.has(item.id)) return [item.name,item.en,"灵感案例",item.group,...item.layers.map(l=>soundById.get(l.id).name)];
+// 只索引公开入口，不读取本机工程、录音和笔记。
+const pages = [
+  ...groups.map((name, g) => ["g" + g, name, "浏览栏目"]),
+  ["sounds", "声音图鉴", "环境音与音效素材"],
+  ["collections", "声音场景案例", "灵感案例"],
+  ["sound-compare", "声音对比", "对照试听"],
+  ["elements", "音乐元素与创作技法", "节奏、和弦与旋律配方"],
+  ["boards", "我的灵感板", "组合声音与音乐元素"],
+  ["library", "我的音乐空间", "学习路径、收藏与备份"],
+  ["projects", "我的作品", "工程、草稿与录音", "/library?tab=projects"],
+  ["practice", "练习记录", "错题复习", "/library?tab=practice"],
+  ...challengeGroups.map(([name], i) => [
+    "challengeGroup" + i,
+    name + "挑战",
+    "创作挑战",
+    "/challenges?group=" + encodeURIComponent(name),
+  ]),
+  ...goals.map(([name], i) => [
+    "goal" + i,
+    name,
+    "学习路径",
+    "/library?goal=" + i,
+  ]),
+].map(([id, name, en, url]) => ({
+  id,
+  name,
+  en,
+  href: url ?? pathFor(id),
+  page: true,
+}));
+
+const intents = new Map(
+  [
+    ["零基础 初学者 音乐基础 新手入门 从零开始", ["g0", "13-1", "0-0"]],
+    [
+      "视频配乐 短视频配乐 给视频配乐 影视配乐 背景音乐 bgm",
+      ["9-2", "challengeGroup5", "17-16", "17-2", "collections"],
+    ],
+    ["做一首歌 写歌 作曲 做音乐 写一首歌 创作音乐", ["11-5", "11-1", "11-7"]],
+    ["编曲 学编曲 编曲教程", ["goal3", "11-1", "11-7"]],
+    ["打节拍 打拍子 测节奏", ["6-1", "6-7"]],
+    ["录音 哼歌 录旋律 导入midi", ["11-6"]],
+    ["找音效 音效库 声音库 音效素材", ["sounds", "collections"]],
+    ["灵感板 灵感库", ["boards", "elements"]],
+    ["我的工程 作品 草稿 我的草稿", ["projects", "11-7"]],
+    ["学习进度 我的收藏 学习路径 个人空间", ["library"]],
+    ["练耳 耳训", ["goal2", "g12"]],
+    ["工作台 钢琴卷帘", ["11-1"]],
+    ["30天 30天计划", ["13-1"]],
+  ].flatMap(([words, ids]) => words.split(" ").map((word) => [word, ids])),
+);
+const catalog = [...items, ...sounds, ...collections, ...elements, ...pages];
+const byKey = new Map(catalog.map((item) => [item.id, item]));
+const indexed = searchIndex(catalog, (item) => {
+  if (item.page) return [item.name, item.en];
+  if (elementById.has(item.id))
+    return [
+      item.name,
+      item.en,
+      "音乐元素与创作技法",
+      item.category,
+      item.genre,
+      item.tip,
+      item.pattern,
+    ];
+  if (sceneById.has(item.id))
+    return [
+      item.name,
+      item.en,
+      "灵感案例",
+      item.group,
+      ...item.layers.map((l) => soundById.get(l.id).name),
+    ];
   if (soundById.has(item.id)) return soundFields(item);
   const { name, en, g, i, id, tip } = item;
   const fields = [name, en, groups[g]];
+  if (g === 17) fields.push(challenges[i].group);
   if (g === 2) fields.push(familyOf(i));
   if (g === 16) {
     for (const part of pieces[i].sections)
@@ -128,3 +202,43 @@ export const searchCatalog = searchIndex([...items, ...sounds, ...collections,..
   }
   return [...fields, tip];
 });
+
+export function searchCatalog(words) {
+  const matches = indexed(words);
+  const ids = intents.get(words.join(""));
+  if (!ids) return matches;
+  const exact = matches.filter((m) => m.rank === 0);
+  const promoted = ids
+    .filter((id) => !exact.some((m) => m.item.id === id))
+    .map((id) => ({ item: byKey.get(id), rank: 0.5 }));
+  return [
+    ...exact,
+    ...promoted,
+    ...matches.filter((m) => m.rank !== 0 && !ids.includes(m.item.id)),
+  ];
+}
+
+export function alternatives(query) {
+  const suggestions = new Set();
+  for (const [word, ids] of intents) {
+    if (query.includes(word)) suggestions.add(byKey.get(ids[0]).name);
+  }
+  for (const term of [
+    "配乐",
+    "节奏",
+    "旋律",
+    "吉他",
+    "录音",
+    "鼓",
+    "钢琴",
+    "和弦",
+    "混音",
+    "节拍器",
+  ])
+    if (
+      query.includes(term) ||
+      ["钢琴", "和弦", "混音", "节拍器"].includes(term)
+    )
+      suggestions.add(term);
+  return [...suggestions].slice(0, 4);
+}

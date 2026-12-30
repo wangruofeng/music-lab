@@ -1,3 +1,4 @@
+import { compareLesson } from "./studio/compare-lessons.js";
 import { selectControl } from "./select-control.js";
 import { keyboard, light } from "./studio/keys";
 import { diagram } from "./theory.js";
@@ -43,7 +44,10 @@ export function stop(keepPreview = false) {
     bus = null;
   }
   all(".now").forEach((b) => b.classList.remove("now"));
-  if ($("#play")) $("#play").innerHTML = icon("play") + "播放";
+  if ($("#play")) {
+    $("#play").innerHTML = icon("play") + "播放";
+    $("#play").ariaPressed = "false";
+  }
 }
 const play =
   '<button id="play" data-id="listen">' + icon("play") + "播放</button>";
@@ -66,6 +70,10 @@ function bindRanges(change = () => {}) {
   });
 }
 export function lab(item) {
+  renderLab(item);
+  if (!["mix","grid","beat"].includes(item.type)) compareLesson(session,item,{stop});
+}
+function renderLab(item) {
   const { g, i, type } = item,
     box = $("#lab");
   session?.close();
@@ -228,7 +236,7 @@ export function lab(item) {
         else credit.append(rights);
         credit.append(
           document.createElement("br"),
-          "照片经缩放和 WebP 转码，沿用所列许可。试听经裁切、响度调整、淡出并转为 MP3。",
+          "照片经缩放和 WebP 转码，沿用所列许可。" + (media[id].synthetic ? "音色由谐波与包络模型合成，仅供比较。" : "试听经裁切、响度调整、淡出并转为 MP3。"),
         );
         if (registers[id]) {
           credit.append(document.createElement("br"));
@@ -319,8 +327,19 @@ export function lab(item) {
     }
     bindRanges(update);
     $("#shape").onchange = update;
+    if (g===1 || g===0) {
+      const focus = g===1 ? ["hz","vol",null,null,null,null,"cut","attack","release","pan"][i] : null;
+      const params=$(".params");
+      const more=document.createElement("details");
+      more.className="moreParams";
+      more.innerHTML="<summary>其他声音参数</summary>";
+      params.before(more);
+      if(focus) more.before($("#"+focus).parentElement);
+      more.append(params);
+    }
     $("#play").onclick = () => {
       if (voice) {
+        $("#play").ariaPressed = "false";
         const t = ctx.currentTime,
           d = val("release") / 1000;
         if (voice.env.gain.cancelAndHoldAtTime)
@@ -352,6 +371,7 @@ export function lab(item) {
       );
       o.connect(f).connect(p).connect(a).connect(env).connect(bus);
       o.start();
+      $("#play").ariaPressed = "true";
       $("#play").innerHTML = icon("stop") + "停止";
     };
     return;

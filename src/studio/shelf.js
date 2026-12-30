@@ -2,7 +2,7 @@ import { drills, challenges } from "../practice/catalog.js";
 import { pieces } from "./dissection/pieces.js";
 import { favorites, listened, mergeSounds } from "../sounds/shelf.js";
 import { soundById } from "../sounds/catalog.js";
-import { byId, items, inGroup } from "../data.js";
+import { byId, inGroup } from "../data.js";
 import { read, write, saveFile, icon, link } from "./ui.js";
 import { genres } from "../genres.js";
 
@@ -178,6 +178,8 @@ function restored(data) {
     ...(data.soundHistory?.filter((id) => soundById.has(id)) ?? []),
   );
   libraryTab = undefined;
+  // 恢复后以备份合并所得的目标为准，旧地址中的目标和标签不再适用。
+  history.replaceState(history.state, "", "/library");
   spaceMessage = "恢复完成，记录和原件已保存在这个浏览器。";
   document.dispatchEvent(new Event("progress-merged"));
 }
@@ -191,7 +193,7 @@ export function library(s, cards) {
   ];
   const current = sources.findIndex(([, ids]) => ids.length > 0);
   s.html(`<div class="musicSpace workshop" data-id="musicSpace"><h1>我的音乐空间</h1></div><div class="sectionHeading"><h2>我的学习</h2><div class="tools"><a class="studyLink" href="/boards">我的灵感板</a><a class="studyLink" href="/sounds?tab=saved">声音收藏 · ${favorites.size}</a>${studyLink("13-1")}${studyLink("13-0")}</div></div>
- <p>已完成 ${done.size} / ${items.length} 项，收藏 ${saved.size} 项。学习记录保存在这个浏览器。</p>
+ <p>收藏 ${saved.size} 项。学习记录保存在这个浏览器。</p>
  <div class="tools">${sources.map(([title, ids], i) => `<button data-id="tab${i}">${title} · ${ids.length}</button>`).join("")}</div>
  <div id="shelf"></div>
  <details class="storageTools"><summary>学习记录备份</summary>

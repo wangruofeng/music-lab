@@ -7,10 +7,10 @@ export const goals = [
     "听懂音乐",
     [
       ["0-0", "分别关掉低音和鼓，听哪一层在稳住拍子。"],
-      ["0-8", "记住第一个短句，再找出它的变化。"],
+      ["0-8", "用三个鼓点做一个循环，再挪动其中一个，听听哪一拍变了。"],
       ["10-0", "先判断主歌在哪里结束，再看段落标记。"],
       ["16-0", "从副歌开始，拆听前两小节的重复。"],
-      ["16-9", "只听贝斯和鼓，再把其余声部放回来。"],
+      ["16-9", "独听低音和节拍，再把喜欢的四小节带到工作台。"],
     ],
   ],
   [
@@ -57,7 +57,7 @@ export const goals = [
     "寻找灵感",
     [
       ["sounds", "先收藏两条质感相反的声音。"],
-      ["elements", "挑一个节奏型，对照独听与合奏。"],
+      ["elements", "挑一个节奏型，试听后加入灵感板。"],
       ["boards", "将声音和节奏放进同一块板，写下用途。"],
       ["17-1", "将生活声音编成一小节鼓组。"],
       ["11-6", "录下自己的灵感，回听并校对。"],
@@ -102,13 +102,19 @@ export function route(data, stats = performance(data)) {
   const [name, steps] = goals[goal];
   const done = new Set(data.musicProgress);
   const recent = new Set(data.musicRecent);
-  const pins = data.musicBoards?.boards.some((b) => b.rows.length);
+  const pins = data.musicBoards?.boards.some(
+    (b) =>
+      b.rows.some((r) => r.id.startsWith("sound:")) &&
+      b.rows.some((r) => r.id.startsWith("element:beat-")) &&
+      typeof b.notes === "string" &&
+      b.notes.trim(),
+  );
   const reached = (id) =>
     id === "sounds"
       ? data.soundFavorites?.length >= 2
       : id === "elements"
         ? data.musicBoards?.boards.some((b) =>
-            b.rows.some((r) => r.id.startsWith("element:")),
+            b.rows.some((r) => r.id.startsWith("element:beat-")),
           )
         : id === "boards"
           ? pins

@@ -18,10 +18,10 @@ import { phrase } from "../studio/audio.js";
 import { makeMix, trackColors, trackNames } from "../studio/score.js";
 import { pitch, transpose } from "../studio/music.js";
 import { transportUI, transport } from "../studio/transport.js";
-import { defaults, projectScore, voices } from "../studio/project.js";
+import { projectScore, voices } from "../studio/project.js";
 import { carry, receive } from "../studio/transfer.js";
 import { elements, families, elementById } from "./catalog.js";
-import { addElement } from "./engine.js";
+import { tone, endFocus, example, excerpt } from "./preview.js";
 import {
   pin,
   addPin,
@@ -29,6 +29,8 @@ import {
   insert,
   blank,
   rain,
+  boardTemplates,
+  fromTemplate,
   saveBoards,
   assemble,
   describeBoard,
@@ -56,24 +58,6 @@ function progression(chords, shift) {
     .split(" ")
     .join(" → ");
 }
-const tone = (e) => (e.track === 1 ? 9 : 0);
-const endFocus = (e) => ["turn", "fill"].includes(e.family);
-function example(e, settings = {}, before = false) {
-  const p = defaults();
-  p.bpm = settings.bpm ?? e.bpm;
-  const idea = {
-    id: e.id,
-    shift: settings.shift ?? 0,
-    voice: settings.voice ?? tone(e),
-  };
-  if (!before) addElement(p, idea);
-  else {
-    p.elements = { shift: idea.shift };
-    if (e.track === 1) p.elements.tone = idea.voice;
-    else if (e.track === 0 || e.track == null) p.voice = idea.voice;
-  }
-  return projectScore(p);
-}
 function ribbon(events, drums, span = 16) {
   const lo = Math.min(...events.map((e) => e.n ?? 0)),
     hi = Math.max(...events.map((e) => e.n ?? 0));
@@ -89,15 +73,6 @@ function ribbon(events, drums, span = 16) {
       .join("") +
     "</svg>"
   );
-}
-function excerpt(e) {
-  const from = endFocus(e) ? 12 : 0,
-    span = e.track == null || e.family === "chords" ? 16 : 4;
-  const events = example(e)
-    .flatMap((p, i) => (e.track != null && e.track !== i ? [] : p.events))
-    .filter((n) => n.at >= from && n.at < from + span)
-    .map((n) => ({ ...n, at: n.at - from }));
-  return { events, span: Math.min(span, 16 - from) };
 }
 const snippets = new Map();
 function mini(e) {
@@ -127,6 +102,7 @@ function browse(s) {
       .map((r) => r.item)
       .filter((e) => !active || active === e.family);
     const next = new URLSearchParams();
+    if (params.get("goal") === "5") next.set("goal", "5");
     if (active) next.set("type", active);
     if (q) next.set("q", q);
     history.replaceState(
@@ -310,7 +286,10 @@ function detail(s, e) {
     history.replaceState(
       history.state,
       "",
-      location.pathname + "?" + new URLSearchParams(settings()),
+      location.pathname +
+        "?" +
+        new URLSearchParams(settings()) +
+        (params.get("goal") === "5" ? "&goal=5" : ""),
     );
     s.el("pin").textContent = "加入灵感板";
   }
@@ -363,9 +342,12 @@ function boards(s, stopCard) {
           ? "声音"
           : "元素";
   s.html(`<div class="sectionHeading"><h1>我的灵感板</h1>${link("elements", "音乐元素库")}</div>
- ${toolbar(select("board", "当前主题", []), btn("new", "新建主题"), btn("rain", "试试雨夜城市"), btn("delete", "删除主题"))}
+ ${toolbar(select("board", "当前主题", []), btn("new", "新建"), btn("delete", "删除"))}
+ ${toolbar(select("template", "灵感模板", [[-1, "雨夜城市"], ...boardTemplates.map((t, i) => [i, t[0]])], -1), btn("rain", "从模板新建"))}
+ <p class="explain" data-id="templateInfo"></p>
  <div class="pane">
  ${toolbar('<input data-id="title" type="text" maxlength="48" aria-label="主题名称">', range("shift", "全曲移调", -12, 12, 0, 1, " 半音"))}
+ ${toolbar(toggle("noDrums", "关闭鼓组"))}
  <div data-id="moods" class="tools">${Object.keys(moodWords)
    .map((m, i) => toggle("mood" + i, m))
    .join("")}</div>
@@ -416,7 +398,12 @@ function boards(s, stopCard) {
         solo: false,
       })),
     ];
-    s.el("score").innerHTML = scoreGrid(parts);
+    mix[3].mute = board.noDrums === true;
+    s.el("noDrums").ariaPressed = String(mix[3].mute);
+    s.el("noDrums").textContent = mix[3].mute ? "鼓组已关闭" : "鼓组已开启";
+    s.el("score").innerHTML = scoreGrid(
+      parts.map((p, i) => (mix[i].mute ? { ...p, events: [] } : p)),
+    );
     s.el("fallback").textContent =
       "四小节合奏 · " +
       progression(project.chords, board.shift) +
@@ -490,7 +477,7 @@ function boards(s, stopCard) {
       s.el(key).value = value;
       paintRange(s.el(key));
     }
-    s.el("delete").textContent = "删除主题";
+    s.el("delete").textContent = "删除";
     rebuild();
   }
   s.on("board", "change", () => choose(s.num("board")));
@@ -498,11 +485,28 @@ function boards(s, stopCard) {
     choose(data.boards.push(blank("灵感 " + (data.boards.length + 1))) - 1);
     s.el("title").select();
   });
-  s.click("rain", () => choose(data.boards.push(rain()) - 1));
+  const newBoard = () =>
+    s.num("template") === -1 ? rain() : fromTemplate(s.num("template"));
+  function templateInfo() {
+    const b = newBoard();
+    s.el("templateInfo").textContent =
+      b.bpm +
+      " BPM · " +
+      (b.noDrums ? "无鼓 · " : "") +
+      b.notes +
+      " 新建会保留当前主题。";
+  }
+  s.on("template", "change", templateInfo);
+  templateInfo();
+  s.click("noDrums", () => {
+    board.noDrums = !board.noDrums;
+    rebuild();
+  });
+  s.click("rain", () => choose(data.boards.push(newBoard()) - 1));
   s.click("delete", (_, b) => {
     if (b.textContent !== "确认删除") {
       b.textContent = "确认删除";
-      setTimeout(() => (b.textContent = "删除主题"), 3000);
+      setTimeout(() => (b.textContent = "删除"), 3000);
       return;
     }
     data.boards.splice(data.active, 1);

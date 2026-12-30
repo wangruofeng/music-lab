@@ -181,9 +181,11 @@ test("作曲家、肖像与作品的双向对应", () => {
   }
 });
 test("目录覆盖全部栏目且没有重复，知识图谱仅列出可学习的栏目", () => {
-  const ids = (html) => [...html.matchAll(/href="([^"]+)"/g)].map(([, path]) => idForPath(path));
+  const destination = path => path === "/library?tab=projects" ? "projects" : idForPath(path);
+  const ids = (html) => [...html.matchAll(/href="([^"]+)"/g)].map(([, path]) => destination(path));
   const courses = groups.map((_, i) => "g" + i);
-  const all = [...courses, "sounds", "elements", "boards"];
+  const all = [...courses, "sounds", "elements", "boards", "collections", "sound-compare",
+    "library", "projects", "13-1", "11-6", "11-1", "11-7"];
   assert.deepEqual(ids(directory()).sort(), all.sort());
   const progress = directory({ progress: new Set(["0-0"]) });
   assert.deepEqual(ids(progress).sort(), courses.sort());
@@ -191,7 +193,7 @@ test("目录覆盖全部栏目且没有重复，知识图谱仅列出可学习�
   for (const current of sections.flatMap(([, keys]) => keys)) {
     const html = directory({ current });
     const selected = [...html.matchAll(/href="([^"]+)" aria-current="location"/g)];
-    assert.deepEqual(selected.map(([, path]) => idForPath(path)), [
+    assert.deepEqual(selected.map(([, path]) => destination(path)), [
       typeof current === "number" ? "g" + current : current,
     ]);
   }

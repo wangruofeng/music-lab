@@ -1,6 +1,8 @@
+import { connected, distance } from "../voice-leading.js";
 import { openSection } from "../../song/storage.js";
 import { challenges } from "../../practice/catalog.js";
 import {
+  evaluate,
   challengeKey,
   sketch,
   report,
@@ -60,9 +62,11 @@ const chordOptions = Object.keys(harmony).map((c) => [c, c]);
 const selectChords = (changes) =>
   `<div class="chordLine">${changes.map((c, i) => select("chord" + i, "第 " + (i + 1) + " 小节", chordOptions, c)).join("")}</div>`;
 function editor(s) {
-  const task = challenges.findIndex(
-    (c) => c.slug === new URLSearchParams(location.search).get("challenge"),
-  );
+  const query = new URLSearchParams(location.search);
+  const task = challenges.findIndex((c) => c.slug === query.get("challenge"));
+  const variation = challenges[task]?.slug === "theme-variation";
+  const context = ["goal", "day"].find((key) => /^\d+$/.test(query.get(key)));
+  const returnQuery = context ? "?" + context + "=" + query.get(context) : "";
   const draftKey = task < 0 ? "studioDraft" : challengeKey(task);
   const defaultProject = task < 0 ? defaults() : sketch(task);
   const sectionId = new URLSearchParams(location.search).get("section");
@@ -93,7 +97,7 @@ function editor(s) {
   const soundInput = idea?.type === "sound";
   const changes =
     idea?.type === "project"
-      ? "从个人空间载入四小节副本"
+      ? esc(idea.summary || "从个人空间载入四小节副本")
       : idea?.type === "capture"
         ? esc(idea.summary)
         : idea?.type === "element"
@@ -114,9 +118,10 @@ function editor(s) {
    task < 0
      ? ""
      : `<div class="pane practice">
- <div class="sectionHeading"><strong>挑战 · ${challenges[task].name}</strong><a class="studyLink" href="${pathFor("17-" + task)}">返回拆听与复盘</a></div>
+ <div class="sectionHeading"><strong>${challenges[task].group} · 挑战工作台</strong><a class="studyLink" href="${pathFor("17-" + task)}${returnQuery}">返回拆听与复盘</a></div>
  <div data-id="taskResult" aria-live="polite"></div>
  <p>${hints[task]}</p>
+ ${variation ? btn("pairSong", "编排主题与变奏", "primary") : ""}
  ${note("挑战草稿单独保存，不会改动普通工作台。载入示例可以恢复起始工程，支持撤销。")}
  </div>`
  }
@@ -156,6 +161,14 @@ function editor(s) {
         project,
       }),
     );
+  if (variation)
+    s.click("pairSong", () =>
+      carry("11-7", {
+        type: "variation",
+        theme: sketch(task),
+        project,
+      }),
+    );
   function restoreChannels() {
     project.enabled ??= [true, true, true, true];
     mix.length = 4;
@@ -175,6 +188,10 @@ function editor(s) {
     restore(p);
   });
   function assess() {
+    if (variation)
+      s.el("pairSong").disabled = !evaluate(task, project, unavailable).every(
+        (row) => row[1],
+      );
     if (task >= 0)
       s.el("taskResult").innerHTML = report(task, project, unavailable);
   }
@@ -530,6 +547,7 @@ function contour(s) {
    select("voice", "音色", voiceNames),
    range("bpm", "BPM", 60, 180, 105),
  )}
+ ${toolbar(btn("echoPhrase", "后半句重复"), btn("answerPhrase", "后半句反向"), btn("raisePhrase", "后半句移高五度"))}
  <div class="contour" data-id="line"></div><div data-id="steps" class="melodySteps"></div>
  ${toolbar(btn("down", "降低半音"), btn("up", "升高半音"), player(), btn("reset", "恢复旋律"), btn("send", "带到工作台"))}
  <p class="readout" data-id="read"></p>${note("每个点代表一拍。选中一个音改变高度，比较高潮出现的位置与句尾的方向。")}</div>`);
@@ -578,6 +596,25 @@ function contour(s) {
       return adjust(0);
     }
   });
+  for (const key of ["echoPhrase", "answerPhrase", "raisePhrase"]) {
+    s.click(key, () => {
+      const motif = notes.slice(0, 4);
+      const answer = motif.map((n) =>
+        key === "echoPhrase"
+          ? n
+          : key === "answerPhrase"
+            ? 2 * motif[0] - n
+            : n + 7,
+      );
+      if (answer.some((n) => n < 48 || n > 79))
+        throw new Error("变化后的音超出键盘范围，请先调整前四个音的高度。");
+      s.pause();
+      notes = [...motif, ...answer];
+      chosen = 4;
+      draw();
+      s.el("listen").click();
+    });
+  }
   s.click("up", () => adjust(1));
   s.click("down", () => adjust(-1));
   s.click("reset", init);
@@ -608,7 +645,12 @@ function contour(s) {
   draw();
 }
 function progression(s) {
-  let changes = [...plain];
+  let changes = [...plain],
+    smooth = false;
+  function voicings() {
+    const source = changes.map((ch) => harmony[ch]);
+    return smooth ? connected(source) : source;
+  }
   const mix = makeMix(3);
   s.html(`<div class="pane">
  ${toolbar(
@@ -621,19 +663,31 @@ function progression(s) {
  )}
  ${selectChords(changes)}
  <div class="voicings"></div>
+ ${toolbar(toggle("baseChords", "A · 原位排列", true), toggle("closeChords", "B · 就近连接"), btn("openEnd", "悬念结尾"), btn("resolveEnd", "落回主音"))}
+ <p class="explain" data-id="motion"></p>
  ${transportUI(100)}${toolbar(check("melody", "加入固定旋律", true), check("bass", "低音", true), btn("solo", "单独听和声"), btn("send", "带到工作台"))}
  ${note("四个和弦各占一小节。换掉其中一个和弦，比较固定旋律中出现的张力与解决。")}</div>
  ${exportUI()}`);
   function draw() {
+    const current = voicings(),
+      normal = changes.map((ch) => harmony[ch]);
+    s.el("baseChords").ariaPressed = String(!smooth);
+    s.el("closeChords").ariaPressed = String(smooth);
+    s.el("motion").textContent =
+      "四条和声线累计移动 " +
+      distance(current) +
+      " 个半音，原位排列为 " +
+      distance(normal) +
+      " 个半音。对比两版时低音不变。点击音名可以单听，带到工作台时只传递和弦名称与速度。";
     s.$(".voicings").innerHTML = changes
       .map(
         (ch, i) =>
-          `<button data-chord="${i}">${harmony[ch].map((n) => pitch(n, false)).join(" ")}</button>`,
+          `<button data-chord="${i}">${current[i].map((n) => pitch(n + 12)).join(" ")}</button>`,
       )
       .join("");
   }
   const control = transport(s, {
-    getScore: () => arrangement({ changes }).slice(0, 3),
+    getScore: () => arrangement({ changes, voicings: voicings() }).slice(0, 3),
     getMix: () => mix,
     paint: (at) => {
       s.all(".voicings button").forEach((b, i) =>
@@ -642,6 +696,21 @@ function progression(s) {
     },
     name: "progression",
   });
+  for (const key of ["baseChords", "closeChords", "openEnd", "resolveEnd"]) {
+    s.click(key, () => {
+      if (key.endsWith("Chords")) smooth = key === "closeChords";
+      else {
+        changes[3] = key === "openEnd" ? "G7" : "C";
+        s.el("chord3").value = changes[3];
+      }
+      s.interrupt();
+      control.halt();
+      control.seekTo(key.endsWith("Chords") ? 0 : 0.5);
+      draw();
+      control.rebuild();
+      s.el("listen").click();
+    });
+  }
   [plain, rich, ["C", "F", "G7", "C"], ["Am", "Dm", "E7", "Am"]].forEach(
     (value, i) =>
       s.click("set" + i, () => {
@@ -660,10 +729,14 @@ function progression(s) {
   );
   s.on(s.$(".voicings"), "click", (e) => {
     if (e.target.dataset.chord == null) return;
-    const ch = changes[+e.target.dataset.chord];
+    const notes = voicings()[+e.target.dataset.chord];
     return phrase(
       s,
-      sequence(harmony[ch], 0, 2.6).map((ev) => ({ ...ev, gain: 0.36 })),
+      sequence(
+        notes.map((n) => n + 12),
+        0,
+        2.6,
+      ).map((ev) => ({ ...ev, gain: 0.36 })),
     );
   });
   s.on("melody", "change", () => {

@@ -32,7 +32,7 @@ import { staffNote } from "../src/studio/keys.js";
 test("目录、链接、旧编号和课程引用", () => {
   assert.equal(groups.length, 18);
   assert.equal(items.length, byId.size);
-  assert.equal(inGroup(5).length, 80);
+  assert.equal(inGroup(5).length, 84);
   for (const item of items) {
     assert.ok(item.name && item.en && item.tip && item.type);
     assert.equal(item.id, item.g + "-" + item.i);
@@ -74,7 +74,7 @@ test("图鉴每件乐器有独立素材及署名", () => {
     JSON.parse(readFileSync(p)),
   );
   assert.equal(media.length, inGroup(2).length);
-  assert.equal(inGroup(2).length, 80);
+  assert.equal(inGroup(2).length, 84);
   const ids = instrumentGroups.flatMap(([, ids]) => ids).sort((a, b) => a - b);
   assert.deepEqual(
     ids,

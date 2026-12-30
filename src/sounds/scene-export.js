@@ -83,7 +83,7 @@ export function sceneTools(scene) {
     btn("scenePrompt", "写双语提示词"),
     editable
       ? btn("sceneCredits", "采样署名 TXT")
-      : `<a class="studyLink" href="/sounds/collections/parked-in-rain">试试可创作的案例 ${icon("next")}</a>`,
+      : `<a class="studyLink" href="/sounds/collections/parked-in-rain">试试可创作的案例</a>`,
   )}
   <small>${editable ? "仅使用当前听到的声层，导出从场景开头开始。发布时请保留署名。" : "本例仅供试听参考。选择「创作」分类可编辑并导出场景。"}</small></div>`;
 }

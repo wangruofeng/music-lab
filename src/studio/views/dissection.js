@@ -1,3 +1,5 @@
+import { carry } from "../transfer.js";
+import { sectionDraft } from "../dissection/draft.js";
 import { inGroup } from "../../data.js";
 import { pieces } from "../dissection/pieces.js";
 import { chordsFor, leadFor, scoreFor } from "../dissection/score.js";
@@ -112,7 +114,9 @@ function dissect(s, item) {
     original = chordsFor(piece),
     primary = leadFor(piece),
     mix = makeMix();
-  const available = [...new Set([primary, 0, 2, 5, 14, 16, 18, 26, 68])];
+  const available = [
+    ...new Set([primary, 0, 2, 5, 14, 16, 18, 26, 68, 80, 81, 82, 83]),
+  ];
   let changes = [...original],
     lead = primary,
     compare = false;
@@ -181,6 +185,16 @@ function dissect(s, item) {
  ${toolbar(btn("audition", icon("play") + "从这小节听"), toggle("original", "对照原版"), btn("resetScore", "还原编曲"))}
  <p class="explain" data-id="diff"></p>
  <div data-id="sources" class="tools"></div>
+ <h3>改写一个段落</h3>
+ ${toolbar(
+   select(
+     "excerpt",
+     "四小节",
+     piece.sections.map((x) => x.name),
+   ),
+   btn("takeSection", "带到工作台", "primary"),
+ )}
+ <p class="explain">${piece.lead >= 80 ? "这首曲子的原主奏采用合成音色示范。" : ""}带走当前版本的主奏、和弦与速度。音符按十六分网格落位，伴奏在工作台重建。点缀、底噪和临时独听不带入。</p>
  </div></div>`);
   const deck = s.$(".dsDeck"),
     lanes = s.all(".dsRoll"),
@@ -322,6 +336,7 @@ function dissect(s, item) {
     mixInfo();
   }
   function target(bar) {
+    s.el("excerpt").value = Math.floor(bar / perSection);
     s.el("target").value = bar;
     s.el("chord").value = changes[bar];
   }
@@ -329,7 +344,28 @@ function dissect(s, item) {
     target(bar);
     control.seekTo(bar / bars);
   }
-  sections.forEach((b, i) => s.on(b, "click", () => jump(i * perSection)));
+  sections.forEach((b, i) =>
+    s.on(b, "click", () => {
+      jump(i * perSection);
+    }),
+  );
+  s.on("excerpt", "change", () => jump(s.num("excerpt") * perSection));
+  s.click("takeSection", () => {
+    const i = s.num("excerpt");
+    const project = sectionDraft(
+      piece,
+      i,
+      compare ? original : changes,
+      compare ? primary : lead,
+      s.num("tempo"),
+    );
+    carry("11-1", {
+      type: "project",
+      name: piece.name + " · " + piece.sections[i].name,
+      summary: "将选中段落的旋律与和弦载入四小节工作台，伴奏重新编排",
+      project,
+    });
+  });
   buttons.forEach((b, i) => s.on(b, "click", () => jump(i)));
   lanes.forEach((lane, i) => {
     s.on(lane, "click", (e) => {

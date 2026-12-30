@@ -3,7 +3,7 @@ import { validElements, shapeParts, addElement } from "../elements/engine.js";
 import { maxClips, validClip, issueFor } from "../sounds/clips.js";
 import { soundById } from "../sounds/catalog.js";
 import { harmony, motif, plain, arrangement } from "./score.js";
-export const voices = [0, 2, 9, 10, 12, 13, 26, 28];
+export const voices = [0, 2, 9, 10, 12, 13, 26, 28, 80, 81, 82, 83, 4, 5, 6, 14, 16, 17, 18, 19, 68];
 export const rows = [
   72, 71, 69, 67, 65, 64, 62, 60, 59, 57, 55, 53, 52, 50, 48,
 ];

@@ -29,7 +29,7 @@ const sections = [
     cowbell guiro slit-drum ratchet sleigh-bells clash-cymbals timpani gong
     tubular-bells agogo anvil ride-cymbal crash-cymbal china-cymbal tom-tom erhu
     gayageum baritone-saxophone guitar-banjo woodblock kalimba sopranino-recorder
-    harmonica djembe hungarian-citera pan-flute harpsichord`,
+    harmonica djembe hungarian-citera pan-flute harpsichord guzheng pipa dizi suona`,
   ],
   [
     "theory",
@@ -56,7 +56,7 @@ const sections = [
     progressive-rock psychedelic-rock shoegaze dream-pop city-pop dance-pop
     synthwave deep-house tech-house acid-house trance psytrance breakbeat jungle
     liquid-drum-and-bass future-bass downtempo trip-hop boom-bap jazz-rap uk-drill
-    new-age dark-ambient`,
+    new-age dark-ambient highlife soukous merengue forro`,
   ],
   [
     "tools",

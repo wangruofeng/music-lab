@@ -57,6 +57,7 @@ const pictures = [
   "meditation",
   "a café",
   "a nostalgic montage",
+  "a street dance", "a craft interview", "a market walk", "a festival opening",
 ];
 const arc = [
   [

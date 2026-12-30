@@ -46,6 +46,8 @@ function arranger(s) {
     song.sections.findIndex((b) => b.id === read("songSelection", "")),
   );
   const transfer = receive("11-7");
+  const form = transfer?.type === "form" ? transfer.song : null;
+  const pair = transfer?.type === "variation" ? transfer : null;
   const incoming = transfer?.type === "part" ? transfer : null;
   const projects = read("studioProjects", []).filter(
     (p) => typeof p?.title === "string" && checkProject(p.data),
@@ -64,6 +66,8 @@ function arranger(s) {
   ${toolbar(btn("append", "插到选中段后", "primary"), btn("fromIncoming", "用它新建作品"), btn("cancel", "取消"))}</div>`
       : ""
   }
+  ${form ? `<div class="pane" data-id="incoming"><strong>来自曲式练习 · ${form.sections.length} 段 · ${form.bpm} BPM</strong><p>${form.sections.map((p) => esc(p.name)).join(" · ")}</p>${toolbar(btn("makeForm", "按此结构新建", "primary"), btn("cancel", "取消"))}</div>` : ""}
+  ${pair ? `<div class="pane" data-id="incoming"><strong>主题与变奏 · 8 小节</strong>${note("前四小节使用起始主题，后四小节使用你的改写。两段以变奏的速度演奏，确认后新建作品。")}${toolbar(btn("makePair", "新建两段作品", "primary"), btn("cancel", "取消"))}</div>` : ""}
   <div class="pane">
     ${toolbar('<input type="text" data-id="songTitle" aria-label="作品名" maxlength="48">', '<strong data-id="length"></strong>', btn("undo", "撤销"), btn("redo", "重做"))}
     ${toolbar(player("播放整曲"), btn("rewind", "回到开头"), check("loop", "循环选中段"), range("tempo", "BPM", 45, 190, song.bpm))}
@@ -343,6 +347,21 @@ function arranger(s) {
     project.enabled = [true, false, false, true];
     replace(newSong(project), "新建空白作品");
   });
+  if (form) {
+    s.click("makeForm", () => replace(form, "按曲式新建作品"));
+    s.click("cancel", () => s.el("incoming").remove());
+  }
+  if (pair) {
+    s.click("makePair", () => {
+      const next = newSong(pair.theme);
+      next.title = "主题与变奏";
+      next.bpm = pair.project.bpm;
+      next.sections[0].name = "主题";
+      next.sections.push(section(pair.project, "变奏"));
+      replace(next, "新建作品");
+    });
+    s.click("cancel", () => s.el("incoming").remove());
+  }
   if (incoming) {
     s.click("append", () => {
       insert(section(incoming.project, incoming.name));

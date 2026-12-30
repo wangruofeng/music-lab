@@ -1,3 +1,5 @@
+import { carry } from "../transfer.js";
+import { fromForm } from "../../song/form-draft.js";
 import {
   toolbar,
   btn,
@@ -45,6 +47,8 @@ function structure(s, { type }) {
        )
  }
  <p data-id="intro"></p>
+ ${toolbar(btn("toSong", "带到作品编排"), edit ? btn("compareOrder", "听改动前的顺序") : "")}
+ ${note("按段落顺序、长度和速度创建可编辑副本。旋律与鼓组落到十六分网格，伴奏重新生成，省略第五轨点缀。确认后才会新建整曲。")}
  ${toolbar(player(), btn("start", "从头开始"), check("cycle", "循环当前段"), range("tempo", "BPM", 50, 180, 104))}
  <div class="sectionHeading"><strong data-id="position"></strong><span data-id="duration"></span></div>
  <div class="scrollBox arrangementBox"><div data-id="sequence"></div></div>
@@ -64,6 +68,27 @@ function structure(s, { type }) {
  }
  </div>${edit ? "" : note("示例为压缩篇幅的原创教学段落，实际作品的长度、顺序和乐器可以不同。")}`);
   let undo = [];
+  s.click("toSong", () =>
+    carry("11-7", { type: "form", song: fromForm(order, s.num("tempo")) }),
+  );
+  if (edit)
+    s.click("compareOrder", () => {
+      if (s.el("compareOrder").ariaPressed === "true") return s.pause();
+      const before = undo.at(-1);
+      if (!before) return;
+      const parts = formScore(before.order);
+      return phrase(
+        s,
+        parts.flatMap((p) =>
+          p.events.map((e) => ({ ...e, at: e.at + p.first * 4 })),
+        ),
+        {
+          key: "compareOrder",
+          bpm: before.tempo,
+          beats: parts.reduce((n, p) => n + p.bars * 4, 0),
+        },
+      );
+    });
   function draw() {
     s.pause();
     score = formScore(order);
@@ -88,7 +113,7 @@ function structure(s, { type }) {
       : forms[index][2];
     if (edit) {
       write("formOrder", order);
-      s.el("undo").disabled = !undo.length;
+      s.el("compareOrder").disabled = s.el("undo").disabled = !undo.length;
     }
     choose(Math.min(section, order.length - 1));
   }
@@ -170,7 +195,7 @@ function structure(s, { type }) {
   s.on("cycle", "change", () => jump(section));
   function remember() {
     if (edit) {
-      undo.push({ order: [...order], section });
+      undo.push({ order: [...order], section, tempo: s.num("tempo") });
       if (undo.length > 20) undo.shift();
     }
   }
@@ -202,7 +227,10 @@ function structure(s, { type }) {
     });
     s.click("undo", () => {
       if (!undo.length) return;
-      ({ order, section } = undo.pop());
+      const old = undo.pop();
+      ({ order, section } = old);
+      s.el("tempo").value = old.tempo;
+      paintRange(s.el("tempo"));
       draw();
     });
     for (const k of ["repeat", "add"])

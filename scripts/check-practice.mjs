@@ -1,7 +1,8 @@
+import { pitch } from "../src/studio/music.js";
 import assert from "node:assert/strict";
 import { drills, challenges } from "../src/practice/catalog.js";
 import { questions } from "../src/practice/questions.js";
-import { challengeKey } from "../src/practice/challenges.js";
+import { challengeKey, sketch } from "../src/practice/challenges.js";
 import { pathFor } from "../src/routes.js";
 export async function checkPractice({
   p,
@@ -52,8 +53,9 @@ export async function checkPractice({
       await set(key, { wrong: [q.id], attempts: 1, correct: 0 });
       await go("12-" + (i + 6));
       await click("review");
-      assert.equal(await p.locator(".notice:not([hidden])").count(),0);
-      if(["melody","bass"].includes(d.slug))assert.match(await id("answer").innerText(),/可选白键/);
+      assert.equal(await p.locator(".notice:not([hidden])").count(), 0);
+      if (["melody", "bass"].includes(d.slug))
+        assert.match(await id("answer").innerText(), /可选白键/);
       await click("submit");
       assert.match(await id("status").innerText(), /请先听/);
       if (d.slug === "mix") await sound(() => click("dry"));
@@ -165,20 +167,51 @@ export async function checkPractice({
           await click("confirmSound");
           await range("at" + (at === 5 ? 1 : 2), at);
         }
-      } else {
+      } else if (i === 2) {
         await select("chord2", "C");
         for (const k of [0, 1]) {
           await click("bar" + k);
           await p.click('.step[aria-label="E4 第 1 格"]');
         }
+      } else {
+        // 仅通过工作台控件把起始稿改成参考稿，检查每项都可以实际完成。
+        const a = sketch(i),
+          b = sketch(i, true);
+        if (a.bpm !== b.bpm) await range("tempo", b.bpm);
+        if (a.gate !== b.gate) await range("gate", b.gate);
+        for (let bar = 0; bar < 4; bar++) {
+          if (a.chords[bar] !== b.chords[bar])
+            await select("chord" + bar, b.chords[bar]);
+          const cells = [];
+          for (let k = 0; k < 16; k++) {
+            if (a.notes[bar][k] !== b.notes[bar][k])
+              cells.push([pitch(b.notes[bar][k] ?? a.notes[bar][k]), k]);
+            for (const [r, name] of ["底鼓", "军鼓", "踩镲"].entries()) {
+              if (a.drums[bar][r][k] !== b.drums[bar][r][k])
+                cells.push([name, k]);
+            }
+          }
+          if (!cells.length) continue;
+          await click("bar" + bar);
+          for (const [name, k] of cells)
+            await p.click(
+              '.step[aria-label="' + name + " 第 " + (k + 1) + ' 格"]',
+            );
+        }
+        // 配器题允许多种旋律答案，最后撤销必需的音色选择。
+        if (a.voice !== b.voice) await select("voice", b.voice);
+        assert.deepEqual(await load(challengeKey(i)), b);
       }
       await ready();
       assert.match(await id("taskResult").innerText(), /已满足/);
+      const completed = await load(challengeKey(i));
       await click("undo");
       await ready();
+      assert.notDeepEqual(await load(challengeKey(i)), completed);
       assert.doesNotMatch(await id("taskResult").innerText(), /已满足/);
       await click("redo");
       await ready();
+      assert.deepEqual(await load(challengeKey(i)), completed);
       assert.match(await id("taskResult").innerText(), /已满足/);
       await sound(() => click("listen"));
       await click("listen");
@@ -198,6 +231,19 @@ export async function checkPractice({
       await sound(() => click("listen"));
       await click("listen");
       assert.deepEqual(await load("studioDraft"), normal);
+      if (c.slug === "theme-variation") {
+        await p.locator("article a[href*='?challenge=']").first().click();
+        await click("pairSong");
+        await click("makePair");
+        await click("accept");
+        const song = await load("musicSongDraft");
+        assert.deepEqual(
+          song.sections.map((s) => s.name),
+          ["主题", "变奏"],
+        );
+        assert.deepEqual(song.sections[0].project.notes, sketch(i).notes);
+        assert.deepEqual(song.sections[1].project.notes, sketch(i, true).notes);
+      }
     });
   }
   await check("训练与挑战布局及键盘焦点", async () => {

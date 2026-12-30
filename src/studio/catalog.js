@@ -257,7 +257,7 @@ export const additions = {
       "forms",
     ],
     [
-      "编排一首歌",
+      "曲式拼排练习",
       "Arrange sections",
       "安排主题、推进、高潮和留白，拖动或用按钮调整顺序，听一次完整的编排。",
       "sections",

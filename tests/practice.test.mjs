@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { drills, challenges } from "../src/practice/catalog.js";
+import {
+  drills,
+  challenges,
+  challengeGroups,
+} from "../src/practice/catalog.js";
 import {
   questions,
   eventsFor,
@@ -9,6 +13,9 @@ import {
   singingResult,
 } from "../src/practice/questions.js";
 import {
+  report,
+  hints,
+  questions as reflections,
   evaluate,
   sketch,
   editorURL,
@@ -97,7 +104,7 @@ test("视唱只统计稳定段，能定位偏高、偏低、迟入和缺音", ()
     [false, false, false],
   );
 });
-test("三个挑战的起始稿、可拆听参考与推荐入口都有效", () => {
+test("全部挑战的起始稿、可拆听参考与推荐入口都有效", () => {
   for (const [i, c] of challenges.entries()) {
     assert.equal(pathFor("17-" + i), "/challenges/" + c.slug);
     assert.equal(editorURL(i), "/studio/sequencer?challenge=" + c.slug);
@@ -134,4 +141,52 @@ test("挑战核验忽略静音、无效版本和被编曲规则消去的声部",
   assert.ok(!evaluate(2, rain)[0][1]);
   rain.enabled[1] = false;
   assert.ok(!evaluate(2, rain)[1][1]);
+});
+
+test("七组挑战完整覆盖，独立草稿和参考稿不共享可变内容", () => {
+  const seen = new Set();
+  assert.equal(challengeGroups.length, 7);
+  assert.equal(challenges.length, 21);
+  for (const [group, ids] of challengeGroups) {
+    assert.equal(ids.length, 3);
+    for (const i of ids) {
+      const c = challenges[i];
+      assert.equal(c.group, group);
+      assert.ok(!seen.has(c.slug));
+      seen.add(c.slug);
+      const original = sketch(i, true),
+        before = structuredClone(original);
+      const copy = sketch(i, true);
+      copy.notes[0].fill(74);
+      copy.drums[0][0].fill(false);
+      assert.deepEqual(original, before);
+      assert.ok(reflections[i] && hints[i]);
+      assert.doesNotMatch(report(i, original), /undefined|null|NaN/);
+      const muted = {
+        ...original,
+        enabled: [false, false, false, false],
+        clips: original.clips?.map((c) => ({ ...c, mute: true })),
+      };
+      assert.ok(
+        evaluate(i, muted).some((r) => !r[1]),
+        c.name,
+      );
+    }
+  }
+});
+test("条件检查允许不同答案，识别提前进鼓、音符越界和改写原主题", () => {
+  const late = sketch(18, true);
+  late.drums[0][0][1] = true;
+  assert.ok(!evaluate(18, late)[0][1]);
+  const title = sketch(15, true);
+  title.bpm = 45;
+  assert.ok(!evaluate(15, title)[2][1]);
+  const pair = sketch(20, true);
+  pair.notes[2][8] = 71;
+  assert.ok(evaluate(20, pair).every((x) => x[1]));
+  pair.notes[0][1] = 67;
+  assert.ok(!evaluate(20, pair)[1][1]);
+  const question = sketch(3, true);
+  question.notes[1][8] = 72;
+  assert.ok(!evaluate(3, question)[1][1]);
 });

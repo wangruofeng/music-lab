@@ -42,7 +42,6 @@ button:disabled {
 .navBar,
 .sectionHeading,
 .more,
-.shortcuts,
 .tools {
   display: flex;
   align-items: center;
@@ -174,7 +173,7 @@ main {
 }
 .directory {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   text-align: left;
 }
@@ -220,13 +219,9 @@ main {
   margin-top: 20px;
 }
 .shortcut,
-.shortcuts,
 .more,
 .tools {
   flex-wrap: wrap;
-}
-.shortcuts {
-  margin: 20px 0;
 }
 .more {
   margin-top: 32px;
@@ -237,7 +232,6 @@ main {
   font-size: 14px;
 }
 .studyLink,
-.shortcuts a,
 .fileButton {
   padding: 6px 12px;
   background: #f2f4f3;
@@ -247,7 +241,6 @@ main {
   cursor: pointer;
 }
 .studyLink:hover,
-.shortcuts a:hover,
 .fileButton:hover {
   background: #e6ede9;
 }
@@ -618,9 +611,6 @@ article > .tools button[aria-pressed="true"] {
   }
   .tools,
   .more,
-  .shortcuts {
-    gap: 8px;
-  }
   .directory {
     gap: 18px 12px;
   }
@@ -2826,4 +2816,57 @@ button.exportPending .ui-icon {
       opacity: 1;
     }
   }
+}
+
+/* 场景配乐的四条轨道共享小节边界与播放位置。 */
+.cutRoll {
+  display: grid;
+  gap: 6px;
+  margin: 18px 0 10px;
+}
+.cutRoll > div {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  color: #267664;
+}
+.cutRoll > div:nth-child(2) { color: #536ab0; }
+.cutRoll > div:nth-child(3) { color: #994b2b; }
+.cutRoll > div:nth-child(4) { color: #845187; }
+.cutRoll small { color: inherit; }
+.cutLane {
+  position: relative;
+  background: repeating-linear-gradient(90deg, #e0e6e3 0 1px, white 1px 25%);
+  height: 31px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.cutLane i {
+  position: absolute;
+  border-radius: 2px;
+  min-width: 2px;
+  height: 3px;
+  background: currentColor;
+  opacity: .85;
+}
+.cutLane::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: var(--time);
+  width: 2px;
+  background: #24362d;
+}
+.voicings button { white-space: normal; height: auto; min-height: 40px; }
+@media (max-width: 560px) {
+  .elementLab .tools:has([data-id="board"]),
+  .elementLab .tools:has([data-id="template"]) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto auto;
+    gap: 8px;
+  }
+  .elementLab .tools:has([data-id="template"]) { grid-template-columns: minmax(0,1fr) auto; }
+  .elementLab .tools :is([data-id="new"],[data-id="delete"]) { padding-inline: 10px; }
+  .elementLab .field:has(:is([data-id="board"],[data-id="template"])) { min-width: 0; }
 }

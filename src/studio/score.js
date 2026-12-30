@@ -219,10 +219,12 @@ const programs = [
   0, 0, 4, 19, 21, 40, 41, 42, 43, 24, 29, 33, 24, 46, 73, 72, 71, 68, 65, 56,
   57, 60, 58, 0, 0, 0, 13, 112, 81, 0,
 ];
+Object.assign(programs, { 68: 110, 80: 107, 81: 105, 82: 73, 83: 111 });
 const steps = (str) => Array.from(str, (c) => parseInt(c, 16));
 export function arrangement({
   choices = [0, 0, 0, 0, 0],
   changes,
+  voicings,
   shift = 0,
   minor = false,
   melody = motif,
@@ -252,7 +254,9 @@ export function arrangement({
       });
     for (let bar = 0; bar < bars; bar++) {
       const start = bar * 4;
-      const chord = harmony[progression[bar % progression.length]];
+      const chord =
+        (r === 1 && voicings?.[bar]) ||
+        harmony[progression[bar % progression.length]];
       const base = chord[0] > 54 ? chord[0] - 24 : chord[0] - 12;
       const later = (j) =>
         j / 4 + (j % 4 === 2 ? (sid === 1 ? 0.155 : sid === 3 ? 0.085 : 0) : 0);

@@ -3,7 +3,7 @@ import { soundById } from "../../sounds/catalog.js";
 import { makeClip } from "../../sounds/clips.js";
 
 export const chordsFor = (piece) => piece.sections.flatMap((s) => s.chords);
-export const leadFor = (piece) =>
+export const leadFor = (piece) => piece.lead ??
   ({ film: 17, reed: 68, air: 14 })[piece.setting] ??
   styles[piece.style].instruments[0];
 const pitches = {

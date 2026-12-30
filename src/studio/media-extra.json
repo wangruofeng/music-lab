@@ -723,5 +723,65 @@
       "CC0"
     ],
     "label": "单音采样"
+  },
+  {
+    "photo": [
+      "https://www.metmuseum.org/art/collection/search/500623",
+      "Public Domain · Open Access",
+      "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "The Metropolitan Museum of Art · The Crosby Brown Collection of Musical Instruments, 1889"
+    ],
+    "sound": [
+      "https://github.com/wangruofeng/music-lab/blob/main/scripts/render-timbres.mjs",
+      "Music Lab · 程序合成",
+      "MIT"
+    ],
+    "label": "合成音色示范 · 非实录",
+    "synthetic": true
+  },
+  {
+    "photo": [
+      "https://www.metmuseum.org/art/collection/search/500625",
+      "Public Domain · Open Access",
+      "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "The Metropolitan Museum of Art · The Crosby Brown Collection of Musical Instruments, 1889"
+    ],
+    "sound": [
+      "https://github.com/wangruofeng/music-lab/blob/main/scripts/render-timbres.mjs",
+      "Music Lab · 程序合成",
+      "MIT"
+    ],
+    "label": "合成音色示范 · 非实录",
+    "synthetic": true
+  },
+  {
+    "photo": [
+      "https://www.metmuseum.org/art/collection/search/500634",
+      "Public Domain · Open Access",
+      "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "The Metropolitan Museum of Art · The Crosby Brown Collection of Musical Instruments, 1889"
+    ],
+    "sound": [
+      "https://github.com/wangruofeng/music-lab/blob/main/scripts/render-timbres.mjs",
+      "Music Lab · 程序合成",
+      "MIT"
+    ],
+    "label": "合成音色示范 · 非实录",
+    "synthetic": true
+  },
+  {
+    "photo": [
+      "https://www.metmuseum.org/art/collection/search/500597",
+      "Public Domain · Open Access",
+      "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "The Metropolitan Museum of Art · The Crosby Brown Collection of Musical Instruments, 1889"
+    ],
+    "sound": [
+      "https://github.com/wangruofeng/music-lab/blob/main/scripts/render-timbres.mjs",
+      "Music Lab · 程序合成",
+      "MIT"
+    ],
+    "label": "合成音色示范 · 非实录",
+    "synthetic": true
   }
 ]

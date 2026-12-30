@@ -1,4 +1,5 @@
-import {elementById} from "./elements/catalog.js";
+import { assets } from "./studio/credits.js";
+import { elementById } from "./elements/catalog.js";
 import { pathFor } from "./routes.js";
 import { art, colors } from "./art.js";
 import { byId, groups } from "./data.js";
@@ -7,7 +8,8 @@ import { icon, btn, note } from "./studio/ui.js";
 import { sceneById } from "./sounds/collections.js";
 import { soundIcon, soundById } from "./sounds/catalog.js";
 import { previewButton, previewUrl } from "./studio/card-audio.js";
-import { highlight, keywords, searchCatalog } from "./search.js";
+import { policy } from "./sounds/rights.js";
+import { alternatives, highlight, keywords, searchCatalog } from "./search.js";
 import "./search.css";
 
 const ideas = [
@@ -16,20 +18,79 @@ const ideas = [
   ["拉丁", 16],
   ["摇滚", 47],
 ];
-const scopes = ["全部", "乐器", "声音", "案例", "曲风", "工具", "元素", "其他"];
-const scopeOf = ({ g, id }) => elementById.has(id)?"元素":sceneById.has(id) ? "案例" : soundById.has(id) ? "声音" : ({ 2: "乐器", 5: "曲风", 6: "工具" })[g] || "其他";
+const scopes = [
+  "全部",
+  "入口",
+  "学习",
+  "创作",
+  "练习",
+  "乐器",
+  "声音",
+  "案例",
+  "曲风",
+  "工具",
+  "元素",
+];
+function scopeOf({ g, id, page }) {
+  if (page) return "入口";
+  if (elementById.has(id)) return "元素";
+  if (sceneById.has(id)) return "案例";
+  if (soundById.has(id)) return "声音";
+  return (
+    {
+      2: "乐器",
+      5: "曲风",
+      6: "工具",
+      11: "创作",
+      12: "练习",
+      15: "创作",
+      16: "案例",
+      17: "练习",
+    }[g] ?? "学习"
+  );
+}
+
+const musicMarks = {
+  page: "M4 6h16M4 12h16M4 18h10",
+  beat: "M4 10v4m4-8v12m4-9v6m4-9v12m4-8v4",
+  chords: "M4 8h9M4 12h9M4 16h9M17 6h3m-3 4h3m-3 4h3",
+  motif: "M3 16h4m1-5h4m1-4h4m0 6h4",
+  bass: "M3 12c3-11 6-11 9 0s6 11 9 0",
+  comp: "M3 16h5m-1-5h5m-1-4h5m0 9h5",
+  fill: "M4 11v2m5-4v6m4-7v8m4-10v12m3-13v14",
+  arrange: "M4 7h6m4 0h6M8 12h12M4 17h11",
+  turn: "M3 7c10 0 8 10 18 10M3 17c10 0 8-10 18-10",
+};
+
+function musicMark(family) {
+  const path = musicMarks[family] ?? "M3 12h3l3-7 5 14 3-7h4";
+  return `<svg class="musicMark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+}
 
 function result({ item, detail }, words) {
   const { id, name, en, g, i } = item;
-  const preview = previewUrl(item);
+  const preview = elementById.has(id) || previewUrl(item);
   const sound = soundById.has(id);
-  const scene=sceneById.has(id);
-  const element=elementById.has(id);
-  const group = element?item.category:scene ? "灵感案例" : sound ? "声音图鉴" : groups[g];
-  const sub = detail === group ? en : detail || en;
+  const scene = sceneById.has(id);
+  const element = elementById.has(id);
+  const group = item.page
+    ? "入口"
+    : element
+      ? item.category
+      : scene
+        ? "灵感案例"
+        : sound
+          ? "声音图鉴"
+          : groups[g];
+  const sub =
+    (sound
+      ? policy(item.source).usage + " · "
+      : g === 2 && assets[i].synthetic
+        ? "合成示范 · "
+        : "") + (detail === group ? en : detail || en);
   return `<div class="searchRow">
-    <a href="${pathFor(id)}">
-      <span class="searchArt" style="--bg:${element || scene || sound ? "#f3f6f4" : colors[(i + g) % colors.length]}">${element || scene ? icon("grid") : sound ? soundIcon(item.category) : art(item)}</span>
+    <a href="${item.href ?? pathFor(id)}">
+      <span class="searchArt" style="--bg:${item.page || element || scene || sound ? "#f3f6f4" : colors[(i + g) % colors.length]}">${item.page ? musicMark("page") : element || scene ? musicMark(elementById.get(id)?.family) : sound ? soundIcon(item.category) : art(item)}</span>
       <span class="searchText">
         <strong>${highlight(name, words)}${done.has(id) ? icon("check") + '<span class="sr">已学完</span>' : ""}</strong>
         <small>${highlight(sub, words)}</small>
@@ -123,7 +184,7 @@ export function siteSearch({ pause, stopCard, closeMenu }) {
       results.innerHTML = `<div class="searchEmpty">${icon("search")}
         <strong>没有找到相关内容</strong>
         <p>换个短一点的词，或试试英文名。</p>
-        <div>${["钢琴", "和弦", "混音", "节拍器"]
+        <div>${alternatives(query)
           .map((q) => `<button type="button" data-query="${q}">${q}</button>`)
           .join("")}</div>
       </div>`;
@@ -187,7 +248,11 @@ export function siteSearch({ pause, stopCard, closeMenu }) {
     dialog.showModal();
     search(previous?.scope);
     if (previous) {
-      select(links.findIndex((link) => link.pathname === previous.path));
+      select(
+        links.findIndex(
+          (link) => link.pathname + link.search === previous.path,
+        ),
+      );
       body.scrollTop = previous.top;
       filters
         .querySelector('[aria-pressed="true"]')

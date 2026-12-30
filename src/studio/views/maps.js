@@ -1,3 +1,5 @@
+import { sceneProject, treatments, versionLabels } from "../scene-studies.js";
+import { projectScore } from "../project.js";
 import { inGroup } from "../../data.js";
 import { genres } from "../../genres.js";
 import { historyEdges } from "../relationships.js";
@@ -12,7 +14,7 @@ import {
   link,
   toggle,
 } from "../ui.js";
-import { trackUrl, playFile } from "../audio.js";
+import { trackUrl, playFile, phrase } from "../audio.js";
 import { studyLink, recent } from "../shelf.js";
 import { carry } from "../transfer.js";
 
@@ -27,6 +29,8 @@ const regionCoords = {
   巴西: [-47, -17],
   加勒比地区: [-65, 14],
   尼日利亚: [8, 9],
+  加纳: [-2, 7],
+  刚果地区: [16, -4],
   拉普拉塔河流域: [-57, -35],
   多米尼加: [-71, 19],
   哥伦比亚: [-74, 5],
@@ -460,6 +464,10 @@ export const scenes = [
     10,
     "用合成器音色或迪斯科弦乐建立年代感，在副段换一组配器。",
   ],
+  ["街头舞步", 80, 81, "让吉他空隙对着脚步，比较两种律动的密度。"],
+  ["手艺访谈", 45, 78, "开头给工具特写配一个短句，随后让给讲述者。"],
+  ["集市漫游", 82, 83, "跟着手风琴切换摊位，镜头切点对齐鼓声。"],
+  ["节庆开场", 34, 38, "留意主奏和人群声交接的时机，避免整段都挤在高音区。"],
 ];
 function sceneGuide(s) {
   s.html(
@@ -469,9 +477,79 @@ function sceneGuide(s) {
         "画面",
         scenes.map((x) => x[0]),
       ),
-    )}<div data-id="sceneInfo"></div><div data-id="collection"></div>${toolbar(btn("send", "为这一版写提示词"))}</div>`,
+    )}<h3>同一画面，换一个条件</h3>
+    <p data-id="brief"></p>
+    ${toolbar(toggle("cutA", "A"), toggle("cutB", "B"), btn("editCut", "带到工作台"))}
+    <div data-id="cutRoll" class="cutRoll"></div>
+    <p class="explain" data-id="cutInfo"></p></div>
+    <div class="pane"><h3>两种曲风参考</h3><div data-id="sceneInfo"></div><div data-id="collection"></div>${toolbar(btn("send", "为这一版写提示词"))}</div>`,
+  );
+  let alt = false;
+  function showCut() {
+    const i = s.num("scene"),
+      [, , key, hint] = treatments[i];
+    const p = sceneProject(i, alt);
+    s.el("brief").textContent = hint;
+    ["cutA", "cutB"].forEach((keyId, k) => {
+      const b = s.el(keyId);
+      b.textContent = (k ? "B · " : "A · ") + versionLabels[key][k];
+      b.ariaPressed = String(Boolean(k) === alt);
+    });
+    s.el("cutInfo").textContent =
+      (alt ? "B" : "A") +
+      " 版 · " +
+      inGroup(2)[p.voice].name +
+      " · " +
+      p.bpm +
+      " BPM · 四小节 " +
+      (960 / p.bpm).toFixed(1) +
+      " 秒";
+    const parts = projectScore(p);
+    const roll = s.el("cutRoll");
+    roll.style.setProperty("--time", "0%");
+    roll.innerHTML = parts
+      .map(
+        (part, k) =>
+          `<div><small>${part.name}</small><div class="cutLane">${p.enabled[k] ? part.events.map((e) => `<i style="left:${e.at * 6.25}%;width:${Math.min(16 - e.at, e.len) * 6.25}%;top:${e.n == null ? 45 : Math.min(82, Math.max(4, 48 - ((e.n - 60) % 12) * 3))}%"></i>`).join("") : ""}</div></div>`,
+      )
+      .join("");
+    return { p, parts };
+  }
+  for (const key of ["cutA", "cutB"])
+    s.click(key, () => {
+      const stop = s.el(key).querySelector('[data-icon="stop"]');
+      s.pause();
+      if (stop) {
+        showCut();
+        return;
+      }
+      alt = key === "cutB";
+      const { p, parts } = showCut();
+      return phrase(
+        s,
+        parts.flatMap((part, i) => (p.enabled[i] ? part.events : [])),
+        {
+          key,
+          bpm: p.bpm,
+          beats: 16,
+          onBeat: (t) =>
+            s.el("cutRoll").style.setProperty("--time", t * 6.25 + "%"),
+          onEnd: () => showCut(),
+        },
+      );
+    });
+  s.click("editCut", () =>
+    carry("11-1", {
+      type: "project",
+      name: scenes[s.num("scene")][0] + (alt ? " · B" : " · A"),
+      summary: "载入当前四小节配乐方案",
+      project: sceneProject(s.num("scene"), alt),
+    }),
   );
   function update() {
+    s.pause();
+    alt = false;
+    showCut();
     const [, a, b, idea] = scenes[s.num("scene")];
     s.el("sceneInfo").innerHTML =
       `<p>${idea}</p>${[a, b].map((id) => `<p><strong>${list[id].name}</strong>　${genres[id].mood} · ${genres[id].instruments} · ${genres[id].bpm}${/\d/.test(genres[id].bpm) ? " BPM" : ""}</p>`).join("")}`;

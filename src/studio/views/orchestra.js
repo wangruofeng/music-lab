@@ -1,4 +1,6 @@
+import { assets } from "../credits.js";
 import { pathFor } from "../../routes.js";
+import { pieces } from "../dissection/pieces.js";
 import { inGroup } from "../../data.js";
 import { instrumentGroups, familyOf, compass } from "../instruments.js";
 import { pitch } from "../music.js";
@@ -28,12 +30,15 @@ export function instrumentMeta(page, item) {
     range = compass[i];
   const other = instrumentGroups
     .find(([, ids]) => ids.includes(i))[1]
-    .filter((n) => n !== i);
+    .filter((n) => n !== i)
+    .sort((a, b) => (i >= 80 ? Number(b >= 80) - Number(a >= 80) : 0));
+  const demo = pieces.findIndex((p) => p.lead === i);
   const origin = page.querySelector("#lab");
   origin.insertAdjacentHTML(
     "afterend",
     `<dl class="facts"><dt>乐器家族</dt><dd>${familyOf(i)}</dd>
- ${range ? `<dt>音域示意</dt><dd>${pitch(range[0])} – ${pitch(range[1])}（实音，依型号和奏法而异）</dd>` : ""}
+ ${demo >= 0 ? `<dt>独听主奏</dt><dd>${studyLink("16-" + demo)}</dd>` : ""}
+ ${range ? `<dt>音域示意</dt><dd>${pitch(range[0])} – ${pitch(range[1])}（${assets[i].synthetic ? "合成示范的建议试奏区间" : "实音，依型号和奏法而异"}）</dd>` : ""}
  ${
    other.length
      ? `<dt>同组试听</dt><dd>${other
