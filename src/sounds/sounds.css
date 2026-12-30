@@ -17,6 +17,14 @@
   font-size: 30px;
   margin: 0;
 }
+.soundHeading [data-export] {
+  margin-left: auto;
+}
+@media (max-width: 740px), (hover: none) and (pointer: coarse) {
+  .soundHeading [data-export] {
+    display: none;
+  }
+}
 .soundHeading button {
   background: var(--leaf);
   border-color: var(--leaf);
@@ -777,4 +785,70 @@
   .soundLibrary .soundActions {
     gap: 4px;
   }
+}
+.videoSelection {
+  width: min(880px, 92vw);
+  padding: 26px;
+  border: 0;
+  border-radius: 18px;
+  color: var(--ink);
+}
+.videoSelection::backdrop {
+  background: #10261f66;
+}
+.videoSelection h2 {
+  margin: 0 0 20px;
+  font-size: 22px;
+}
+.videoOptions {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 24px;
+}
+.videoOptions section {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.videoChoices {
+  max-height: min(320px, 45vh);
+  overflow: auto;
+}
+.videoOptions label,
+.videoSelection footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.videoOptions label {
+  padding: 12px;
+  cursor: pointer;
+}
+.videoOptions section > label,
+.videoOptions label:hover {
+  background: var(--mist);
+}
+.videoOptions input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--leaf);
+}
+.videoOptions canvas {
+  width: 100%;
+  border-radius: 12px;
+}
+.videoOptions small {
+  margin-left: auto;
+  color: var(--sub);
+}
+.videoSelection footer {
+  margin-top: 22px;
+}
+.videoSelection footer span {
+  margin-right: auto;
+}
+.videoSelection footer button:last-child {
+  background: var(--leaf);
+  color: white;
 }

@@ -13,10 +13,11 @@ import { pathFor } from "../routes.js";
 import { keywords, searchSounds } from "../search.js";
 import { selectControl, escapeHtml as esc } from "../select-control.js";
 import { previewButton } from "../studio/card-audio.js";
-import { icon, time } from "../studio/ui.js";
+import { icon, time, saveFile } from "../studio/ui.js";
 import { categories } from "./categories.js";
 import { sounds, sources, soundIcon, canUse, soundById } from "./catalog.js";
 import { favorites, listened, toggleFavorite } from "./shelf.js";
+import { selectSounds } from "./video-selection.js";
 import "./sounds.css";
 
 function favorite(s) {
@@ -174,7 +175,7 @@ function browse(page, stop) {
       filters[k],
     );
   page.innerHTML = `<div class="soundLibrary">
-   <div class="soundHeading"><h1>声音图鉴</h1><a class="studyLink compareLink" href="${pathFor("collections")}">灵感案例</a><a class="studyLink" href="${pathFor("sound-compare")}">声音对比</a><button data-random><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>随机试听</button></div>
+   <div class="soundHeading"><h1>声音图鉴</h1><a class="studyLink compareLink" href="${pathFor("collections")}">灵感案例</a><a class="studyLink" href="${pathFor("sound-compare")}">声音对比</a><button data-export hidden title="仅导出当前列表中可创作的声音">${icon("download")}导出演示视频</button><button data-random><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>随机试听</button></div>
    <div class="soundTabs">${sortTabs.map(([key, title]) => `<button data-tab="${key}">${title}</button>`).join("")}<button data-topics aria-controls="sound-topics" aria-expanded="false">${icon("grid")} 灵感专题</button></div>
    <div class="topicShelf" id="sound-topics" hidden>
     <div class="topicChoices">${topics.map((t) => `<button data-topic="${t.slug}">${t.name}</button>`).join("")}</div>
@@ -242,6 +243,32 @@ function browse(page, stop) {
       );
     topicToggle.innerHTML = icon("grid") + " " + (topic?.name ?? "灵感专题");
   }
+  const video = page.querySelector("[data-export]");
+  const exportable = (rows) => rows.filter((s) => canUse(s, "export"));
+  let exporting = false;
+  video.onclick = () => {
+    stop();
+    selectSounds(page, exportable(matching(state)), exportVideo);
+  };
+  async function exportVideo(rows, cover) {
+    const label = video.innerHTML;
+    exporting = video.disabled = true;
+    video.textContent = "准备导出…";
+    try {
+      const { renderVideo } = await import("./video.js");
+      const file = await renderVideo(rows, cover, (percent) => {
+        video.textContent = "导出中 " + percent + "%";
+      });
+      saveFile("Music-Lab-" + rows.length + ".mp4", file, "video/mp4");
+    } catch (error) {
+      console.error(error);
+      alert("视频导出失败，请使用支持 H.264 和 AAC 编码的新版 Chrome 重试。");
+    } finally {
+      exporting = false;
+      video.innerHTML = label;
+      video.disabled = !exportable(matching(state)).length;
+    }
+  }
   function draw() {
     stop();
     const rows = matching(state);
@@ -263,6 +290,8 @@ function browse(page, stop) {
     const filtered = Object.entries(state).some(([k, v]) => k !== "tab" && v);
     page.querySelector("[data-clear]").hidden = !filtered;
     page.querySelector("[role=status]").textContent = rows.length + " 条声音";
+    video.hidden = state.tab !== "saved";
+    video.disabled = exporting || video.hidden || !exportable(rows).length;
     random.disabled = !rows.length;
     const extra = ["texture", "space", "form", "length"]
       .map((k) =>
