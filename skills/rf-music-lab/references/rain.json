@@ -1,0 +1,10 @@
+{
+  "title": "雨夜片头",
+  "duration": 12,
+  "rate": 48000,
+  "tracks": [
+    {"role":"车内雨声","id":"sound:windshield-rain","at":0,"length":12,"loop":true,"db":-8,"fadeIn":0.4,"fadeOut":1.2},
+    {"role":"电钢琴与节奏","elements":["element:chords-evening-cycle","element:beat-back-seat"],"at":1.5,"bpm":96,"tone":2,"db":-7,"fadeIn":0.2,"fadeOut":0.5},
+    {"role":"标题落点","id":"sound:soft-notice","at":7.2,"sync":"onset","db":-5}
+  ]
+}

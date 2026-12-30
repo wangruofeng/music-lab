@@ -1,5 +1,13 @@
 # Music Lab 项目指引
 
+## 在音频和视频项目里使用 Music Lab
+
+[rf-music-lab](./skills/rf-music-lab/SKILL.md) 随本仓库维护。需要找创作参考、选择可用声音、为镜头制作动作音、节奏、和声或分轨时可以直接调用。示例请求为「用 $rf-music-lab 给 8 秒录屏做开面板与保存成功的两个声音，分别落在 0.6 秒和 5.2 秒，保留分轨和署名」。
+
+技能源文件在本仓库的 `skills/rf-music-lab/`，`~/.agents/skills/rf-music-lab` 通过软链接指向此目录。换机时保留完整仓库并按[使用与维护指南](./docs/音乐素材技能使用与维护.md)安装。使用 Node.js 22.12+，渲染另需项目 Playwright 和本机 Chrome。用 `node "$HOME/.agents/skills/rf-music-lab/scripts/music.mjs" info` 核对工作树和素材范围。
+
+改动声音档案或发布音频后，在仓库根目录运行 `npm run index:sounds` 和 `npm run check:assets`。调整技能、素材或创作流程时运行 `npm test`，涉及渲染另跑 `node scripts/check-music-skill.mjs`。在调用方的工作目录输出，仓库内的临时素材包放入已忽略的 `audio-work/`。
+
 ## 录制功能演示与宣传片
 
 从本仓库根目录按 [README](README.md#本地运行) 启动网站。声音图鉴默认在 <http://127.0.0.1:5186/sounds>，端口以启动日志为准。使用独立浏览器会话录制，保留试听原声，旁白在试听和声音示范期间暂停。

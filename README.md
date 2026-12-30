@@ -180,6 +180,21 @@
 - 本地作品分析给出波形、电平、频段能量和估算拍速，可以写时间点笔记，也可以按声音特征查找 3 段相近的站内示例。结果只适合听感对照，拍速可能出现一倍或半倍误差。
 - 提示词在本机按选项生成，可以带入场景、曲风组合、选中的制作词组和分析结果中的参考配器。手改文本自动保存在本机。无需账号、模型密钥或远程推理服务。
 
+## 给音频和视频项目找素材
+
+安装 [rf-music-lab](./skills/rf-music-lab/SKILL.md) 后，可在其他项目里直接请求「用 `$rf-music-lab` 找三种适合雨夜独白的声音，说明怎么搭配，再做 12 秒片头，保留环境声、和声与提示音分轨」。技能每次查询本地工作树，沿用网站的素材版本和使用范围。
+
+也可以在本仓库运行以下命令。检索显示参考信息和试听链接，`--usable` 只保留可制作项。输出目录需为新目录。
+
+```bash
+CLI=skills/rf-music-lab/scripts/music.mjs
+node "$CLI" find 雨声 --type sound --usable --limit 3
+node "$CLI" export sound:soft-notice sound:cloth-swish --out audio-work/picks
+node "$CLI" render skills/rf-music-lab/references/rain.json --out audio-work/rain-01
+```
+
+渲染包包含整段 WAV、独立分轨、返修计划、剪辑时间点和署名。音乐元素另有 MIDI 与四小节工程。单独使用一条分轨时，按它的入场时间放置，保留对应来源。参阅[技能使用与维护指南](./docs/音乐素材技能使用与维护.md)和[时间线参数](./skills/rf-music-lab/references/production.md)。
+
 ## 本地运行
 
 使用 Node.js 20.19+（20.x）或 22.12 及以上版本，在项目根目录运行以下命令。
@@ -237,6 +252,7 @@ Cloudflare Workers Builds 已连接 GitHub 仓库 `wangruofeng/music-lab`。推�
 | [src/studio/dissection/](./src/studio/dissection/)、[拆听界面](./src/studio/views/dissection.js) | 教学曲谱、段落与五声部渲染 |
 | [src/sounds/](./src/sounds/)、[src/elements/](./src/elements/) | 声音与许可、场景、音乐元素、灵感板 |
 | [src/practice/](./src/practice/)、[src/capture/](./src/capture/) | 题库与评分、录音分析、MIDI 和本机原件 |
+| [skills/rf-music-lab/](./skills/rf-music-lab/) | 跨项目查询、素材导出、时间线渲染与分轨交接 |
 | [src/space/](./src/space/) | 目标路径、个人记录、备份预览与冲突合并 |
 | [src/song/](./src/song/)、[src/studio/views/arranger.js](./src/studio/views/arranger.js) | 整曲时间线、版本管理、分段渲染与导出 |
 | [src/studio/score.js](./src/studio/score.js)、[src/studio/forms.js](./src/studio/forms.js) | 四小节主题、配器和段落编排 |

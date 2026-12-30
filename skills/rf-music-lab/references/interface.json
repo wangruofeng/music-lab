@@ -1,0 +1,9 @@
+{
+  "title": "产品录屏动作音",
+  "duration": 8,
+  "rate": 48000,
+  "tracks": [
+    {"role":"面板展开","id":"sound:cloth-swish","at":0.6,"sync":"onset","db":-9},
+    {"role":"保存成功","id":"sound:soft-notice","at":5.2,"sync":"onset","db":-7}
+  ]
+}
