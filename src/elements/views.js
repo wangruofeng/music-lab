@@ -206,6 +206,7 @@ function browse(s) {
     return phrase(s, events, {
       bpm: e.bpm,
       key: e.slug,
+      stopLabel: "",
       beats: span,
       onEnd: () => {
         if (
