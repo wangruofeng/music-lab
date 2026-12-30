@@ -1,4 +1,5 @@
-import {addPin,pin} from "../elements/boards.js";
+import { batches, quickButton, quickPin } from "../studio/browse.js";
+import { addPin, pin } from "../elements/boards.js";
 import { topics, topicBySlug } from "./topics.js";
 import { makeClip } from "./clips.js";
 import { carry } from "../studio/transfer.js";
@@ -12,7 +13,7 @@ import { pathFor } from "../routes.js";
 import { keywords, searchSounds } from "../search.js";
 import { selectControl, escapeHtml as esc } from "../select-control.js";
 import { previewButton } from "../studio/card-audio.js";
-import { icon, time, pick } from "../studio/ui.js";
+import { icon, time } from "../studio/ui.js";
 import { categories } from "./categories.js";
 import { sounds, sources, soundIcon, canUse, soundById } from "./catalog.js";
 import { favorites, listened, toggleFavorite } from "./shelf.js";
@@ -31,7 +32,7 @@ function row(s, detail = false, defer = false) {
     ${waveform(s, waves[s.slug], s.name, defer)}
     <span class="soundTime">${length < 1 ? length.toFixed(2) + "s" : time(Math.round(length))}</span>
     ${detail ? "" : `<div class="soundType">${soundIcon(s.category)}${name}</div><div class="soundTags">${s.mood} · ${s.form}<small>${s.use}</small></div>`}
-    <div class="soundActions"><button data-loop aria-label="循环${s.name}" title="循环试听" aria-pressed="false">${icon("repeat")}</button>${favorite(s)}</div>
+    <div class="soundActions"><button data-loop aria-label="循环${s.name}" title="循环试听" aria-pressed="false">${icon("repeat")}</button>${favorite(s)}${detail ? "" : quickButton(s)}</div>
   </div>`;
 }
 const sortTabs = [
@@ -143,7 +144,7 @@ function topicGuide(topic) {
 
 function browse(page, stop) {
   let state = query();
-  // 只在波形接近可视区时生成 SVG。整张列表仍可被查找、键盘和历史滚动定位。
+  // 只在波形接近可视区时生成 SVG。搜索与筛选仍覆盖完整目录。
   const observer =
     typeof IntersectionObserver !== "undefined"
       ? new IntersectionObserver(
@@ -179,7 +180,7 @@ function browse(page, stop) {
     <div class="topicChoices">${topics.map((t) => `<button data-topic="${t.slug}">${t.name}</button>`).join("")}</div>
     <div class="topicGuide"></div>
    </div>
-   <div class="soundCategories">${Object.entries(categories)
+   <div class="soundControls"><div class="soundCategories">${Object.entries(categories)
      .map(
        ([key, c]) =>
          `<button data-category="${key}" style="--tone:${c.color}">${soundIcon(key)}${c.name}</button>`,
@@ -187,15 +188,42 @@ function browse(page, stop) {
      .join("")}</div>
    <div class="soundFilters">
     <label>${icon("search")}<input aria-label="搜索声音" type="search" maxlength="100" placeholder="搜索声音、场景、质感…" value="${esc(state.q)}"></label>
-    ${select("access", access, "使用范围")}${filter("kind")}${filter("mood")}${filter("use")}
+    ${select("access", access, "使用范围")}${filter("use")}<button data-filters aria-expanded="false">筛选</button>${filter("kind")}${filter("mood")}
     <details class="soundMore"${state.form || state.texture || state.space || state.length ? " open" : ""}>
       <summary>更多筛选<span></span></summary>
       <div>${filter("texture")}${filter("space")}${filter("form")}${select("length", lengths, "时长")}</div>
     </details>
    </div>
-   <div class="soundSummary"><span role="status"></span><small>点名称看用法，点波形试听</small><button data-clear>清除筛选</button></div>
-   <div class="soundResults"></div></div>`;
+   </div><div class="soundSummary"><span role="status"></span><button data-chain aria-pressed="false">连续试听</button><small>点名称看用法，点波形试听</small><button data-clear>清除筛选</button></div>
+   <div class="pinStatus" role="status"></div><div class="soundResults"></div></div>`;
   const list = page.querySelector(".soundResults");
+  const batch = batches(
+    list,
+    (item, i) => row(item, false, !!observer && i >= 12),
+    () => {
+      if (observer)
+        list
+          .querySelectorAll("[data-bars]")
+          .forEach((node) => observer.observe(node));
+    },
+  );
+  const chain = page.querySelector("[data-chain]");
+  const filtersButton = page.querySelector("[data-filters]");
+  function showFilters(open) {
+    filtersButton.ariaExpanded = String(open);
+    page.querySelector(".soundLibrary").classList.toggle("filtersOpen", open);
+    history.replaceState({ ...history.state, filtersOpen: open }, "");
+  }
+  showFilters(!!history.state?.filtersOpen);
+  list.addEventListener("preview-ended", (e) => {
+    if (chain.ariaPressed !== "true") return;
+    const index = [...list.children].indexOf(e.target.closest(".soundRow"));
+    const next = batch.at(index + 1);
+    if (next) {
+      next.click();
+      next.scrollIntoView({ block: "nearest" });
+    }
+  });
   const input = page.querySelector("input");
   const random = page.querySelector("[data-random]");
   const topicToggle = page.querySelector("[data-topics]");
@@ -219,7 +247,8 @@ function browse(page, stop) {
     const rows = matching(state);
     drawTopic();
     const params = new URLSearchParams();
-    if (new URLSearchParams(location.search).get("goal") === "5") params.set("goal", "5");
+    if (new URLSearchParams(location.search).get("goal") === "5")
+      params.set("goal", "5");
     for (const [k, v] of Object.entries(state))
       if (v && !(k === "tab" && v === "all")) params.set(k, v);
     history.replaceState(
@@ -247,13 +276,15 @@ function browse(page, stop) {
       ? " · " + extra.join("、")
       : " · 质感、空间、形态、时长";
     observer?.disconnect();
-    list.innerHTML = rows.length
-      ? rows.map((s, i) => row(s, false, !!observer && i >= 12)).join("")
-      : `<p>${filtered ? "没找到匹配的声音，试试减少筛选条件。" : state.tab === "saved" ? "还没有收藏，点声音右侧的书签即可收藏。" : "试听后，最近听过的声音会出现在这里。"}</p><button data-all>浏览全部声音</button>`;
-    if (observer)
-      list
-        .querySelectorAll("[data-bars]")
-        .forEach((node) => observer.observe(node));
+    const count = Object.keys(state).filter(
+      (k) => !["q", "tab", "access", "topic", "use"].includes(k) && state[k],
+    ).length;
+    filtersButton.textContent = "筛选" + (count ? " · " + count : "");
+    page.querySelector(".pinStatus").textContent = "";
+    batch.reset(
+      rows,
+      `<p>${filtered ? "没找到匹配的声音，试试减少筛选条件。" : state.tab === "saved" ? "还没有收藏，点声音右侧的书签即可收藏。" : "试听后，最近听过的声音会出现在这里。"}</p><button data-all>浏览全部声音</button>`,
+    );
   }
   function reset(tab) {
     expanded = false;
@@ -282,6 +313,20 @@ function browse(page, stop) {
     const button = e.target.closest("button");
     if (!button) return;
     const { tab, category, save, topic } = button.dataset;
+    if (button.dataset.quick)
+      return quickPin(button, page.querySelector(".pinStatus"));
+    if (button === filtersButton)
+      return showFilters(button.ariaExpanded !== "true");
+    if (button === chain) {
+      const on = chain.ariaPressed !== "true";
+      if (on)
+        list
+          .querySelectorAll("[data-loop][aria-pressed=true]")
+          .forEach((b) => b.click());
+      chain.ariaPressed = String(on);
+      return;
+    }
+    if (button.hasAttribute("data-loop")) chain.ariaPressed = "false";
     if (button === topicToggle) {
       expanded = !expanded;
       drawTopic();
@@ -307,16 +352,20 @@ function browse(page, stop) {
     if (button.hasAttribute("data-all")) reset("all");
     if (save && state.tab === "saved" && !favorites.has(save)) draw();
     if (button === random) {
-      const buttons = [...list.querySelectorAll("[data-preview]")];
-      const next =
-        pick(buttons.filter((b) => b.ariaPressed !== "true")) || buttons[0];
+      const current = list
+        .querySelector("[data-preview][aria-pressed=true]")
+        ?.closest(".soundRow");
+      const skip = [...list.children].indexOf(current);
+      let i = Math.floor(Math.random() * (batch.length - (skip >= 0 ? 1 : 0)));
+      if (batch.length > 1 && skip >= 0 && i >= skip) i++;
+      const next = batch.at(i);
       stop();
       next.click();
       next.scrollIntoView({ block: "nearest" });
     }
   };
   draw();
-  return () => observer?.disconnect();
+  return { batch, close: () => observer?.disconnect() };
 }
 function recommendations(s) {
   const { similar, pairings } = suggestions(s);
@@ -352,7 +401,8 @@ function detail(page, s) {
    ${recommendations(s)}
    <footer><a rel="prev" href="${pathFor(prev.id)}">${icon("back")} ${prev.name}</a><a rel="next" href="${pathFor(next.id)}">${next.name} ${icon("next")}</a></footer>
   </div>`;
-  page.querySelector("[data-pin]").onclick=e=>addPin(pin(s.id),e.currentTarget);
+  page.querySelector("[data-pin]").onclick = (e) =>
+    addPin(pin(s.id), e.currentTarget);
   bindMaterial(page, s);
 }
 export function renderSounds(page, sound, stop) {
@@ -369,7 +419,7 @@ export function renderSounds(page, sound, stop) {
     },
     true,
   );
-  const dispose = sound ? detail(page, sound) : browse(page, stop);
+  const view = sound ? detail(page, sound) : browse(page, stop);
   function shortcut(e) {
     if (
       e.defaultPrevented ||
@@ -388,26 +438,28 @@ export function renderSounds(page, sound, stop) {
     e.preventDefault();
     if (sound)
       return page.querySelector(step < 0 ? "[rel=prev]" : "[rel=next]").click();
-    const buttons = [...page.querySelectorAll("[data-preview]")];
-    if (!buttons.length) return;
-    const i = buttons.indexOf(
-      page.querySelector('[data-preview][aria-pressed="true"]') ?? lastPreview,
+    const { batch } = view;
+    if (!batch.length) return;
+    const active =
+      page.querySelector('[data-preview][aria-pressed="true"]') ?? lastPreview;
+    const i = [...page.querySelector(".soundResults").children].indexOf(
+      active?.closest(".soundRow"),
     );
-    const b =
-      buttons[
-        i < 0
-          ? step > 0
-            ? 0
-            : buttons.length - 1
-          : (i + step + buttons.length) % buttons.length
-      ];
+    const b = batch.at(
+      i < 0
+        ? step > 0
+          ? 0
+          : batch.length - 1
+        : (i + step + batch.length) % batch.length,
+    );
     b.click();
     b.focus({ preventScroll: true });
     b.scrollIntoView({ block: "nearest" });
   }
   document.addEventListener("keydown", shortcut);
   return () => {
-    dispose?.();
+    if (sound) view?.();
+    else view.close();
     document.removeEventListener("keydown", shortcut);
   };
 }

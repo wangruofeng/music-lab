@@ -18,7 +18,16 @@ test("六条目标路径和每日通识均可按顺序走完并返回", () => {
       );
       assert.equal(
         step.next?.href,
-        i + 1 < ids.length ? pathFor(ids[i + 1]) + "?" + query : undefined,
+        i + 1 < ids.length
+          ? pathFor(ids[i + 1]) +
+              "?" +
+              query +
+              (query === "day=30"
+                ? ({ "17-0": "&bring=three-notes", "11-1": "&bring=workbench" }[
+                    id
+                  ] ?? "")
+                : "")
+          : undefined,
       );
     });
   }

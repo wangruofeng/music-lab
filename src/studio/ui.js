@@ -19,6 +19,7 @@ export function shuffle(values) {
   return list;
 }
 export const paths = {
+  plus: "M12 4v16M4 12h16",
   search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6",
   enter: "M20 5v10H4m5-5-5 5 5 5",
   play: "M7 4L20 12 7 20Z",

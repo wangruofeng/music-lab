@@ -136,8 +136,8 @@ export function canonicalURL({ pathname, search, hash }) {
 }
 
 // 方向键与跨工具传递也走站内导航，保留当前文档中的播放状态和待接收数据。
-export function navigate(id) {
+export function navigate(id, query = "") {
   document.dispatchEvent(
-    new CustomEvent("music-navigate", { detail: pathFor(id) }),
+    new CustomEvent("music-navigate", { detail: pathFor(id) + query }),
   );
 }

@@ -1,4 +1,4 @@
-import { challengeGroups } from "./practice/catalog.js";
+import { challengeGroups, challenges } from "./practice/catalog.js";
 import { byId, inGroup } from "./data.js";
 import { pathFor, groupPath } from "./routes.js";
 import { goals } from "./space/paths.js";
@@ -36,8 +36,17 @@ export function journey(id, params) {
   const step = (i) => {
     const key = steps[i]?.[0];
     if (!key) return;
+    const source = byId.get(id);
+    const bring =
+      i !== index + 1
+        ? ""
+        : source?.g === 17 && key === "11-1"
+          ? challenges[source.i].slug
+          : id === "11-1" && key === "11-7"
+            ? "workbench"
+            : "";
     return {
-      href: href(key),
+      href: href(key) + (bring ? "&bring=" + bring : ""),
       name:
         byId.get(key)?.name ??
         { sounds: "声音图鉴", elements: "音乐元素", boards: "我的灵感板" }[key],

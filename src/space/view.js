@@ -1,4 +1,5 @@
 import { goalIndex, goalURL } from "../journey.js";
+import { pathFor } from "../routes.js";
 import { items } from "../data.js";
 import { challenges } from "../practice/catalog.js";
 import { listTakes } from "../capture/store.js";
@@ -69,7 +70,7 @@ function creations(data, takes, unavailable) {
  ${versions.map((v, i) => row(v.label, v.song.title + " · " + info(v.song), open("version", i, "查看版本"))).join("")}
  ${row("四小节草稿", draft ? draft.bpm + " BPM · " + (draft.clips?.length ?? 0) + " 条采样" : "从旋律或鼓点开始。", link("11-1", "工作台"))}
  ${copies.map((p, i) => row(p.title, p.data.bpm + " BPM · 独立副本", open("project", i, "载入副本"))).join("")}
- ${challenges.map((c, i) => (data["practiceProject-" + c.slug] || data["challengeNote-" + c.slug] ? row(c.name, "挑战草稿与复盘", link("17-" + i, "继续挑战")) : "")).join("")}
+ ${challenges.map((c, i) => (data["practiceProject-" + c.slug] || data["challengeNote-" + c.slug] ? row(c.name, "挑战草稿与复盘", data["practiceProject-" + c.slug] ? `<a class="studyLink" href="${pathFor("11-1")}?challenge=${c.slug}&amp;resume=1">继续挑战</a>` : link("17-" + i, "继续挑战")) : "")).join("")}
  ${data.studioPlan ? row(data.studioPlan.title || "制作单", "制作笔记", link("11-5", "继续制作")) : ""}
  ${data.musicBrief || data.musicBriefEdits ? row("音乐提示词", "中英草稿", link("15-0", "继续编辑")) : ""}
  <div class="sectionHeading"><h3>灵感板 · ${boards.length}</h3>${link("boards", "管理灵感板")}</div>
@@ -110,10 +111,9 @@ export function mountSpace(s, after, message) {
   }
   const params = new URLSearchParams(location.search);
   const selected = goalIndex(params);
-  if (selected != null && selected !== data.musicGoal) {
-    data.musicGoal = selected;
-    write("musicGoal", selected);
-  }
+  const savedGoal = data.musicGoal;
+  // 带参数的链接只预览路径，用户点选目标后才持久化。
+  if (selected != null) data.musicGoal = selected;
   const stats = performance(data),
     done = data.musicProgress?.length ?? 0;
   let takes = [],
@@ -136,6 +136,7 @@ export function mountSpace(s, after, message) {
  </div>
  <section data-id="learning"><div class="sectionHeading"><h2>我的学习路径</h2>${link("13-1", "30 天音乐通识")}</div>
  ${toolbar(...goals.map(([name], i) => toggle("goal" + i, name, (data.musicGoal ?? 0) === i)))}
+ ${selected != null && selected !== savedGoal ? '<p data-id="previewGoal">正在预览这条路径。点击上方目标即可设为长期目标。</p>' : ""}
  <div data-id="path"></div><details class="soundShelf"><summary>全站探索记录 · ${done} / ${items.length}</summary><p>包含乐器、曲风和工具等全部学习条目。可按兴趣选学，通识计划单独记录。</p></details></section>
  <section data-id="practice" hidden><h2>练习记录</h2>${practice(data, stats)}</section>
  <section data-id="creations" hidden></section>
@@ -154,6 +155,8 @@ export function mountSpace(s, after, message) {
     s.click("goal" + i, () => {
       data.musicGoal = i;
       write("musicGoal", i);
+      s.el("previewGoal")?.remove();
+      write("musicLastStudy", {});
       history.replaceState(history.state, "", goalURL("library", i));
       goals.forEach((_, j) => (s.el("goal" + j).ariaPressed = String(i === j)));
       draw();

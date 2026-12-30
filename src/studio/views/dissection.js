@@ -192,6 +192,7 @@ function dissect(s, item) {
      "四小节",
      piece.sections.map((x) => x.name),
    ),
+   check("followExcerpt", "跟随播放", true),
    btn("takeSection", "带到工作台", "primary"),
  )}
  <p class="explain">${piece.lead >= 80 ? "这首曲子的原主奏采用合成音色示范。" : ""}带走当前版本的主奏、和弦与速度。音符按十六分网格落位，伴奏在工作台重建。点缀、底噪和临时独听不带入。</p>
@@ -254,6 +255,17 @@ function dissect(s, item) {
       '<div class="dsBeat"><span>拍</span><span>1</span><span>2</span><span>3</span><span>4</span></div>' +
       lanes.join("");
   }
+  function excerptAt(i) {
+    s.el("excerpt").value = i;
+    s.el("takeSection").textContent =
+      "带走" +
+      piece.sections[i].name +
+      " · 第 " +
+      (i * perSection + 1) +
+      "–" +
+      (i + 1) * perSection +
+      " 小节";
+  }
   function paint(at) {
     const bar = Math.floor(at / 4),
       section = Math.floor(bar / perSection);
@@ -264,6 +276,7 @@ function dissect(s, item) {
     if (s.el("clock").textContent !== clock) s.el("clock").textContent = clock;
     if (lastBar === bar) return;
     lastBar = bar;
+    if (s.el("followExcerpt").checked) excerptAt(section);
     const d = piece.sections[section];
     sections.forEach((b, i) => (b.ariaPressed = String(i === section)));
     buttons.forEach((b, i) => (b.ariaPressed = String(i === bar)));
@@ -336,7 +349,6 @@ function dissect(s, item) {
     mixInfo();
   }
   function target(bar) {
-    s.el("excerpt").value = Math.floor(bar / perSection);
     s.el("target").value = bar;
     s.el("chord").value = changes[bar];
   }
@@ -349,7 +361,14 @@ function dissect(s, item) {
       jump(i * perSection);
     }),
   );
-  s.on("excerpt", "change", () => jump(s.num("excerpt") * perSection));
+  s.on("excerpt", "change", () => {
+    s.el("followExcerpt").checked = false;
+    excerptAt(s.num("excerpt"));
+  });
+  s.on("followExcerpt", "change", () => {
+    if (s.el("followExcerpt").checked)
+      excerptAt(Math.max(0, Math.floor(lastBar / perSection)));
+  });
   s.click("takeSection", () => {
     const i = s.num("excerpt");
     const project = sectionDraft(

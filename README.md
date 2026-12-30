@@ -105,13 +105,15 @@
 
 从[14 首原创教学小曲](https://music-lab.wangruofeng007.com/dissection)中任选一首。试试[逆风的纸鸢](https://music-lab.wangruofeng007.com/dissection/kite)，点「副歌」，听前两个小节开头的旋律怎样重复。再打开[换轨](https://music-lab.wangruofeng007.com/dissection/switchyard)，从蓄力段听到 Drop，关掉低音或节拍比较。
 
-试试[《纸灯沿河》](https://music-lab.wangruofeng007.com/dissection/paper-lanterns)，轮流听「水面」和「倒影」。在「改写一个段落」里选择四小节，再把旋律、和弦和速度带入工作台。实际演奏中的自由时值会量化到十六分网格，伴奏重新生成。
+试试[《纸灯沿河》](https://music-lab.wangruofeng007.com/dissection/paper-lanterns)，轮流听「水面」和「倒影」。「改写一个段落」默认跟随播放。手动选择四小节后，带出范围会锁定。确认按钮上的段名和小节，再把旋律、和弦和速度带入工作台。实际演奏中的自由时值会量化到十六分网格，伴奏重新生成。
 
 在[和弦进行编辑器](https://music-lab.wangruofeng007.com/melody-and-harmony/chord-progression)比较原位与就近连接，观察四条声部移动的半音数。在[场景配乐指南](https://music-lab.wangruofeng007.com/moods/scene-scoring)为同一画面试听两种方案。也可在[曲式拼排练习](https://music-lab.wangruofeng007.com/structure/arrange-sections)调整段落，确认后按当前结构创建整曲。
 
 ### 音乐元素与灵感板
 
 从[元素库](https://music-lab.wangruofeng007.com/elements)找节奏型、和弦进行、旋律动机各 30 条，贝斯线、伴奏织体、鼓组过门、编曲手法和转场手法各 20 条。打开[晚风回环](https://music-lab.wangruofeng007.com/elements/chords-evening-cycle)，独听和声，放回合奏，再改变速度、移调或换音色。确认后能带到工作台继续编辑。
+
+元素库可以按 BPM 区间和用途筛选，按速度或名称排序。元素库和声音图鉴每批显示 48 条，支持连续试听。点列表里的加号可直接加入当前灵感板，重复加入会保留已有的设置和备注。
 
 灵感板还提供海岸留白、纸上节拍、灯下拨弦、交错的吉他、集市手风琴和悬念剪辑点六个模板。每次使用都会新建独立主题。
 
@@ -128,6 +130,10 @@
 打开[灵感速记](https://music-lab.wangruofeng007.com/studio/recorder)，哼一段单音旋律，在原声和乐器之间对照试听。校对橙色音符，调整音高与节奏，导出 MIDI 或选取四小节带入工作台。选择「只采样」可录制环境声并送到采样器。也支持导入自己的音频和多轨 MIDI，详见[灵感速记与个人采样](./docs/灵感速记与个人采样.md)。
 
 ### 完成自己的作品
+
+[通识第 30 天](https://music-lab.wangruofeng007.com/learn/30-day-course?day=30)从三音挑战进入工作台时，可以打开普通草稿，或先备份普通草稿再带入挑战副本。下一步可将片段插入选中段后，也可按原速新建整曲。手机上可以分两拍编辑、切换完整键盘或全屏横向操作。
+
+首页分别保留学习和创作入口。继续编辑四小节时会恢复小节与网格位置。长期目标在「我的音乐空间」点选，临时找声音或预览其他路径不会修改它。
 
 打开[作品编排](https://music-lab.wangruofeng007.com/studio/arranger)试听 16 小节的《纸飞机》，把主歌的鼓组提前两小节，再复制副歌做一次变奏。也可以从工作台带入自己的片段，调整段落顺序、声部进出和淡入淡出，保存版本，导出整曲 WAV、MIDI、工程与署名。每首作品最多 32 段、128 小节，本机保留最近 10 个版本。详见[作品编排](./docs/作品编排.md)。
 

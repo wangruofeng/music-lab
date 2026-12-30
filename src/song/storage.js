@@ -1,3 +1,4 @@
+import { rememberEdit } from "../space/last-edit.js";
 import { read, write } from "../studio/ui.js";
 import { checkSong, example } from "./model.js";
 
@@ -7,10 +8,12 @@ export function currentSong() {
   const saved = read(key, {});
   return checkSong(saved) ? saved : example();
 }
-export function saveSong(song) {
+export function saveSong(song, edited = true) {
   if (!checkSong(song))
     throw new Error("请检查段落和名称。每首作品最多 32 段、128 小节。");
-  return write(key, song);
+  const ok = write(key, song);
+  if (ok && edited) rememberEdit(key);
+  return ok;
 }
 export function versions() {
   return read(versionKey, []).filter(

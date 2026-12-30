@@ -407,6 +407,21 @@ html:has(#siteSearch[open]) {
   }
 }
 @media (max-width: 720px) {
+  #openSearch {
+    flex: none;
+    width: 36px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #4e5451;
+  }
+  #openSearch > span {
+    display: none;
+  }
+  #openSearch:is(:hover, :focus-visible, :active) {
+    background: transparent;
+    color: var(--leaf);
+  }
   #siteSearch {
     width: 100%;
     max-height: 100dvh;
@@ -488,13 +503,6 @@ html:has(#siteSearch[open]) {
 }
 @media (max-width: 360px) {
   .searchFilters button:not(:first-child) span {
-    display: none;
-  }
-  #openSearch {
-    flex: none;
-    width: 36px;
-  }
-  #openSearch > span {
     display: none;
   }
 }

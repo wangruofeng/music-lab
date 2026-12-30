@@ -2,19 +2,21 @@ import { byId } from "./data.js";
 import { pathFor } from "./routes.js";
 import { goalURL } from "./journey.js";
 import { goals, route, training } from "./space/paths.js";
-import { read } from "./studio/ui.js";
+import { esc, read } from "./studio/ui.js";
 import { recent, done } from "./studio/shelf.js";
 import { soundById } from "./sounds/catalog.js";
 import { elementById } from "./elements/catalog.js";
 import { previewButton } from "./studio/card-audio.js";
-import { challenges } from "./practice/catalog.js";
+import { lastStudy, latestEdit } from "./space/continuity.js";
 
 function resumeLinks() {
   const goal = read("musicGoal", -1);
   const days = read("musicDays", []);
-  const latest = recent.find((id) => !done.has(id));
   const links = [];
-  if (goals[goal]) {
+  const study = lastStudy(done);
+  const edit = latestEdit(recent);
+  if (study && !(edit && study[2] === edit[2])) links.push(study);
+  if (!links.length && goals[goal]) {
     const boards = read("musicBoards", {}).boards;
     const data = {
       musicGoal: goal,
@@ -43,22 +45,15 @@ function resumeLinks() {
   }
   if (!links.length && days.length && days.length < 30)
     links.push([pathFor("13-1"), "继续学习", "30 天音乐通识"]);
-  const drafts = [
-    ["11-7", "musicSongDraft"],
-    ["11-1", "studioDraft"],
-    ...challenges.map((c, i) => ["17-" + i, "practiceProject-" + c.slug]),
-  ].filter(([, key]) => read(key, null));
-  const draft =
-    recent.find((id) => drafts.some(([key]) => key === id)) ?? drafts[0]?.[0];
-  if (!links.length && latest && latest !== draft)
-    links.push([pathFor(latest), "继续学习", byId.get(latest).name]);
-  if (draft && !links.some(([href]) => href.split("?")[0] === pathFor(draft)))
-    links.push([pathFor(draft), "继续创作", byId.get(draft).name]);
+  if (edit) {
+    if (links[0]?.[2] === edit[2]) links.pop();
+    links.push(edit);
+  }
   if (!links.length) return "";
   return `<div class="resumes">${links
     .map(
       ([url, label, title]) =>
-        `<a href="${url}"><small>${label}</small><strong>${title}</strong></a>`,
+        `<a href="${esc(url)}"><small>${esc(label)}</small><strong>${esc(title)}</strong></a>`,
     )
     .join("")}</div>`;
 }

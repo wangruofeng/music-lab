@@ -147,6 +147,8 @@ export async function checkPractice({
       await id("reflection").fill("记录一次实验");
       await p.locator("article a[href*='?challenge=']").first().click();
       await id("taskResult").waitFor();
+      if (i >= 2 && (await p.locator("#editSettings[hidden]").count()))
+        await click("settings");
       await ready();
       assert.ok(!(await id("taskResult").innerText()).includes("已满足"));
       if (i === 0) {

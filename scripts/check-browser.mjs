@@ -1,3 +1,4 @@
+import { checkContinuity } from "./check-continuity.mjs";
 import { checkStudies } from "./check-studies.mjs";
 import { checkLessons } from "./check-lessons.mjs";
 import { checkJourney } from "./check-journey.mjs";
@@ -630,7 +631,13 @@ async function checkSite() {
   await check("声音图鉴、波形定位、独立收藏与历史恢复", async () => {
     await go("sounds");
     const progress = await p.textContent("#progress");
-    assert.equal(await p.locator("[data-sound]").count(), sounds.length);
+    assert.equal(await p.locator("[data-sound]").count(), 48);
+    assert.equal(
+      await p.innerText(".soundSummary [role=status]"),
+      sounds.length + " 条声音",
+    );
+    if (await p.locator("[data-filters]").isVisible())
+      await p.click("[data-filters]");
     for (const category of await p.locator(".soundCategories button").all()) {
       await category.click();
       const key = await category.getAttribute("data-category");
@@ -1417,12 +1424,15 @@ async function checkSite() {
 }
 try {
   console.log("浏览器已启动", engine.name());
-  const scope=["--studies","--lessons","--journey","--startup","--inspiration","--dissection","--elements","--practice","--recorder","--song","--space"].find(x=>argv.includes(x));
+  const scope=["--site","--studies","--lessons","--journey","--startup","--inspiration","--dissection","--elements","--practice","--recorder","--song","--space"].find(x=>argv.includes(x));
   const api={p,id,click,select,range,check,sound,verify,size,go,url,download};
   if(!scope||scope==="--startup")await checkStartup(api);
-  if(!scope||scope==="--journey")await checkJourney(api);
+  if(!scope||scope==="--journey") {
+    await checkJourney(api);
+    await checkContinuity(api);
+  }
   if(!scope||scope==="--lessons")await checkLessons(api);
-  if(!scope)await checkSite();
+  if(!scope||scope==="--site")await checkSite();
   if(!scope||scope==="--dissection")await checkDissection(api);
   if(!scope||scope==="--practice")await checkPractice(api);
   if(!scope||scope==="--recorder")await checkRecorder(api);

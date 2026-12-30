@@ -15,7 +15,8 @@ import { art, colors } from "./art";
 import { lab, stop, disposeLab } from "./lab";
 import { home } from "./home.js";
 import { journey, lessonFooter, trailHeader } from "./journey.js";
-import { studioSession, icon, write } from "./studio/ui";
+import { rememberStudy } from "./space/continuity.js";
+import { studioSession, icon } from "./studio/ui";
 import { toolLinks } from "./studio/catalog";
 import { registerMedia, volumeControls } from "./studio/audio";
 import { collections, sceneById } from "./sounds/collections.js";
@@ -145,7 +146,7 @@ function render(restoreTop = 0) {
   const sound = soundById.get(id);
   const step = sound ? "sounds" : elementById.has(id) ? "elements" : id;
   const trail = journey(step, params);
-  if (trail?.goal != null) write("musicGoal", trail.goal);
+  if (challenge < 0) rememberStudy(id, trail, params);
   const compare = id === "sound-compare";
   const scene = id === "collections" ? collections[0] : sceneById.get(id);
   const element = elementById.get(id);
@@ -394,8 +395,9 @@ document.addEventListener("click", (e) => {
       a.pathname === "/challenges" ||
       a.pathname === "/library" ||
       /^\?(goal|day)=\d+$/.test(a.search) ||
-      (a.pathname === pathFor("11-1") &&
-        new URLSearchParams(a.search).has("section")) ||
+      [pathFor("11-1"), pathFor("11-7"), pathFor("11-6"), "/boards"].includes(
+        a.pathname,
+      ) ||
       a.pathname.startsWith("/elements") ||
       a.pathname === pathFor("sounds") ||
       a.pathname === pathFor("sound-compare")) &&

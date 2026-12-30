@@ -32,8 +32,10 @@ export async function checkElements({
   await check("元素目录、试听、筛选、搜索和返回", async () => {
     await size(390);
     await open("/elements", "query");
-    assert.equal(await p.locator(".elRow").count(), 190);
+    assert.equal(await p.locator(".elRow").count(), 48);
     await sound(() => click(elements[0].slug));
+    assert.equal(await id("amount").innerText(), "190 条");
+    await click("filters");
     await click("typechords");
     await id("query").fill("Lo-Fi");
     await p.click('.elRow a[href="/elements/chords-evening-cycle"]');

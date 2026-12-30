@@ -121,7 +121,9 @@ export function cardAudio(root, pause) {
     b.innerHTML = icon("stop");
     b.ariaPressed = "true";
     player.onended = () => {
-      if (current?.player === player) end();
+      if (current?.player !== player)return;
+      end();
+      b.dispatchEvent(new Event("preview-ended",{bubbles:true}));
     };
     player.ontimeupdate = () => {
       if (current?.player !== player || !player.duration) return;

@@ -670,3 +670,111 @@
     font-size: 12px;
   }
 }
+
+.soundFilters [data-filters] {
+  display: none;
+}
+.soundLibrary .soundActions {
+  gap: 5px;
+}
+.soundLibrary .soundActions button {
+  width: 34px;
+  min-height: 36px;
+}
+.soundLibrary .soundRow {
+  scroll-margin-top: 124px;
+}
+@media (min-width: 1051px) and (max-width: 1240px) {
+  .soundLibrary .soundRow {
+    grid-template-columns: 42px minmax(110px, 1fr) minmax(
+        100px,
+        2fr
+      ) 46px 120px 96px auto;
+    gap: 12px;
+  }
+}
+@media (max-width: 740px) {
+  .soundLibrary .soundControls {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 5;
+    max-height: 65dvh;
+    overflow-y: auto;
+  }
+  .soundControls > * {
+    flex-shrink: 0;
+  }
+  .soundLibrary .soundFilters {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    order: 1;
+    margin: 0;
+    background: white;
+    padding: 8px 0;
+    z-index: 5;
+  }
+  .soundLibrary .soundCategories {
+    order: 2;
+    margin: 6px 0;
+  }
+  .soundLibrary .soundFilters > .select-control {
+    grid-column: span 6;
+  }
+  .soundLibrary .soundFilters > .select-control:has([name="access"]) {
+    grid-column: span 5;
+  }
+  .soundLibrary .soundFilters > .select-control:has([name="use"]) {
+    grid-column: span 4;
+  }
+  .soundLibrary .soundFilters select {
+    font-size: 13px;
+    padding-left: 7px;
+    padding-right: 22px;
+  }
+  .soundLibrary .soundFilters [data-filters] {
+    grid-column: span 3;
+    font-size: 13px;
+  }
+  .soundLibrary:not(.filtersOpen)
+    :is(
+      .soundCategories,
+      .soundMore,
+      .soundFilters > .select-control:not(:has([name="access"], [name="use"]))
+    ) {
+    display: none;
+  }
+  .soundFilters [data-filters] {
+    display: block;
+    height: 38px;
+    padding-inline: 4px;
+  }
+  .soundFilters [data-filters][aria-expanded="true"] {
+    background: var(--soft);
+    color: var(--leaf);
+  }
+  .soundLibrary .soundSummary {
+    gap: 6px;
+    min-height: 44px;
+    height: auto;
+    flex-wrap: wrap;
+  }
+  .soundLibrary .soundSummary small {
+    display: none;
+  }
+  .soundLibrary .soundSummary button {
+    font-size: 13px;
+    padding: 4px 7px;
+  }
+  .soundLibrary .soundTabs {
+    margin: 12px 0 4px;
+  }
+  .soundLibrary .soundRow {
+    gap: 6px 8px;
+    padding: 12px 0;
+  }
+  .soundLibrary .soundActions {
+    gap: 4px;
+  }
+}

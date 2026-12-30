@@ -1,3 +1,4 @@
+import { rememberEdit } from "../space/last-edit.js";
 import { byId } from "../data.js";
 import { soundById, canUse } from "../sounds/catalog.js";
 import { makeClip, maxClips } from "../sounds/clips.js";
@@ -117,9 +118,16 @@ export function insert(b, row) {
 export function addPin(row, button) {
   const data = loadBoards(),
     board = data.boards[data.active];
+  if (
+    button.hasAttribute("data-quick") &&
+    board.rows.some((r) => r.id === row.id)
+  )
+    return "已在灵感板 · " + board.name;
   const added = insert(board, row);
-  saveBoards(data);
-  button.textContent = (added ? "已加入" : "已更新") + " · " + board.name;
+  if (saveBoards(data)) rememberEdit("boards", { index: data.active });
+  const message = (added ? "已加入" : "已更新") + " · " + board.name;
+  if (!button.hasAttribute("data-quick")) button.textContent = message;
+  return message;
 }
 export function assemble(board) {
   const project = defaults(),

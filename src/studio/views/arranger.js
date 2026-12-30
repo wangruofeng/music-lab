@@ -16,7 +16,7 @@ import {
 } from "../ui.js";
 import { exportUI } from "../transport.js";
 import { checkProject, defaults } from "../project.js";
-import { receive } from "../transfer.js";
+import { receiveProject, dismissProject } from "../transfer.js";
 import { soundPicker, bindPicker } from "../../sounds/handoff.js";
 import { issueFor } from "../../sounds/clips.js";
 import {
@@ -45,14 +45,28 @@ function arranger(s) {
     0,
     song.sections.findIndex((b) => b.id === read("songSelection", "")),
   );
-  const transfer = receive("11-7");
+  const transfer = receiveProject("11-7", checkProject);
+  const draft = read("studioDraft", {});
+  const bring =
+    new URLSearchParams(location.search).get("bring") === "workbench";
+  function dismiss() {
+    dismissProject();
+    s.el("incoming")?.remove();
+  }
   const form = transfer?.type === "form" ? transfer.song : null;
   const pair = transfer?.type === "variation" ? transfer : null;
-  const incoming = transfer?.type === "part" ? transfer : null;
+  const incoming =
+    transfer?.type === "part"
+      ? transfer
+      : bring
+        ? {
+            name: read("musicView:studioDraft", {}).title || "四小节片段",
+            project: checkProject(draft) ? draft : defaults(),
+          }
+        : null;
   const projects = read("studioProjects", []).filter(
     (p) => typeof p?.title === "string" && checkProject(p.data),
   );
-  const draft = read("studioDraft", {});
   if (checkProject(draft))
     projects.unshift({ data: draft, title: "工作台当前草稿" });
   projects.push({ data: defaults(), title: "四小节示例" });
@@ -61,7 +75,7 @@ function arranger(s) {
   s.html(`<div class="song">
   ${
     incoming
-      ? `<div class="pane" data-id="incoming"><strong>来自工作台 · ${esc(incoming.name)}</strong>
+      ? `<div class="pane" data-id="incoming"><strong>来自工作台 · ${esc(incoming.name)} · ${incoming.project.bpm} BPM</strong>
   ${note("插入独立副本，速度跟随整曲。也可以按片段原速新建作品。")}
   ${toolbar(btn("append", "插到选中段后", "primary"), btn("fromIncoming", "用它新建作品"), btn("cancel", "取消"))}</div>`
       : ""
@@ -329,10 +343,11 @@ function arranger(s) {
   });
   function replace(next, action) {
     confirm(`${action}「${next.title}」？替换前将自动保存当前版本。`, () => {
-      checkpoint(song, "替换前 · " + song.title);
+      if (!checkpoint(song, "替换前 · " + song.title))
+        throw new Error("无法保存当前版本，请先导出作品再清理空间。");
       refreshVersions();
       apply(next, 0);
-      s.el("incoming")?.remove();
+      dismiss();
       s.el("songTitle").focus();
     });
   }
@@ -349,7 +364,7 @@ function arranger(s) {
   });
   if (form) {
     s.click("makeForm", () => replace(form, "按曲式新建作品"));
-    s.click("cancel", () => s.el("incoming").remove());
+    s.click("cancel", () => dismiss());
   }
   if (pair) {
     s.click("makePair", () => {
@@ -360,17 +375,21 @@ function arranger(s) {
       next.sections.push(section(pair.project, "变奏"));
       replace(next, "新建作品");
     });
-    s.click("cancel", () => s.el("incoming").remove());
+    s.click("cancel", () => dismiss());
   }
   if (incoming) {
     s.click("append", () => {
       insert(section(incoming.project, incoming.name));
-      s.el("incoming").remove();
+      dismiss();
     });
-    s.click("fromIncoming", () =>
-      replace(newSong(incoming.project), "新建作品"),
-    );
-    s.click("cancel", () => s.el("incoming").remove());
+    s.click("fromIncoming", () => {
+      const next = newSong(incoming.project);
+      if (bring || new URLSearchParams(location.search).get("day") === "30") {
+        next.title = next.sections[0].name = String(incoming.name).slice(0, 48);
+      }
+      replace(next, "新建作品");
+    });
+    s.click("cancel", () => dismiss());
   }
   s.click("checkpoint", () => {
     const ok = checkpoint(song, s.val("versionName").trim() || song.title);
@@ -412,7 +431,19 @@ function arranger(s) {
       );
   });
   refreshVersions();
-  draw(persist());
+  // 浏览示例和取消带入都不属于编辑。首次进入段落编辑时才持久化示例的段落 ID。
+  draw(
+    read("musicSongDraft", null)
+      ? "已载入本机草稿"
+      : "正在查看示例，修改后自动保存",
+  );
+  s.on("detail", "click", (e) => {
+    if (
+      e.target.closest('[data-id="editPart"]') &&
+      !read("musicSongDraft", null)
+    )
+      saveSong(song, false);
+  });
   if (transfer?.type === "version")
     replace(
       transfer.version.song,

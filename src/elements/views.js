@@ -1,3 +1,5 @@
+import { batches, quickButton, quickPin } from "../studio/browse.js";
+import { rememberEdit } from "../space/last-edit.js";
 import { inGroup } from "../data.js";
 import { pathFor } from "../routes.js";
 import { keywords, searchIndex } from "../search.js";
@@ -49,6 +51,7 @@ const find = searchIndex(elements, (e) => [
   e.genre,
   e.tip,
   e.pattern,
+  e.bpm + " BPM",
 ]);
 const inst = inGroup(2);
 function progression(chords, shift) {
@@ -83,27 +86,88 @@ function mini(e) {
   return snippets.get(e.id);
 }
 function browse(s) {
+  const roles = ["全部", ...new Set(families.map((f) => f.role))];
   const params = new URLSearchParams(location.search);
   let active = families.some((f) => f.key === params.get("type"))
     ? params.get("type")
     : "";
   s.html(`<div class="sectionHeading"><h1>音乐元素与创作技法</h1>${link("boards", "我的灵感板")}</div>
  <p>从一个节奏或短句开始。点播放快速试听，打开名称看四小节编排，再换音色或带到工作台。</p>
+ <div class="elementFilters">
  ${toolbar(...[{ key: "", name: "全部" }, ...families].map((f) => toggle("type" + f.key, f.name + " " + elements.filter((e) => !f.key || f.key === e.family).length)))}
- ${toolbar('<input data-id="query" type="search" aria-label="搜索元素" placeholder="搜索名称、曲风、和弦或用法">', '<span data-id="amount"></span>')}
- <div data-id="list"></div>`);
+ ${toolbar('<input data-id="query" type="search" aria-label="搜索元素" placeholder="搜索名称、曲风、和弦或用法">', btn("filters", "分类"), toggle("chain", "连续试听"), '<span data-id="amount"></span>')}
+ <div class="tools extraFilters">
+ <label>最低 BPM <input type="number" min="45" max="190" placeholder="45" data-id="minBpm"></label>
+ <label>最高 BPM <input type="number" min="45" max="190" placeholder="190" data-id="maxBpm"></label>
+ ${select("role", "用途", roles)}
+ ${select("sort", "排序", ["默认", "速度升序", "速度降序", "名称"])}
+ ${btn("resetFilters", "清除筛选")}</div>
+ </div><div class="pinStatus" role="status"></div><div data-id="list"></div>`);
   s.el("type").parentElement.classList.add("filterSet");
   const list = s.el("list");
   s.el("query").value = params.get("q") || "";
+  const batch = batches(
+    list,
+    (e) => `<div class="elRow" style="--tone:${trackColors[e.track ?? 4]}">
+     <button data-id="${e.slug}" aria-label="试听${e.name}">${icon("play")}</button>
+     <a href="${pathFor(e.id)}"><strong>${e.name}</strong><small>${e.category} · ${e.genre} · ${e.bpm} BPM</small></a>
+     <div class="elRoll">${mini(e)}</div>
+     <span>${e.tip}</span>${quickButton(e)}</div>`,
+  );
+  function filters(open) {
+    s.el("filters").ariaExpanded = String(open);
+    s.$(".elementFilters").classList.toggle("filtersOpen", open);
+    history.replaceState({ ...history.state, filtersOpen: open }, "");
+  }
+  filters(!!history.state?.filtersOpen);
+  s.click("filters", (_, b) => filters(b.ariaExpanded !== "true"));
+  s.click(
+    "chain",
+    (_, b) => (b.ariaPressed = String(b.ariaPressed !== "true")),
+  );
+  const controls = ["minBpm", "maxBpm", "role", "sort"];
+  for (const key of controls) {
+    const input = s.el(key);
+    if (params.has(key) && /^\d{1,3}$/.test(params.get(key))) {
+      input.value = params.get(key);
+      if (!input.validity.valid || input.selectedIndex === -1)
+        input.value = input.type === "number" ? "" : "0";
+    }
+    s.on(key, "input", show);
+  }
+  s.click("resetFilters", () => {
+    active = "";
+    s.el("query").value = "";
+    for (const key of controls)
+      s.el(key).value = key.endsWith("Bpm") ? "" : "0";
+    show();
+  });
   function show() {
     s.pause();
     const q = s.val("query").trim();
+    const role = s.num("role") ? roles[s.num("role")] : null;
+    const low = s.num("minBpm") || 45,
+      high = s.num("maxBpm") || 190;
     const result = find(keywords(q))
       .map((r) => r.item)
-      .filter((e) => !active || active === e.family);
+      .filter(
+        (e) =>
+          (!active || active === e.family) &&
+          e.bpm >= low &&
+          e.bpm <= high &&
+          (!role || families.find((f) => f.key === e.family).role === role),
+      );
+    const sort = s.num("sort");
+    if (sort)
+      result.sort((a, b) =>
+        sort === 3
+          ? a.name.localeCompare(b.name, "zh")
+          : (a.bpm - b.bpm) * (sort === 1 ? 1 : -1),
+      );
     const next = new URLSearchParams();
     if (params.get("goal") === "5") next.set("goal", "5");
     if (active) next.set("type", active);
+    for (const key of controls) if (s.num(key)) next.set(key, s.val(key));
     if (q) next.set("q", q);
     history.replaceState(
       history.state,
@@ -113,16 +177,18 @@ function browse(s) {
     for (const key of ["", ...families.map((f) => f.key)])
       s.el("type" + key).ariaPressed = String(active === key);
     s.el("amount").textContent = result.length + " 条";
-    list.innerHTML =
-      result
-        .map((e) => {
-          return `<div class="elRow" style="--tone:${trackColors[e.track ?? 4]}">
-     <button data-id="${e.slug}" aria-label="试听${e.name}">${icon("play")}</button>
-     <a href="${pathFor(e.id)}"><strong>${e.name}</strong><small>${e.category} · ${e.genre} · ${e.bpm} BPM</small></a>
-     <div class="elRoll">${mini(e)}</div>
-     <span>${e.tip}</span></div>`;
-        })
-        .join("") || note("没有找到匹配的元素。试试清空搜索或选择全部分类。");
+    s.el("filters").textContent =
+      (families.find((f) => f.key === active)?.name || "筛选") +
+      (controls.some((k) => s.num(k)) ? " · 已选" : "");
+    s.$(".pinStatus").textContent = "";
+    batch.reset(
+      result,
+      note(
+        low > high
+          ? "最低 BPM 不能高于最高 BPM。"
+          : "没有找到匹配的元素。试试清空搜索或减少筛选条件。",
+      ),
+    );
   }
   for (const key of ["", ...families.map((f) => f.key)])
     s.click("type" + key, () => {
@@ -133,10 +199,28 @@ function browse(s) {
   s.on(list, "click", (evt) => {
     const b = evt.target.closest("button");
     if (!b) return;
+    if (b.dataset.quick) return quickPin(b, s.$(".pinStatus"));
     if (b.ariaPressed === "true") return s.pause();
     const e = elementById.get("element:" + b.dataset.id),
       { events, span } = excerpt(e);
-    return phrase(s, events, { bpm: e.bpm, key: e.slug, beats: span });
+    return phrase(s, events, {
+      bpm: e.bpm,
+      key: e.slug,
+      beats: span,
+      onEnd: () => {
+        if (
+          s.signal.aborted ||
+          !b.isConnected ||
+          s.el("chain").ariaPressed !== "true"
+        )
+          return;
+        const next = batch.at([...list.children].indexOf(b.parentElement) + 1);
+        if (next) {
+          next.click();
+          next.scrollIntoView({ block: "nearest" });
+        }
+      },
+    });
   });
   show();
 }
@@ -367,7 +451,11 @@ function boards(s, stopCard) {
  ${btn("more", "显示更多")}
  </div>
  ${note("灵感板和笔记只保存在当前浏览器。进入其他页面时，加入灵感板会放入当前主题。")}`);
-  const save = () => saveBoards(data);
+  let switching = false;
+  const save = () => {
+    if (saveBoards(data) && !switching)
+      rememberEdit("boards", { index: data.active });
+  };
   function updateMenu() {
     s.el("board").innerHTML = options(
       data.boards.map((b) => b.name || "未命名"),
@@ -460,7 +548,8 @@ function boards(s, stopCard) {
         (s.el("mood" + i).ariaPressed = String(board.moods.includes(m))),
     );
   }
-  function choose(i) {
+  function choose(i, viewOnly = false) {
+    switching = viewOnly;
     stopCard();
     s.interrupt();
     control.seekTo(0);
@@ -479,8 +568,9 @@ function boards(s, stopCard) {
     }
     s.el("delete").textContent = "删除";
     rebuild();
+    switching = false;
   }
-  s.on("board", "change", () => choose(s.num("board")));
+  s.on("board", "change", () => choose(s.num("board"), true));
   s.click("new", () => {
     choose(data.boards.push(blank("灵感 " + (data.boards.length + 1))) - 1);
     s.el("title").select();
@@ -598,11 +688,15 @@ function boards(s, stopCard) {
     });
   });
   s.click("prompt", () => carry("15-0", describeBoard(board)));
-  const incoming = receive("boards");
+  const resume = new URLSearchParams(location.search).get("resume");
+  const incoming =
+    receive("boards") ??
+    (/^\d+$/.test(resume) ? { type: "board", index: +resume } : null);
   choose(
     incoming?.type === "board" && data.boards[incoming.index]
       ? incoming.index
       : data.active,
+    true,
   );
   list();
 }

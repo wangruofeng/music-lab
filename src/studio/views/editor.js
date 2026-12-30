@@ -1,8 +1,10 @@
 import { connected, distance } from "../voice-leading.js";
 import { openSection } from "../../song/storage.js";
 import { challenges } from "../../practice/catalog.js";
+import "../../practice/practice.css";
 import {
   evaluate,
+  draftFor,
   challengeKey,
   sketch,
   report,
@@ -51,7 +53,8 @@ import {
   checkProject,
   applyIdea,
 } from "../project.js";
-import { carry, receive } from "../transfer.js";
+import { rememberEdit } from "../../space/last-edit.js";
+import { carry, receiveProject, dismissProject } from "../transfer.js";
 import { inGroup } from "../../data.js";
 import { transport, transportUI, exportUI, roomIR } from "../transport.js";
 import { phrase, sequence } from "../audio.js";
@@ -78,8 +81,18 @@ function editor(s) {
     );
     return;
   }
-  const persistDraft = (data) =>
-    part ? part.update(data) : write(draftKey, data);
+  const viewKey = "musicView:" + draftKey;
+  const previous = part ? {} : read(viewKey, {});
+  const resume = (query.has("resume") || !!history.state?.musicBrowse) && !part;
+  let savedDraft = !part && checkProject(read(draftKey, {}));
+  function persistDraft(data) {
+    if (part) return part.update(data);
+    savedDraft = write(draftKey, data);
+    if (savedDraft) {
+      rememberEdit(draftKey, { query: returnQuery });
+      storeView();
+    }
+  }
   const persisted = part?.project ?? read(draftKey, defaultProject);
   let unavailable = [];
   let project = checkProject(persisted) ? persisted : defaultProject;
@@ -93,11 +106,28 @@ function editor(s) {
     redo = [],
     snapshot = "";
   const mix = makeMix(4);
-  const idea = task < 0 && !part ? receive("11-1") : null;
+  const source = challenges.findIndex((c) => c.slug === query.get("bring"));
+  const idea =
+    task < 0 && !part
+      ? (receiveProject("11-1", checkProject) ??
+        (source >= 0
+          ? {
+              type: "project",
+              name: challenges[source].name,
+              project: draftFor(source),
+              summary: "带入独立副本，保留挑战草稿",
+            }
+          : null))
+      : null;
+  const three = challenges[task]?.slug === "three-notes";
+  const compact = matchMedia(
+    "(max-width:740px), (max-height:500px) and (pointer:coarse)",
+  ).matches;
   const soundInput = idea?.type === "sound";
   const changes =
     idea?.type === "project"
-      ? esc(idea.summary || "从个人空间载入四小节副本")
+      ? esc(idea.summary || "从个人空间载入四小节副本") +
+        (savedDraft ? "。原工作台草稿会先备份" : "")
       : idea?.type === "capture"
         ? esc(idea.summary)
         : idea?.type === "element"
@@ -110,23 +140,29 @@ function editor(s) {
   s.html(`${
     idea
       ? `<div data-id="incoming" class="pane">
- <strong>来自${esc(idea.name)}</strong>${idea.type === "board" ? `<p>以灵感板创建 ${idea.project.bpm} BPM 的四小节工程，替换当前草稿（可撤销）。已有副本保留。${esc(idea.summary)}</p>` : soundInput ? incomingTracks(idea) : `<p>${changes}，速度改为 ${idea.project?.bpm ?? idea.bpm} BPM。可以撤销。</p>`}
- ${toolbar(soundInput ? btn("previewTracks", "试听新增轨") : "", btn("apply", "应用到当前工程", "primary"), btn("cancel", "暂不应用"))}</div>`
+ <strong>来自「${esc(idea.name)}」</strong>${idea.type === "board" ? `<p>以灵感板创建 ${idea.project.bpm} BPM 的四小节工程，替换当前草稿（可撤销）。已有副本保留。${esc(idea.summary)}</p>` : soundInput ? incomingTracks(idea) : `<p>${changes}，速度改为 ${idea.project?.bpm ?? idea.bpm} BPM。可以撤销。</p>`}
+ ${toolbar(soundInput ? btn("previewTracks", "试听新增轨") : "", btn("apply", source >= 0 ? "用挑战副本继续" : "应用到当前工程", "primary"), btn("cancel", source >= 0 ? "打开普通草稿" : "暂不应用"))}</div>`
       : ""
   }
  ${
    task < 0
      ? ""
-     : `<div class="pane practice">
+     : `<div class="pane practice taskBrief">
  <div class="sectionHeading"><strong>${challenges[task].group} · 挑战工作台</strong><a class="studyLink" href="${pathFor("17-" + task)}${returnQuery}">返回拆听与复盘</a></div>
- <div data-id="taskResult" aria-live="polite"></div>
+ <div class="taskLine"><div data-id="taskResult" aria-live="polite"></div>${btn("instructions", "查看条件")}</div>
  <p>${hints[task]}</p>
  ${variation ? btn("pairSong", "编排主题与变奏", "primary") : ""}
  ${note("挑战草稿单独保存，不会改动普通工作台。载入示例可以恢复起始工程，支持撤销。")}
  </div>`
  }
- ${part ? `<div class="pane">${toolbar("<strong>正在编辑 · " + esc(part.name) + "</strong>", back)}${note("修改自动写回这一段，速度跟随整曲。此处试听完整四小节，回到编排听声部进出与淡入淡出。")}</div>` : toolbar(btn("toSong", "加入作品编排"), `<a class="studyLink" href="${pathFor("11-7")}">打开整曲</a>`)}
+ ${part ? `<div class="pane">${toolbar("<strong>正在编辑 · " + esc(part.name) + "</strong>", back)}${note("修改自动写回这一段，速度跟随整曲。此处试听完整四小节，回到编排听声部进出与淡入淡出。")}</div>` : ""}
  <div class="pane editor">
+ <div class="editDock">
+ <div class="editActions">${btn("undo", "撤销")}${btn("redo", "重做")}${btn("settings", "设置")}${btn("expand", "全屏")}</div>
+ <div class="editBars">${seq(4, (i) => toggle("bar" + i, "<span>第 </span>" + (i + 1) + "<span> 小节</span>", i === 0)).join("")}
+ ${three ? toggle("keyboard", "完整键盘") : ""}</div>
+ </div>
+ <div id="editSettings" ${compact ? "hidden" : ""}>
  ${transportUI(project.bpm)}
  ${toolbar(
    select("voice", "旋律音色", voiceNames, project.voice),
@@ -140,26 +176,140 @@ function editor(s) {
  )}
  <div data-id="elementInfo" hidden></div>
  ${selectChords(project.chords)}
- ${toolbar(...seq(4, (i) => toggle("bar" + i, "第 " + (i + 1) + " 小节", i === 0)), check("follow", "跟随播放", false), check("allNotes", "显示半音", false))}
+ ${toolbar(check("follow", "跟随播放", false), check("allNotes", "显示半音", false))}
+ </div>
+ <div class="beatPages">${toggle("firstHalf", "第 1–2 拍", true)}${toggle("secondHalf", "第 3–4 拍")}</div>
  <div class="scrollBox rollBox" tabindex="0" aria-label="可横向滚动的乐谱网格"><div class="roll"></div></div>
  ${toolbar(...["旋律", "和声", "贝斯", "节奏"].map((v, i) => toggle("enabled" + i, v, true)))}
- ${toolbar(btn("copyBar", "复制到下一小节"), btn("clearBar", "清空本小节"), btn("undo", "撤销"), btn("redo", "重做"))}
+ ${toolbar(btn("copyBar", "复制到下一小节"), btn("clearBar", "清空本小节"))}
  ${note("每四格为一拍。每列可写一个旋律音，重复点击删除。音符持续到下一音，最长六格。可用方向键移动，空格切换。底部三行可同时敲击。")}
  </div>
+ ${part ? "" : toolbar(btn("toSong", "加入作品编排"), `<a class="studyLink" href="${pathFor("11-7")}">打开整曲</a>`)}
  ${tracksSection()}
  <h3>作品草稿</h3>
  <div class="tools"><input type="text" maxlength="48" aria-label="作品名称" data-id="title" placeholder="给作品起个名字">${btn("save", "保存副本", "primary")}${btn("empty", "新建空白")}${btn("demo", "载入示例")}</div>
  <div data-id="projects"></div>
  ${toolbar(btn("project", "导出工程 JSON"), '<label class="fileButton">导入工程<input type="file" data-id="import" accept=".json,application/json"></label>', btn("wav", "导出 WAV"), btn("midi", "导出 MIDI"), btn("attribution", "采样署名 TXT"))}
  ${note("当前工程在本机自动保存。工程文件包含四小节音符、鼓点、配器、速度和轨道开关，声音轨仅保存素材版本与参数，不内嵌音频。")}`);
+  const pane = s.$(".editor"),
+    box = s.$(".rollBox");
+  const settings = s.$("#editSettings");
+  if (resume && previous.width === innerWidth)
+    settings.hidden = previous.settings === false;
+  for (let i = 0; i < 4; i++)
+    s.el("bar" + i).ariaLabel = "第 " + (i + 1) + " 小节";
+  s.$(".editActions").prepend(s.el("listen"), s.el("rewind"));
+  s.el("rewind").textContent = "起点";
+  s.el("rewind").ariaLabel = "回到开头";
+  s.el("settings").setAttribute("aria-controls", settings.id);
+  s.el("settings").ariaExpanded = String(!settings.hidden);
+  s.click("settings", (_, b) => {
+    settings.hidden = !settings.hidden;
+    b.ariaExpanded = String(!settings.hidden);
+    pane.scrollTop = 0;
+    if (
+      !pane.classList.contains("isFull") &&
+      pane.getBoundingClientRect().top < 0
+    )
+      pane.scrollIntoView();
+  });
+  function fullscreen(on) {
+    pane.classList.toggle("isFull", on);
+    s.el("expand").textContent = on ? "退出" : "全屏";
+    s.el("expand").ariaPressed = String(on);
+    pane.scrollTop = 0;
+    s.el("expand").focus({ preventScroll: true });
+  }
+  s.click("expand", () => fullscreen(!pane.classList.contains("isFull")));
+  s.on(pane, "keydown", (e) => {
+    if (!pane.classList.contains("isFull")) return;
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") e.stopPropagation();
+    if (e.key !== "Tab") return;
+    const controls = [
+      ...pane.querySelectorAll("button,input,select,[tabindex]"),
+    ].filter(
+      (el) => el.tabIndex >= 0 && !el.disabled && el.getClientRects().length,
+    );
+    const first = controls[0],
+      last = controls.at(-1);
+    if (e.shiftKey ? e.target === first : e.target === last) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
+  });
+  s.on(document, "keydown", (e) => {
+    if (e.key === "Escape" && pane.classList.contains("isFull"))
+      fullscreen(false);
+  });
+  if (task >= 0) {
+    function brief(short) {
+      s.$(".taskBrief").classList.toggle("brief", short);
+      s.el("instructions").ariaExpanded = String(!short);
+      s.el("instructions").textContent = short ? "查看条件" : "收起条件";
+    }
+    brief(compact);
+    s.click("instructions", () =>
+      brief(!s.$(".taskBrief").classList.contains("brief")),
+    );
+  }
+  if (!part && savedDraft && typeof previous.title === "string")
+    s.el("title").value = previous.title;
+  let limited = three && !(resume && previous.keyboard);
+  function updateKeyboard() {
+    if (three) {
+      s.el("keyboard").ariaPressed = String(!limited);
+      s.el("keyboard").textContent = limited ? "完整键盘" : "三音键盘";
+    }
+  }
+  if (three)
+    s.click("keyboard", () => {
+      limited = !limited;
+      if (limited) s.el("allNotes").checked = false;
+      updateKeyboard();
+      grid();
+      box.scrollTop = 0;
+    });
+  const half = () => Math.max(0, box.scrollWidth - box.clientWidth);
+  function turn(second) {
+    box.scrollLeft = second ? half() : 0;
+  }
+  s.click("firstHalf", () => turn(false));
+  s.click("secondHalf", () => turn(true));
+  s.on(box, "scroll", () => {
+    const second = box.scrollLeft > half() / 2;
+    s.el("firstHalf").ariaPressed = String(!second);
+    s.el("secondHalf").ariaPressed = String(second);
+  });
+  function storeView() {
+    if (!savedDraft || part) return;
+    write(viewKey, {
+      bar,
+      scroll: pane.classList.contains("isFull") ? null : scrollY,
+      width: innerWidth,
+      settings: !settings.hidden,
+      title: s.val("title").trim(),
+      keyboard: !limited,
+      top: box.scrollTop,
+      left: box.scrollLeft,
+      follow: s.el("follow").checked,
+      loop: s.el("loop").checked,
+      allNotes: s.el("allNotes").checked,
+    });
+  }
+  s.dispose(storeView);
+  s.on(window, "pagehide", storeView);
   if (part) s.el("tempo").disabled = true;
   else
     s.click("toSong", () =>
-      carry("11-7", {
-        type: "part",
-        name: s.val("title").trim() || "工作台片段",
-        project,
-      }),
+      carry(
+        "11-7",
+        {
+          type: "part",
+          name: s.val("title").trim() || challenges[task]?.name || "工作台片段",
+          project,
+        },
+        query.get("day") === "30" ? returnQuery : "",
+      ),
     );
   if (variation)
     s.click("pairSong", () =>
@@ -210,7 +360,7 @@ function editor(s) {
     const data = JSON.stringify(project);
     if (data !== snapshot) {
       if (snapshot) {
-        undo.push(snapshot);
+        undo.push({ data: snapshot, title: s.val("title") });
         if (undo.length > 100) undo.shift();
         redo = [];
       }
@@ -226,6 +376,7 @@ function editor(s) {
     lastColumn = pos;
     if (playing && s.el("follow").checked && bar !== Math.floor(pos / 16))
       showBar(Math.floor(pos / 16));
+    if (playing && s.el("follow").checked && pos % 8 === 0) turn(pos % 16 >= 8);
     s.all("[data-col]").forEach((c) =>
       c.classList.toggle(
         "stepNow",
@@ -261,7 +412,10 @@ function editor(s) {
     notes = s.el("allNotes").checked
       ? seq(32, (i) => 79 - i)
       : [
-          ...new Set([...rows, ...project.notes[bar].filter((n) => n != null)]),
+          ...new Set([
+            ...(limited ? [64, 62, 60] : rows),
+            ...project.notes[bar].filter((n) => n != null),
+          ]),
         ].sort((a, b) => b - a);
     const labels = [...notes.map((n) => pitch(n)), "底鼓", "军鼓", "踩镲"];
     const cell = (r, k) =>
@@ -388,7 +542,11 @@ function editor(s) {
       persist();
     });
   });
-  s.on("allNotes", "change", grid);
+  s.on("allNotes", "change", () => {
+    limited = false;
+    updateKeyboard();
+    grid();
+  });
   s.on("tempo", "input", () => {
     project.bpm = s.num("tempo");
   });
@@ -416,18 +574,15 @@ function editor(s) {
     persist();
     control.rebuild();
   });
-  s.click("undo", () => {
-    if (undo.length) {
-      redo.push(snapshot);
-      restore(JSON.parse(undo.pop()), true);
-    }
-  });
-  s.click("redo", () => {
-    if (redo.length) {
-      undo.push(snapshot);
-      restore(JSON.parse(redo.pop()), true);
-    }
-  });
+  function travel(from, to) {
+    if (!from.length) return;
+    to.push({ data: snapshot, title: s.val("title") });
+    const previous = from.pop();
+    s.el("title").value = previous.title;
+    restore(JSON.parse(previous.data), true);
+  }
+  s.click("undo", () => travel(undo, redo));
+  s.click("redo", () => travel(redo, undo));
   function shelf() {
     s.el("projects").innerHTML = stored
       .map(
@@ -462,6 +617,7 @@ function editor(s) {
       data: structuredClone(project),
     });
     write("studioProjects", stored);
+    if (!part) persistDraft(project);
     shelf();
   });
   s.click("empty", () => {
@@ -508,24 +664,67 @@ function editor(s) {
     if (soundInput)
       s.click("previewTracks", () => previewTracks(s, idea, project.bpm));
     s.click("apply", () => {
+      if (idea.type === "project") {
+        if (
+          savedDraft &&
+          JSON.stringify(project) !== JSON.stringify(idea.project)
+        ) {
+          const backup = {
+            title: (
+              "带入前 · " + (s.val("title").trim() || "四小节草稿")
+            ).slice(0, 48),
+            data: structuredClone(project),
+          };
+          const copies = [backup, ...stored];
+          if (!write("studioProjects", copies))
+            throw new Error("无法备份草稿，请先导出工程并清理空间。");
+          stored = copies;
+          shelf();
+        }
+      }
       bar = 0;
       restore(
         idea.type === "project"
           ? structuredClone(idea.project)
           : applyIdea(project, idea),
       );
+      if (idea.type === "project") {
+        s.el("title").value = String(idea.name).slice(0, 48);
+        if (!savedDraft) persistDraft(project);
+        else storeView();
+      }
+      dismissProject();
       s.el("incoming").remove();
       s.el("listen").focus();
     });
     s.click("cancel", () => {
       if (s.el("previewTracks")?.ariaPressed === "true") s.pause();
+      dismissProject();
       s.el("incoming").remove();
       s.el("listen").focus();
     });
   }
   shelf();
   persist();
-  showBar(0);
+  if (resume) {
+    for (const key of ["follow", "loop", "allNotes"])
+      if (typeof previous[key] === "boolean") s.el(key).checked = previous[key];
+    if (Number.isInteger(previous.bar) && previous.bar >= 0 && previous.bar < 4)
+      bar = previous.bar;
+  }
+  updateKeyboard();
+  showBar(bar);
+  if (resume) {
+    control.seekTo(bar / 4);
+    requestAnimationFrame(() => {
+      if (s.signal.aborted) return;
+      box.scrollTo(previous.left || 0, previous.top || 0);
+      if (history.state?.musicBrowse) return;
+      if (previous.width === innerWidth && Number.isFinite(previous.scroll))
+        scrollTo(0, previous.scroll);
+      else if (compact) pane.scrollIntoView();
+    });
+  }
 }
 const patterns = [
   ["上行与回落", [60, 62, 64, 65, 67, 69, 67, 64]],

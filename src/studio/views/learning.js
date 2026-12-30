@@ -26,7 +26,8 @@ function route(s) {
     ),
   );
   const pending = () => course.findIndex((day, n) => !completed.has(n));
-  let current = dayIndex(new URLSearchParams(location.search)) ?? Math.max(0, pending());
+  let current =
+    dayIndex(new URLSearchParams(location.search)) ?? Math.max(0, pending());
   s.html(`<div class="pane" data-pager><div class="sectionHeading"><strong data-id="summary"></strong>${btn("today", "定位未完成")}</div>
  <div class="calendar">${course.map(([name], i) => `<button data-day="${i}" title="${name}" aria-label="第 ${i + 1} 天 ${name}">${i + 1}</button>`).join("")}</div>
  <div class="dayCard" data-id="day"></div>
@@ -39,6 +40,7 @@ function route(s) {
       history.replaceState(history.state, "", url);
     }
     const [title, links, goal] = course[current];
+    write("musicLastStudy", { id: "13-1", query: "day=" + (current + 1) });
     s.el("summary").textContent =
       "已完成 " + completed.size + " / " + course.length + " 天";
     s.el("today").disabled = pending() < 0;

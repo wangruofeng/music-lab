@@ -1,3 +1,5 @@
+import { rememberEdit } from "../space/last-edit.js";
+import { read } from "../studio/ui.js";
 import Analyse from "./analyse.worker.js?worker&inline";
 import { capture, limit } from "./record.js";
 import { playNotes } from "./player.js";
@@ -188,6 +190,7 @@ export function recorder(s) {
     el("saveState").textContent = "保存中…";
     try {
       await saveTake(take, pending ? original : null);
+      rememberEdit("take", { id: take.id, title: take.name });
       if (rev !== revision || s.signal.aborted) return;
       pending = false;
       el("saveState").textContent = "已保存到本机";
@@ -610,6 +613,7 @@ export function recorder(s) {
     take.tracks = [{ name: "单音旋律", raw: [], notes: [], drums: false }];
     if (s.signal.aborted) {
       await saveTake(take, file);
+      rememberEdit("take", { id: take.id, title: take.name });
       return;
     }
     display(take, file, buffer);
@@ -766,6 +770,7 @@ export function recorder(s) {
     try {
       if (b.hasAttribute("data-delete")) {
         await deleteTake(take.id);
+        if (read("musicLastEdit", {}).id === take.id) rememberEdit("");
         if (current?.id === take.id) {
           ++revision;
           current = original = audio = null;
@@ -792,7 +797,8 @@ export function recorder(s) {
     }
   });
   s.dispose(() => worker?.terminate());
-  const incoming = receive("11-6");
+  const id = new URLSearchParams(location.search).get("take");
+  const incoming = receive("11-6") ?? (id ? { type: "take", id } : null);
   refresh()
     .then(() => {
       if (s.signal.aborted || incoming?.type !== "take" || busy) return;

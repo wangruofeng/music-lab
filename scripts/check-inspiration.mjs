@@ -85,8 +85,16 @@ export async function checkInspiration({
       try {
         await open("sounds", ".soundLibrary");
         const access = p.locator('select[name="access"]');
-        const count = async (n) =>
-          assert.equal(await p.locator("[data-sound]").count(), n);
+        const count = async (n) => {
+          assert.equal(
+            await p.locator("[data-sound]").count(),
+            Math.min(n, 48),
+          );
+          assert.equal(
+            await p.innerText(".soundSummary [role=status]"),
+            n + " 条声音",
+          );
+        };
         await count(504);
         for (const [key, n] of [
           ["original", 32],
@@ -518,6 +526,7 @@ export async function checkInspiration({
     await check("声音库布局 " + width, async () => {
       await size(width);
       await open("sounds", ".soundLibrary");
+      if (width <= 740) await p.click("[data-filters]");
       await p.click(".soundMore summary");
       await p.click("[data-topics]");
       await p.click('[data-topic="foley"]');

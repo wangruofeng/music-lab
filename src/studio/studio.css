@@ -2870,3 +2870,236 @@ button.exportPending .ui-icon {
   .elementLab .tools :is([data-id="new"],[data-id="delete"]) { padding-inline: 10px; }
   .elementLab .field:has(:is([data-id="board"],[data-id="template"])) { min-width: 0; }
 }
+
+/* 工作台的常用操作随网格移动，展开的参数区可以独立收起。 */
+.editDock {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--mist);
+  padding: 8px 0;
+  display: grid;
+  gap: 8px;
+}
+.editActions,
+.editBars,
+.taskLine,
+.beatPages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.editActions [data-id="settings"],
+.editBars [data-id="keyboard"] {
+  margin-left: auto;
+}
+.editActions [aria-expanded="true"],
+.soundSummary [aria-pressed="true"] {
+  color: var(--leaf);
+  background: var(--soft);
+}
+.taskBrief .sectionHeading {
+  margin-bottom: 10px;
+}
+.taskBrief .prReport {
+  margin: 0;
+  max-width: 550px;
+}
+.taskLine {
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.taskLine [data-id="taskResult"] {
+  flex: 1;
+  min-width: 0;
+}
+.taskBrief.brief :is(.prReport > div, p, small) {
+  display: none;
+}
+.taskBrief.brief .prReport {
+  margin: 0;
+  padding: 6px 0;
+}
+.taskBrief.brief .taskLine {
+  align-items: center;
+}
+.beatPages {
+  display: none;
+}
+body:has(.editor.isFull) {
+  overflow: hidden;
+}
+.workshop .pane.editor.isFull {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  z-index: 1000;
+  border-radius: 0;
+  margin: 0;
+  overscroll-behavior: contain;
+  padding: max(8px, env(safe-area-inset-top))
+    max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
+    max(10px, env(safe-area-inset-left));
+}
+.editor.isFull .rollBox {
+  max-height: calc(100dvh - 150px);
+}
+.editor.isFull .roll .step {
+  height: 34px;
+}
+.editor .roll b {
+  align-self: stretch;
+  display: grid;
+  place-content: center;
+}
+.editor .roll span {
+  position: sticky;
+  top: 0;
+  background: var(--mist);
+  z-index: 3;
+}
+.editor .rollBox {
+  padding-inline: 0;
+  scroll-padding: 26px 0 0 52px;
+}
+.editor .roll .step:focus-visible {
+  outline-offset: 0;
+}
+.loadMore {
+  display: block;
+  margin: 22px auto;
+}
+.loadMore[hidden] {
+  display: none;
+}
+.pinStatus:not(:empty) {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 4;
+  color: var(--leaf);
+  padding: 8px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 740px), (max-height: 500px) and (pointer: coarse) {
+  .workshop:has(.editor) > small {
+    display: none;
+  }
+  .workshop:has(.editor) > h1 {
+    font-size: 24px;
+    margin: 8px 0;
+  }
+  .workshop:has(.editor) > p {
+    margin: 6px 0 12px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .workshop:has(.editor) > .trail {
+    margin: 0 0 10px;
+  }
+  .workshop .pane:is(.editor, .taskBrief) {
+    padding: 10px;
+  }
+  .workshop .taskBrief .sectionHeading {
+    margin: 0 0 6px;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .taskBrief:not(.brief) .taskLine [data-id="taskResult"] {
+    flex-basis: 100%;
+  }
+  .workshop .taskBrief + .editor {
+    margin-top: 10px;
+  }
+  .workshop .editDock {
+    gap: 6px;
+    padding: 6px 0 8px;
+  }
+  .editActions,
+  .editBars {
+    display: grid;
+    gap: 5px;
+    grid-template-columns: 1.48fr repeat(5, 1fr);
+  }
+  .editBars {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .editBars:has([data-id="keyboard"]) {
+    grid-template-columns: repeat(4, 1fr) 1.8fr;
+  }
+  .editBars span {
+    display: none;
+  }
+  .workshop .editDock button,
+  .workshop .beatPages button {
+    margin: 0;
+    min-height: 39px;
+    padding: 6px 0;
+    gap: 3px;
+    font-size: 13px;
+  }
+  .editActions .ui-icon {
+    width: 14px;
+    height: 14px;
+  }
+  .editor .roll {
+    grid-template-columns: 36px repeat(16, minmax(28px, 1fr));
+    min-width: 0;
+    gap: 4px;
+  }
+  .workshop .editor .roll .step {
+    height: 36px;
+  }
+  .editor .rollBox {
+    max-height: min(56dvh, 490px);
+    scroll-padding-left: 40px;
+  }
+  .editor .tools {
+    gap: 8px;
+  }
+  .editor .tools button {
+    padding-inline: 10px;
+  }
+  .pinStatus:not(:empty) {
+    top: 104px;
+  }
+}
+@media (max-width: 626px) {
+  .beatPages {
+    display: flex;
+    margin-bottom: 6px;
+  }
+  .beatPages button {
+    flex: 1;
+  }
+  .editor .roll {
+    width: calc(200% - 36px);
+    grid-template-columns: 36px repeat(16, minmax(0, 1fr));
+  }
+  .editor.isFull .rollBox {
+    max-height: calc(100dvh - 179px);
+  }
+}
+@media (max-width: 370px) {
+  .editActions .ui-icon {
+    display: none;
+  }
+  .workshop .editDock button {
+    font-size: 12px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .editor.isFull .editDock {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 12px;
+  }
+  .editor.isFull .rollBox {
+    max-height: calc(100dvh - 86px);
+  }
+  .workshop .editor.isFull .roll .step {
+    height: 32px;
+  }
+}
