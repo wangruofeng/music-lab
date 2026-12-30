@@ -25,3 +25,9 @@ description: 从本机 Music Lab 为音频、播客、短视频、录屏和宣�
 以 `usable`、实时用途校验和导出署名为准。曲风示范、教学曲、乐器试听和受限录音仅用于选型。乐器可通过元素的 voice 或 tone 演奏。图鉴选段、数据集和乐器采样有各自的许可，保留 credits.txt。只接受项目内真实 ID，禁止从静态目录绕过用途限制。
 
 保留用户的工作流。纯音频按指定采样率和交付格式处理。视频先确定事件切点，避免提示音遮挡关键词，给有同期声的地方留空。交给剪辑工程时，混音与分轨二选一，避免叠加两次。检查 manifest.json 的 onsetAt、峰值及帧数，核对实际起音和文件时长，能试听时抽听起止和接缝。把音频、可编辑文件、署名及使用建议放在调用项目中，避免改动原素材或网站发布目录。
+
+## 视频作品定稿
+
+compose、breakdown 和 stems 在 manifest.json 的 artifacts.files 登记本次输出的 SHA-256。把编曲输出放入独立的 studio-work/作品/ 子目录，交付时保留 song.json、song.mid、timeline.json、credits.txt、母带和独立分轨。分轨可无损转为 FLAC 并沿用基名。rf-video-archive 只在归档校验通过后处理已登记的中间件，分轨需要解码一致或同内容归档。不要将本机授权原件放进缓存。
+
+旧版可用 `node "$CLI" verify-master 编曲目录` 在临时目录用原预设重新处理 song.wav，与 master.wav 比较摘要，不覆盖输入。旧编曲产物用原简报和预设另行 compose 后交给创作台 compact --replay 复核。不能以文件名或试听相似替代一致性检查。

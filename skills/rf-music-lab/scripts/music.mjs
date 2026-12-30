@@ -1,8 +1,10 @@
+import { tmpdir } from "node:os";
 import { verifyIndex } from "./index-check.mjs";
 import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
 import {
   readFile,
+  readdir,
   writeFile,
   mkdir,
   mkdtemp,
@@ -25,6 +27,7 @@ const help = `Music Lab · 音乐灵感与素材
   compose brief.json --out 新目录 [--preset warm|wide|clean]
   breakdown song.json --out 新目录 [--preset warm|wide|clean]
   stems song.json --out 新目录 [--preset warm|wide|clean]
+  verify-master 编曲目录
   quality song.json --out 新目录
   choreography song.json --out 新目录
   info
@@ -53,6 +56,18 @@ async function output(path, produce) {
   const work = await mkdtemp(join(parent, ".music-lab-"));
   try {
     const result = await produce(work);
+    if (result.preset && Array.isArray(result.audio)) {
+      // Only files created inside this invocation's fresh staging directory.
+      const files = {};
+      for (const name of (await readdir(work)).sort()) {
+        const file = join(work, name);
+        if (!(await lstat(file)).isFile()) continue;
+        files[name] = createHash("sha256")
+          .update(await readFile(file))
+          .digest("hex");
+      }
+      result.artifacts = { type: "music-lab/1", files };
+    }
     await writeFile(join(work, "manifest.json"), json(result));
     await ensureNew();
     await rename(work, out);
@@ -154,6 +169,36 @@ async function main() {
   if (!command || command === "--help" || command === "help") {
     console.log(help);
     return;
+  }
+  if (command === "verify-master") {
+    if (args.length !== 1) throw Error("需要编曲目录");
+    const dir = resolve(args[0]);
+    const { preset, duration } = JSON.parse(
+      await readFile(join(dir, "manifest.json"), "utf8"),
+    );
+    if (
+      !["warm", "wide", "clean"].includes(preset) ||
+      !Number.isFinite(duration) ||
+      duration <= 0 ||
+      duration > 3600
+    )
+      throw Error("无效母带参数");
+    const { master } = await import("./song-tools.mjs");
+    const temp = await mkdtemp(join(tmpdir(), "music-remaster-"));
+    const sha = (data) => createHash("sha256").update(data).digest("hex");
+    try {
+      const song = await readFile(join(dir, "song.wav"));
+      await writeFile(join(temp, "song.wav"), song);
+      master(temp, preset, duration);
+      const output = sha(await readFile(join(temp, "master.wav")));
+      return {
+        input: sha(song),
+        output,
+        ok: output === sha(await readFile(join(dir, "master.wav"))),
+      };
+    } finally {
+      await rm(temp, { recursive: true, force: true });
+    }
   }
   verifyIndex();
   if (
