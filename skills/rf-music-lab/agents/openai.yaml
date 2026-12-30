@@ -1,4 +1,4 @@
 interface:
   display_name: "Music Lab · 音乐灵感与素材"
-  short_description: "从音乐实验室查找声音、乐理和配方，为音频与视频制作可编辑素材"
+  short_description: "检索音乐素材与配方，编排整曲并导出分轨、署名和录屏动作表"
   default_prompt: "用 $rf-music-lab 为我的视频挑选声音和配乐方向，并按时间点输出可用素材与署名。"

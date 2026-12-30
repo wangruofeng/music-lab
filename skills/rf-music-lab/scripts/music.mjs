@@ -22,6 +22,11 @@ import { wav } from "../../../src/studio/music.js";
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const json = (x) => JSON.stringify(x, null, 2) + "\n";
 const help = `Music Lab · 音乐灵感与素材
+  compose brief.json --out 新目录 [--preset warm|wide|clean]
+  breakdown song.json --out 新目录 [--preset warm|wide|clean]
+  stems song.json --out 新目录 [--preset warm|wide|clean]
+  quality song.json --out 新目录
+  choreography song.json --out 新目录
   info
   find [关键词...] [--type ${types.join("|")}] [--usable] [--source by|cc0|program] [--min 秒] [--max 秒] [--limit 8]
   show ID
@@ -29,7 +34,7 @@ const help = `Music Lab · 音乐灵感与素材
   render 计划.json --out 新目录
   check 计划.json
   score 计划.json --out 新目录
-除 help 外均输出 JSON。计划见 references/production.md。路径相对调用者的当前目录。`;
+除 help 外均输出 JSON。时间线见 references/production.md，整曲见 references/song.md。路径相对调用者的当前目录。`;
 
 async function output(path, produce) {
   if (!path) throw new Error("请用 --out 指定一个新目录");
@@ -151,6 +156,26 @@ async function main() {
     return;
   }
   verifyIndex();
+  if (
+    ["choreography", "compose", "breakdown", "stems", "quality"].includes(
+      command,
+    )
+  ) {
+    const { values, positionals } = parseArgs({
+      args,
+      allowPositionals: true,
+      options: { out: { type: "string" }, preset: { type: "string" } },
+    });
+    const { bundle } = await import("./song-tools.mjs");
+    const data = JSON.parse(await readFile(positionals[0], "utf8"));
+    if (command === "choreography") {
+      const { exportActions } = await import("./choreography.mjs");
+      return output(values.out, (dir) => exportActions(data, dir));
+    }
+    return output(values.out, (dir) =>
+      bundle(command, data, dir, values.preset),
+    );
+  }
   const options = {};
   const flags =
     command === "find"

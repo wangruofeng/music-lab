@@ -67,7 +67,7 @@
             <button type="button" id="clearSearch" aria-label="清空搜索" hidden></button>
           </div>
           <button type="button" id="closeSearch" aria-label="关闭搜索">
-            <kbd>Esc</kbd><span>取消</span>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg><span>取消</span>
           </button>
         </div>
         <div class="searchFilters" role="group" aria-label="结果分类" hidden></div>
@@ -84,7 +84,49 @@
         <span class="sr" role="status"></span>
       </dialog>
     </header>
-    <main></main>
+    <main>
+      <div id="startup" hidden>
+        <span role="status"></span>
+        <button type="button" hidden>重新加载</button>
+      </div>
+    </main>
     <script type="module" src="/src/main.js"></script>
+    <script>
+      // 入口模块本身也可能加载失败。首屏渲染替换 main 内容后即撤销兜底。
+      (() => {
+        const panel = document.getElementById("startup");
+        const message = panel.querySelector("span");
+        const retry = panel.querySelector("button");
+        retry.onclick = () => location.reload();
+
+        function show(text, canRetry = false) {
+          panel.hidden = false;
+          message.textContent = text;
+          retry.hidden = !canRetry;
+        }
+        const slow = setTimeout(() => show("正在打开 Music Lab…"), 3000);
+        const timeout = setTimeout(() => {
+          show("加载时间较长，可以继续等待或重新加载。", true);
+        }, 10000);
+
+        function failed(event) {
+          if (event.target instanceof HTMLScriptElement && event.target.type === "module") {
+            stop();
+            show("页面加载失败，请检查网络后重试。", true);
+          }
+        }
+        function stop() {
+          clearTimeout(slow);
+          clearTimeout(timeout);
+          window.removeEventListener("error", failed, true);
+          observer.disconnect();
+        }
+        const observer = new MutationObserver(() => {
+          if (!panel.isConnected) stop();
+        });
+        observer.observe(panel.parentNode, { childList: true });
+        window.addEventListener("error", failed, true);
+      })();
+    </script>
   </body>
 </html>

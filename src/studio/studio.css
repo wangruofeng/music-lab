@@ -118,12 +118,28 @@ button:disabled {
   padding: 16px 0 22px;
 }
 .navBar nav {
-  position: relative;
+  flex: 1;
+  gap: 8px;
+  white-space: nowrap;
   padding-block: 6px;
   min-width: 0;
+  /* 收窄后到 ResizeObserver 重排前，旧链接不能撑宽页面。留出键盘焦点轮廓。 */
+  overflow: clip;
+  overflow-clip-margin: 4px;
 }
 .navBar nav a {
-  padding: 6px 12px;
+  flex: none;
+  padding: 6px 11px;
+  border-radius: 8px;
+}
+.navBar nav a[aria-current] {
+  background: #303030;
+  color: white;
+  font-weight: 600;
+}
+.navBar nav a:not([aria-current]):hover {
+  background: #f1f2f4;
+  color: #242424;
 }
 #browse {
   flex: none;
@@ -143,39 +159,65 @@ main {
 #directory {
   position: absolute;
   z-index: 12;
-  top: 72px;
-  left: clamp(14px, 3vw, 28px);
-  right: clamp(14px, 3vw, 28px);
+  top: calc(100% - 12px);
+  inset-inline: 0;
   padding: 20px 24px;
   border: 1px solid var(--line);
   box-shadow: 0 12px 32px #131e181a;
   background: white;
   border-radius: 14px;
-  max-height: 68vh;
+  max-height: calc(100vh - 156px);
+  max-height: calc(100dvh - 156px);
+  overscroll-behavior: contain;
+  scroll-padding: 10px;
   overflow: auto;
 }
 .directory {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  text-align: left;
 }
-.directory h3 {
+.directory > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.directory > div > h3 {
+  margin: 0 0 3px;
+  padding: 0 10px 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--leaf);
   font-size: 14px;
-  color: var(--sub);
-  margin: 0 0 10px 10px;
-  font-weight: 500;
+  font-weight: 600;
 }
 .directory a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-radius: 7px;
+  gap: 6px;
+  border-radius: 6px;
   padding: 7px 10px;
-  margin-top: 5px;
+  min-height: 38px;
+  font-size: 14px;
+}
+.directory small {
+  flex: none;
+  font-size: 13px;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
 }
 .directory a:hover,
 .directory a:focus-visible {
   background: var(--mist);
+}
+.directory a[aria-current] {
+  background: var(--soft);
+  color: var(--leaf);
+  font-weight: 600;
+}
+.knowledgeView .directory {
+  margin-top: 20px;
 }
 .shortcut,
 .shortcuts,
@@ -546,7 +588,7 @@ article > .tools button[aria-pressed="true"] {
     padding: 12px 0 16px;
   }
   #directory {
-    top: 64px;
+    top: calc(100% - 6px);
   }
 }
 @media (max-width: 720px) {
@@ -580,25 +622,26 @@ article > .tools button[aria-pressed="true"] {
     gap: 8px;
   }
   .directory {
-    gap: 10px;
+    gap: 18px 12px;
   }
   .directory a,
-  .directory h3 {
+  .directory > div > h3 {
+    padding-inline: 5px;
     font-size: 13px;
   }
-  .directory a {
-    padding: 7px 5px;
-  }
-  .directory h3 {
-    margin-left: 5px;
+  .directory small {
+    font-size: 12px;
   }
   #directory {
-    padding: 14px;
+    padding: 14px 10px;
   }
   .workshop .field select,
   .workshop textarea,
   .workshop input[type="text"] {
     font-size: 16px;
+  }
+  .navBar nav {
+    gap: 6px;
   }
   .navBar nav a {
     padding: 7px 10px;

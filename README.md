@@ -157,6 +157,10 @@
 
 继续开发时，从[音乐素材架构与实施路线](./docs/音乐素材架构与实施路线.md)查看当前进度、跨库对比的首批用例、声音场景设计和扩库验收清单。
 
+### 页面导航
+
+顶部按可用宽度显示常用栏目。窄屏下，点「目录」可找到完整分组和灵感板。焦点在栏目链接上时，用左右方向键移动焦点，按 Enter 打开。焦点在「目录」按钮上时，按向下键可直接进入目录。
+
 ### 搜索
 
 点击顶部搜索框，或在输入框外按 `/`、`⌘ K`（Windows 用 `Ctrl K`）。可以搜「爵士 钢琴」这样的组合，也可以用英文名、音乐术语和音乐人姓名。
@@ -195,6 +199,8 @@ node "$CLI" render skills/rf-music-lab/references/rain.json --out audio-work/rai
 
 渲染包包含整段 WAV、独立分轨、返修计划、剪辑时间点和署名。音乐元素另有 MIDI 与四小节工程。单独使用一条分轨时，按它的入场时间放置，保留对应来源。参阅[技能使用与维护指南](./docs/音乐素材技能使用与维护.md)和[时间线参数](./skills/rf-music-lab/references/production.md)。
 
+如果要制作整曲或交接录屏动作，先看[整曲工程与动作时间表](./docs/音乐素材技能使用与维护.md#整曲工程与动作时间表)。创作简报、作品编排工程和上面的音效时间线使用不同的 JSON 格式。
+
 ## 本地运行
 
 使用 Node.js 20.19+（20.x）或 22.12 及以上版本，在项目根目录运行以下命令。
@@ -224,6 +230,7 @@ npm run test:browser -- --all-widths --all-elements
 
 | 参数 | 验证内容 |
 | --- | --- |
+| `--startup` | 构建缓存规则、慢加载提示、实验按需加载、快速切页与失败重试 |
 | `--dissection` | 分段、独听、循环、换和弦与失败重试 |
 | `--elements --all-elements` | 灵感板、工作台联动及全部 190 条配方的播放信号 |
 | `--practice` | 听写、错题重练、视唱与创作挑战 |
@@ -238,16 +245,19 @@ npm run test:browser -- --all-widths --all-elements
 
 Cloudflare Workers Builds 已连接 GitHub 仓库 `wangruofeng/music-lab`。推送到 `main` 后，Cloudflare 在仓库根目录运行 `npm run build`，再通过 `npx wrangler deploy` 发布到[正式站](https://music-lab.wangruofeng007.com/)。其他分支使用预览构建。
 
+[Vite 构建配置](./vite.config.js)按本次产物生成 `dist/_headers`，为带内容哈希的 JS 和 CSS 设置一年缓存。HTML、音频和失效路径返回的页面沿用默认校验策略。修改构建文件名或输出目录时，请运行[启动与缓存验收](./docs/验收.md#启动与缓存)。
+
 ## 项目结构
 
 | 路径 | 职责 |
 | --- | --- |
 | [src/data.js](./src/data.js)、[src/studio/catalog.js](./src/studio/catalog.js) | 汇总栏目、条目、固定编号和工具入口 |
-| [src/main.js](./src/main.js)、[src/studio/shelf.js](./src/studio/shelf.js) | 路由、收藏、学习记录和关联推荐 |
+| [src/main.js](./src/main.js)、[src/navigation.js](./src/navigation.js) | 页面切换、顶部导航和分组目录 |
+| [src/studio/shelf.js](./src/studio/shelf.js) | 收藏、学习记录和关联推荐 |
 | [src/search.js](./src/search.js)、[src/search-view.js](./src/search-view.js) | 搜索匹配、结果面板和词典筛选 |
 | [src/art.js](./src/art.js)、[src/theory.js](./src/theory.js) | 卡片插图和可试听的基础乐理图 |
 | [src/lab.js](./src/lab.js)、[src/studio/foundations.js](./src/studio/foundations.js) | 基础实验、乐器、钢琴、鼓机与节拍器 |
-| [src/studio/views/](./src/studio/views/) | 各实验页面，按交互类型注册 |
+| [src/studio/index.js](./src/studio/index.js)、[src/studio/views/](./src/studio/views/) | 按交互类型分派实验，首次进入时加载对应界面 |
 | [src/studio/audio.js](./src/studio/audio.js)、[src/studio/transport.js](./src/studio/transport.js) | Web Audio 采样、调度、独立轨渲染和混音 |
 | [src/studio/dissection/](./src/studio/dissection/)、[拆听界面](./src/studio/views/dissection.js) | 教学曲谱、段落与五声部渲染 |
 | [src/sounds/](./src/sounds/)、[src/elements/](./src/elements/) | 声音与许可、场景、音乐元素、灵感板 |
@@ -273,7 +283,7 @@ Cloudflare Workers Builds 已连接 GitHub 仓库 `wangruofeng/music-lab`。推�
 栏目和条目仍用从零开始的固定编号关联素材、学习进度和旧书签。新增内容时，在数据列表和 [src/routes.js](./src/routes.js) 的对应栏目末尾同步追加条目与路径名。修改展示名称时保留已有路径。站内链接使用 `groupPath(g)` 和 `pathFor(id)` 生成。
 
 - 声音图鉴使用独立的 `sound:<slug>` 标识。初始版本见 [entries.json](./src/sounds/entries.json)，新增档案按分类放在 [library](./src/sounds/library/)，在 `public/sounds/` 放入同名 MP3。更换声音或乐器的试听文件后，运行 `npm run index:sounds` 更新波形、响度和听感特征。保留已发布的 slug，路由和搜索随目录自动更新。
-- 新增互动实验时，在 `src/studio/catalog.js` 追加定义，在 `src/studio/views/` 导出对应的 `views` 映射，同时补齐卡片插图、相关链接和测试。
+- 新增互动实验时，在 `src/studio/catalog.js` 追加定义，在 `src/studio/views/` 导出对应的 `views` 映射，并在 `src/studio/index.js` 为该 `type` 注册动态导入。使用同一界面的变体共享入口。补齐卡片插图、相关链接和测试后，运行全页巡检确认没有遗漏。
 - 乐器的说明、家族与音域位于 [src/studio/instruments.js](./src/studio/instruments.js)。图片、音源和署名按 [素材说明](./docs/素材与谱例.md) 维护。变调试听前需核对采样的实际基音。
 - 曲风的前 20 条档案见 [src/genres.js](./src/genres.js)，后续条目见 [src/genre-expansion.js](./src/genre-expansion.js)。新曲风追加到最后，配套高清图 `N.webp`、缩略图 `N-sm.webp` 和 15～30 秒的试听 `N.mp3`。修改试听后运行 `npm run index:audio` 重建 [声音特征索引](./src/studio/listening-index.json)。详情逻辑见 [src/genre-view.js](./src/genre-view.js)。
 - 添加或移除内容时同步更新本页统计。运行素材检查后仍需实际听辨、查看图片、核实来源，并在小屏复核操作。

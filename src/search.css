@@ -83,7 +83,7 @@ html:has(#siteSearch[open]) {
   flex: 1;
   min-width: 0;
   gap: 11px;
-  border-radius: 10px;
+  border-radius: 5px;
   padding: 0 5px;
   color: var(--sub);
 }
@@ -94,6 +94,13 @@ html:has(#siteSearch[open]) {
   .searchField:focus-within {
     outline: 1.5px solid #82aa9c;
     outline-offset: 4px;
+  }
+  #closeSearch {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
   }
   .searchBar {
     gap: 19px;
@@ -116,6 +123,9 @@ html:has(#siteSearch[open]) {
   outline: none;
   appearance: none;
 }
+.searchField input::placeholder {
+  font-size: 16px;
+}
 .searchField input::-webkit-search-cancel-button {
   display: none;
 }
@@ -136,7 +146,7 @@ html:has(#siteSearch[open]) {
   display: none;
 }
 #clearSearch:hover,
-#closeSearch:hover kbd {
+#closeSearch:hover {
   background: var(--mist);
   color: var(--ink);
 }
@@ -425,7 +435,7 @@ html:has(#siteSearch[open]) {
     color: var(--leaf);
     white-space: nowrap;
   }
-  #closeSearch kbd,
+  #closeSearch svg,
   .searchFooter,
   .searchGroup,
   .searchRow a > svg {

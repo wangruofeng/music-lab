@@ -1,10 +1,8 @@
 import { drills, challenges } from "../practice/catalog.js";
-import { elements } from "../elements/catalog.js";
 import { pieces } from "./dissection/pieces.js";
 import { favorites, listened, mergeSounds } from "../sounds/shelf.js";
-import { sounds, soundById } from "../sounds/catalog.js";
-import { groupPath, pathFor } from "../routes.js";
-import { byId, items, groups, inGroup } from "../data.js";
+import { soundById } from "../sounds/catalog.js";
+import { byId, items, inGroup } from "../data.js";
 import { read, write, saveFile, icon, link } from "./ui.js";
 import { genres } from "../genres.js";
 
@@ -161,15 +159,6 @@ export function related(item) {
         .map((x) => x.id),
     );
   return valid(links).filter((x) => x !== id);
-}
-export const sections = [
-  ["从听到懂", [0, 1, 3, 4]],
-  ["乐器与曲风", [2, 5, 7, 14, 16]],
-  ["写作与编曲", [8, 9, 10, 11]],
-  ["练习与工具", [6, 12, 17, 13, 15]],
-];
-export function directory() {
-  return `<div class="directory">${sections.map(([name, numbers]) => `<div><h3>${name}</h3>${numbers.map((n) => `<a href="${groupPath(n)}">${groups[n]} <small>${inGroup(n).length}</small></a>`).join("")}${numbers.includes(2) ? `<a href="${pathFor("sounds")}">声音图鉴 <small>${sounds.length}</small></a><a href="/elements">音乐元素与创作技法 <small>${elements.length}</small></a><a href="/boards">我的灵感板</a>` : ""}</div>`).join("")}</div>`;
 }
 let libraryTab,
   spaceMessage = "";

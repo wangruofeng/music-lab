@@ -1,3 +1,4 @@
+import { checkStartup } from "./check-startup.mjs";
 import { checkSpace } from "./check-space.mjs";
 import {checkArrangement} from "./check-song.mjs";
 import {checkRecorder} from "./check-recorder.mjs";
@@ -1413,8 +1414,9 @@ async function checkSite() {
 }
 try {
   console.log("浏览器已启动", engine.name());
-  const scope=["--inspiration","--dissection","--elements","--practice","--recorder","--song","--space"].find(x=>argv.includes(x));
+  const scope=["--startup","--inspiration","--dissection","--elements","--practice","--recorder","--song","--space"].find(x=>argv.includes(x));
   const api={p,id,click,select,range,check,sound,verify,size,go,url,download};
+  if(!scope||scope==="--startup")await checkStartup(api);
   if(!scope)await checkSite();
   if(!scope||scope==="--dissection")await checkDissection(api);
   if(!scope||scope==="--practice")await checkPractice(api);

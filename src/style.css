@@ -33,13 +33,25 @@ input[type="search"] {
   padding: 0 14px;
   font-size: 14px;
 }
-button:hover,
-nav a:hover,
-.active {
+button:hover {
   background: #f1f1f1;
 }
 header {
   border-bottom: 1px solid #e8e8e8;
+}
+/* 启动前搜索和音量控件还没有图标与事件，保留占位以免页头跳动。 */
+body:has(> main > #startup) header :is(#openSearch, .volume, .libraryLink) {
+  visibility: hidden;
+}
+#startup:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 0;
+  text-align: center;
+  color: #595959;
 }
 header > div,
 main {
@@ -82,21 +94,6 @@ footer a {
 }
 #progress {
   margin-left: 12px;
-}
-nav {
-  overflow: auto;
-  white-space: nowrap;
-  padding: 18px 0 24px;
-  gap: 4px;
-  scrollbar-width: none;
-}
-nav a {
-  padding: 6px 14px;
-  border-radius: 9px;
-}
-.active {
-  color: #222;
-  font-weight: 600;
 }
 article {
   padding-bottom: 80px;
@@ -323,9 +320,6 @@ footer {
   #progress {
     display: none;
   }
-  nav {
-    padding: 12px 0 16px;
-  }
   .hero,
   #lab {
     padding: 20px 12px;
@@ -447,23 +441,6 @@ figcaption {
   outline: 2px solid #395f93;
   outline-offset: 3px;
 }
-nav {
-  gap: 8px;
-  padding-inline: 5px;
-  margin-inline: -5px;
-}
-nav a {
-  padding: 7px 13px;
-  flex: none;
-}
-nav a.active {
-  background: #303030;
-  color: white;
-}
-nav a:not(.active):hover {
-  background: #f1f2f4;
-  color: #242424;
-}
 button,
 nav a,
 .track,
@@ -539,12 +516,6 @@ nav a,
   }
 }
 @media (max-width: 660px) {
-  nav {
-    gap: 6px;
-  }
-  nav a {
-    padding: 7px 11px;
-  }
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 18px;

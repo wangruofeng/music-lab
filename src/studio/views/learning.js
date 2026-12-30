@@ -1,9 +1,10 @@
-import { groupPath, pathFor } from "../../routes.js";
+import { directory } from "../../navigation.js";
+import { pathFor } from "../../routes.js";
 import { byId, groups, items, inGroup } from "../../data.js";
 import { highlight, keywords, searchIndex } from "../../search.js";
 import { bindDictionary } from "../../search-view.js";
 import { terms, course, promptTerms } from "../guide.js";
-import { trackStatus, studyLink, related, done, sections } from "../shelf.js";
+import { trackStatus, studyLink, related, done } from "../shelf.js";
 import {
   toolbar,
   toggle,
@@ -208,12 +209,7 @@ function knowledge(s) {
     );
     if (mode === 1) return graph();
     if (mode === 0) {
-      view.innerHTML = sections
-        .map(
-          ([name, ids]) =>
-            `<h3>${name}</h3><div class="lessons">${ids.map((n) => `<a href="${groupPath(n)}"><span>${groups[n]}</span><small>${inGroup(n).filter((x) => done.has(x.id)).length} / ${inGroup(n).length}</small></a>`).join("")}</div>`,
-        )
-        .join("");
+      view.innerHTML = directory({ progress: done });
       return;
     }
     view.innerHTML =

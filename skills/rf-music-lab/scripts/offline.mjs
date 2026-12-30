@@ -116,6 +116,23 @@ async function send(name, audio, gain, credits) {
   };
 }
 export async function render({ plan, text }) {
+  if (plan.jobs) {
+    const { renderSong } = await import("../../../src/song/audio.js");
+    const results = [];
+    for (const job of plan.jobs) {
+      const { audio, missing, credits } = await renderSong(
+        job.song,
+        { valid: true },
+        () => {},
+      );
+      if (missing.length) throw Error(JSON.stringify(missing));
+      results.push({
+        ...(await send(job.name + ".wav", audio, 1, credits)),
+        credits,
+      });
+    }
+    return results;
+  }
   const { rate, duration, cues } = plan;
   const master = new AudioBuffer({
     numberOfChannels: 2,

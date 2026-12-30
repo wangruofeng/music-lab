@@ -1,0 +1,115 @@
+/* Only enabled by an explicit loopback capture URL. */
+html[data-capture] .workshop {
+  max-width: 1200px;
+}
+html[data-capture] :is(header, nav, .stickyBar) {
+  visibility: hidden;
+}
+html[data-capture] * {
+  scroll-behavior: auto !important;
+  transition: none !important;
+  animation: none !important;
+}
+html[data-capture] .rollBox {
+  width: fit-content;
+  max-height: none;
+  max-width: none;
+  overflow: visible;
+}
+html[data-capture] .roll {
+  width: 864px;
+  grid-template-columns: 64px repeat(16, 46px);
+  gap: 4px;
+  font-size: 17px;
+  line-height: 26px;
+}
+html[data-capture] .roll b {
+  font-size: 18px;
+  position: static;
+  line-height: 26px;
+}
+html[data-capture] .workshop .roll button.step {
+  height: 38px;
+  border-radius: 6px;
+}
+html[data-capture] .roll button.step:not([aria-pressed="true"]):not(:hover) {
+  background: #e0e8e5;
+}
+html[data-capture]
+  .roll
+  button.step.drum:not([aria-pressed="true"]):not(:hover) {
+  background: #efe2d4;
+}
+html[data-capture="melody"] .roll > :nth-child(n + 154),
+html[data-capture="drums"] .roll > :nth-child(n + 18):nth-child(-n + 272),
+html[data-capture="bars"] .roll > :nth-child(n + 154):nth-child(-n + 272) {
+  display: none;
+}
+html[data-capture="drums"] .workshop .roll button.step {
+  height: 72px;
+}
+html[data-capture="bars"] .workshop .roll button.step {
+  height: 26px;
+}
+html[data-capture="bars"] .rollBox {
+  margin: 12px 0;
+}
+html[data-capture] .tools:has([data-id="bar0"]) {
+  width: 874px;
+  gap: 9px;
+}
+html[data-capture] .tools:has([data-id="enabled0"]),
+html[data-capture] .tools:has([data-id="wav"]) {
+  display: flex;
+  gap: 14px;
+  width: fit-content;
+}
+html[data-capture]
+  .workshop
+  :is(
+    [data-id^="enabled"],
+    [data-id="wav"],
+    [data-id="midi"],
+    [data-id="attribution"]
+  ) {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 32px;
+  height: 70px;
+  border-radius: 14px;
+  padding: 0 18px;
+  min-width: 132px;
+}
+html[data-capture="export"]
+  .workshop
+  :is([data-id="wav"], [data-id="midi"], [data-id="attribution"]) {
+  width: 188px;
+  padding: 0 6px;
+}
+html[data-capture="export"] .tools button svg {
+  width: 24px;
+  height: 24px;
+}
+html[data-capture="timeline"] .songRow {
+  width: 870px;
+}
+html[data-capture="timeline"] .songRow button {
+  padding: 11px;
+  gap: 10px;
+}
+html[data-capture="timeline"] .songRow strong {
+  font-size: 19px;
+}
+html[data-capture="timeline"] .songRow small {
+  font-size: 14px;
+}
+html[data-capture="timeline"] .songLabels {
+  gap: 10px;
+  font-size: 16px;
+  padding-bottom: 12px;
+}
+html[data-capture="timeline"] .songLabels span,
+html[data-capture="timeline"] .songStrip {
+  height: 26px;
+  line-height: 26px;
+}

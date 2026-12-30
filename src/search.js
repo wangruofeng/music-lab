@@ -59,12 +59,14 @@ function rankMatch(keys, matches, phrase) {
 
 // 词序不限，每个词都要命中。
 export function searchIndex(list, fields) {
-  const index = list.map((item) => {
-    const labels = fields(item);
-    return { item, labels, keys: labels.map(fold) };
-  });
+  // 只有带关键词的查询才需要折叠、排序用的索引。每个词库独立复用。
+  let index;
   return (words) => {
     if (!words.length) return list.map((item) => ({ item }));
+    index ??= list.map((item) => {
+      const labels = fields(item);
+      return { item, labels, keys: labels.map(fold) };
+    });
     const phrase = words.join("");
     const results = [];
     for (const { item, labels, keys } of index) {

@@ -4,9 +4,13 @@
 
 [rf-music-lab](./skills/rf-music-lab/SKILL.md) 随本仓库维护。需要找创作参考、选择可用声音、为镜头制作动作音、节奏、和声或分轨时可以直接调用。示例请求为「用 $rf-music-lab 给 8 秒录屏做开面板与保存成功的两个声音，分别落在 0.6 秒和 5.2 秒，保留分轨和署名」。
 
-技能源文件在本仓库的 `skills/rf-music-lab/`，`~/.agents/skills/rf-music-lab` 通过软链接指向此目录。换机时保留完整仓库并按[使用与维护指南](./docs/音乐素材技能使用与维护.md)安装。使用 Node.js 22.12+，渲染另需项目 Playwright 和本机 Chrome。用 `node "$HOME/.agents/skills/rf-music-lab/scripts/music.mjs" info` 核对工作树和素材范围。
+技能源文件在本仓库的 `skills/rf-music-lab/`，`~/.agents/skills/rf-music-lab` 通过软链接指向此目录。换机时保留完整仓库并按[使用与维护指南](./docs/音乐素材技能使用与维护.md)安装。使用 Node.js 22.12+，渲染另需项目 Playwright 和本机 Chrome，整曲母带还需 FFmpeg。用 `node "$HOME/.agents/skills/rf-music-lab/scripts/music.mjs" info` 核对工作树和素材范围。
 
 改动声音档案或发布音频后，在仓库根目录运行 `npm run index:sounds` 和 `npm run check:assets`。调整技能、素材或创作流程时运行 `npm test`，涉及渲染另跑 `node scripts/check-music-skill.mjs`。在调用方的工作目录输出，仓库内的临时素材包放入已忽略的 `audio-work/`。
+
+## 站点验收
+
+修改启动、导航或实验注册后按[启动与缓存](./docs/验收.md#启动与缓存)验收。浏览器测试默认读取 `dist/`。测试期间保持同一份构建，并行任务使用独立输出目录，避免重建时移除尚未请求的模块。开发服务器、Workers 本地预览和正式站分别记录验证结果。
 
 ## 录制功能演示与宣传片
 

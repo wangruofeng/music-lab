@@ -1,3 +1,4 @@
+import "./studio/capture-view.js";
 import {elementById} from "./elements/catalog.js";
 import {addPin,pin} from "./elements/boards.js";
 import { canonicalURL, groupPath, idForPath, pathFor } from "./routes.js";
@@ -25,9 +26,9 @@ import {
   related,
   studyLink,
   library,
-  directory,
 } from "./studio/shelf";
 import { mount } from "./studio/index";
+import { closeDirectory, directory, mountNavigation } from "./navigation.js";
 import { siteSearch } from "./search-view.js";
 
 const main = document.querySelector("main");
@@ -53,7 +54,7 @@ document.addEventListener(
 let session, detachPlayer;
 volumeControls();
 const stopCard = cardAudio(document.body, pause);
-const search = siteSearch({ pause, stopCard, closeMenu: () => menu(false) });
+const search = siteSearch({ pause, stopCard, closeMenu: closeDirectory });
 document
   .querySelector(".libraryLink")
   .insertAdjacentHTML("afterbegin", icon("bookmark"));
@@ -87,19 +88,6 @@ function dispose() {
   detachPlayer?.();
   detachPlayer = null;
   document.onkeydown = null;
-}
-function navigation(g) {
-  const order = [-1, 0, 2, "sounds", "elements", 3, 5, 7, 16, 11, 12, 6, 13];
-  if (!order.includes(g) && g >= 0) order.splice(2, 0, g);
-  return `<div class="navBar"><nav aria-label="栏目">${order.map((n) => `<a ${g === n ? 'class="active" aria-current="page"' : ""} href="${typeof n==="string" ? pathFor(n) : groupPath(n)}">${n==="elements"?"音乐元素":n === "sounds" ? "声音图鉴" : groups[n] || "探索"}</a>`).join("")}</nav>
- <button id="browse" aria-expanded="false" aria-controls="directory">${icon("grid")}目录</button></div>
- <div hidden id="directory">${directory()}</div><article></article>`;
-}
-function menu(open, focus = false) {
-  const b = document.querySelector("#browse");
-  b.setAttribute("aria-expanded", open);
-  document.querySelector("#directory").hidden = !open;
-  if (focus) b.focus();
 }
 function pageKeys(page, switchGenre) {
   return (e) => {
@@ -152,14 +140,7 @@ function render(restoreTop = 0) {
     (element?.name || (id==="boards"&&"我的灵感板") || (id==="elements"&&"音乐元素与创作技法") || scene?.name || sound?.name || (compare && "声音对比") || (g === "sounds" && "声音图鉴") || item?.name ||
       groups[g] ||
       (g === -2 ? "我的音乐空间" : "看见音乐，听懂音乐")) + " · Music Lab";
-  main.innerHTML = navigation(g);
-  const active = main.querySelector(".active");
-  if (active)
-    active.parentElement.scrollLeft =
-      active.offsetLeft -
-      (active.parentElement.clientWidth - active.offsetWidth) / 2;
-  document.querySelector("#browse").onclick = (e) =>
-    menu(e.currentTarget.getAttribute("aria-expanded") !== "true");
+  mountNavigation(main, id === "boards" ? id : id === undefined ? null : g);
   const page = main.querySelector("article");
   if (id === undefined) {
     document.title = "找不到页面 · Music Lab";
@@ -240,12 +221,7 @@ function render(restoreTop = 0) {
     if (g !== 5) document.onkeydown = pageKeys(page);
     if (item.studio) {
       session = studioSession(document.querySelector("#lab"));
-      try {
-        mount(session, item);
-      } catch (error) {
-        console.error(error);
-        session.handle(error);
-      }
+      mount(session, item, restoreTop).catch(session.handle);
       return;
     }
     lab(item);
@@ -331,7 +307,7 @@ window.addEventListener("popstate", () => {
 document.addEventListener("music-navigate", (e) => openPage(e.detail));
 document.addEventListener("click", (e) => {
   const a = e.target.closest("a[href]");
-  if (!e.target.closest("#browse,#directory") || a) menu(false);
+  if (!e.target.closest("#browse,#directory") || a) closeDirectory();
   if (
     a &&
     !a.target &&
@@ -354,7 +330,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || e.isComposing || e.defaultPrevented) return;
   if (!document.querySelector("#directory").hidden) {
-    menu(false, true);
+    closeDirectory(true);
     return;
   }
   if (e.target.matches('input[type="search"]')) {

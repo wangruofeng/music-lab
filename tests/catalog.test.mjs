@@ -25,7 +25,8 @@ import { classical, excerpt } from "../src/studio/classics.js";
 import { instrumentGroups, compass } from "../src/studio/instruments.js";
 import { diagramNotes } from "../src/theory.js";
 import { staff } from "../src/studio/keys.js";
-import { related, sections } from "../src/studio/shelf.js";
+import { sections, directory } from "../src/navigation.js";
+import { related } from "../src/studio/shelf.js";
 import { checkProject, defaults, applyIdea } from "../src/studio/project.js";
 import { midi } from "../src/studio/music.js";
 import { registers, registerFor } from "../src/studio/registers.js";
@@ -179,11 +180,23 @@ test("作曲家、肖像与作品的双向对应", () => {
     assert.ok(!classical[id][2].startsWith("技法练习"));
   }
 });
+test("目录覆盖全部栏目且没有重复，知识图谱仅列出可学习的栏目", () => {
+  const ids = (html) => [...html.matchAll(/href="([^"]+)"/g)].map(([, path]) => idForPath(path));
+  const courses = groups.map((_, i) => "g" + i);
+  const all = [...courses, "sounds", "elements", "boards"];
+  assert.deepEqual(ids(directory()).sort(), all.sort());
+  const progress = directory({ progress: new Set(["0-0"]) });
+  assert.deepEqual(ids(progress).sort(), courses.sort());
+  assert.ok(progress.includes(`<small>1 / ${inGroup(0).length}</small>`));
+  for (const current of sections.flatMap(([, keys]) => keys)) {
+    const html = directory({ current });
+    const selected = [...html.matchAll(/href="([^"]+)" aria-current="location"/g)];
+    assert.deepEqual(selected.map(([, path]) => idForPath(path)), [
+      typeof current === "number" ? "g" + current : current,
+    ]);
+  }
+});
 test("所有栏目均可到达，所有条目均有可用的关联学习入口", () => {
-  assert.deepEqual(
-    sections.flatMap(([, ids]) => ids).sort((a, b) => a - b),
-    groups.map((_, i) => i),
-  );
   assert.equal(new Set(toolLinks).size, toolLinks.length);
   assert.equal(
     instrumentGroups.flatMap((row) => row[1]).length,
