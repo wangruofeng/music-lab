@@ -19,11 +19,11 @@
 | Skill | 用途 | 查找位置 |
 | --- | --- | --- |
 | `playwright` | 录制前检查页面和真实操作 | `~/.codex/skills/playwright/SKILL.md` 或 `~/.agents/skills/playwright/SKILL.md` |
-| [rf-video-editor](https://github.com/wangruofeng/rf-skill/blob/main/skills/rf-video-editor/SKILL.md) | 分镜、剪辑、导出和审片 | `~/.agents/skills/rf-video-editor/SKILL.md` |
-| [rf-tts](https://github.com/wangruofeng/rf-skill/blob/main/skills/rf-tts/SKILL.md) | 旁白、字幕和语音校对 | `~/.agents/skills/rf-tts/SKILL.md` |
-| [rf-video-archive](https://github.com/wangruofeng/rf-skill/blob/main/skills/rf-video-archive/SKILL.md) | 归档成片和工程 | `~/.agents/skills/rf-video-archive/SKILL.md` |
+| `rf-video-editor` | 分镜、剪辑、导出和审片 | `~/.agents/skills/rf-video-editor/SKILL.md` |
+| `rf-tts` | 旁白、字幕和语音校对 | `~/.agents/skills/rf-tts/SKILL.md` |
+| `rf-video-archive` | 归档成片和工程 | `~/.agents/skills/rf-video-archive/SKILL.md` |
 
-换机时，先获取 [Video Lab](https://github.com/wangruofeng/video-lab) 和 [rf-skill](https://github.com/wangruofeng/rf-skill)。在 Video Lab 根目录按其 [AGENTS.md](https://github.com/wangruofeng/video-lab/blob/main/AGENTS.md) 安装并验证技能。两个项目平级时，也可直接打开本地 `../video-lab/AGENTS.md`。
+这些录制和剪辑技能由维护者另行安装，运行 Music Lab 无需安装它们。换机时，有权限的维护者可按本地 `../video-lab/AGENTS.md` 的换机配置连接技能，并逐项检查上表的入口。
 
 从 Music Lab 调用剪辑工具时，`VIDEO_LAB_ROOT` 指向 Video Lab 的绝对路径，`node "$HOME/.agents/skills/rf-video-editor/scripts/studio.mjs" root` 应输出该路径。浏览器录制可直接使用 `npm ci` 安装的 Playwright 依赖。
 
